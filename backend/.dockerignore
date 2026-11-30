@@ -5,3 +5,4 @@ database
 .vscode
 .DS_Store
 *.log
+docs

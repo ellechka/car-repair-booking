@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "nodemon src/app.js",
     "start": "node src/app.js",
-    "production": "pm2 start src/app.js --name car-repair-app"
+    "production": "pm2 start src/app.js --name car-repair-app",
+    "docs": "apidoc -c apidoc.json -i src -o docs"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "apidoc": "^1.2.0",
     "eslint": "^10.13.0",
     "globals": "^17.13.0",
     "nodemon": "^3.1.14"
