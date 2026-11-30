@@ -1,8 +1,9 @@
+# syntax=docker/dockerfile:1
 # Build the apiDoc documentation (needs dev dependencies)
 FROM node:22-slim AS docs
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN --mount=type=cache,target=/root/.npm npm ci
 COPY apidoc.json ./
 COPY src ./src
 RUN npm run docs
@@ -11,7 +12,7 @@ FROM node:22-slim
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev
 COPY src ./src
 COPY --from=docs /app/docs ./docs
 USER node
