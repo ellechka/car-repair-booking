@@ -1,0 +1,12 @@
+{
+  "name": "Car Repair Booking API",
+  "version": "1.0.0",
+  "description": "REST API for the car repair booking site",
+  "title": "Car Repair Booking API",
+  "url": "/api/v1",
+  "sampleUrl": "/api/v1",
+  "order": [
+    "Users",
+    "Auth"
+  ]
+}
