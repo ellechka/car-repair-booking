@@ -7,7 +7,6 @@ import './MenuDrawer.css';
 const ITEMS = [
   { label: 'Booking', icon: 'assignment', to: '/booking' },
   { label: 'Services', icon: 'car_repair', to: '/services' },
-  { label: 'Price list', icon: 'list_alt', to: '/price-list' },
   { label: 'Shop', icon: 'shopping_cart', to: '/shop' },
   { label: 'FAQ', icon: 'help_outline', to: '/faq' },
   { label: 'Contact', icon: 'quick_contacts_dialer', to: '/contact' },
