@@ -3,8 +3,8 @@ import cors from 'cors';
 import router from './api/index.js';
 import {notFoundHandler, errorHandler} from './middlewares/error-handlers.js';
 
-const hostname = '127.0.0.1';
-const port = 3000;
+const hostname = process.env.HOST || '0.0.0.0';
+const port = Number(process.env.PORT) || 3000;
 const app = express();
 
 app.use(cors());
