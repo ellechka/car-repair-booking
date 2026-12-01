@@ -1,7 +1,10 @@
 import express from 'express';
-import {body} from 'express-validator';
-import {postBooking} from '../controllers/booking-controller.js';
+import {body, param} from 'express-validator';
+import {getBookings, patchBookingStatus, postBooking} from '../controllers/booking-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
+import {authenticateToken, requireRole} from '../../middlewares/authentication.js';
+
+const BOOKING_STATUSES = ['scheduled', 'in_progress', 'completed', 'cancelled'];
 
 const bookingRouter = express.Router();
 
@@ -58,8 +61,100 @@ const bookingRouter = express.Router();
  *     }
  */
 
+/**
+ * @api {get} /bookings List bookings
+ * @apiName GetBookings
+ * @apiGroup Bookings
+ * @apiVersion 1.0.0
+ * @apiDescription Lists all bookings with their items, ordered by booking time.
+ *   Only for users with role <code>employee</code> or <code>admin</code>.
+ *   The customer is the registered user, or the guest details for guest bookings.
+ *
+ * @apiUse TokenHeader
+ *
+ * @apiSuccess {Object[]} bookings List of bookings.
+ * @apiSuccess {Number} bookings.id Booking ID.
+ * @apiSuccess {String="scheduled","in_progress","completed","cancelled"} bookings.status Booking status.
+ * @apiSuccess {Object} bookings.customer Customer contact details.
+ * @apiSuccess {String} bookings.customer.name Customer name.
+ * @apiSuccess {String} bookings.customer.phone Customer phone number, or <code>null</code>.
+ * @apiSuccess {Object[]} bookings.items Booked services.
+ * @apiSuccess {String} bookings.items.service_name Service name.
+ * @apiSuccess {String} bookings.items.vehicle_description Vehicle description.
+ * @apiSuccess {String} bookings.items.booking_time Booking date and time.
+ * @apiSuccess {String} bookings.items.customer_notes Customer notes, or <code>null</code>.
+ * @apiSuccessExample {json} 200 OK:
+ *     [
+ *       {
+ *         "id": 1,
+ *         "status": "scheduled",
+ *         "customer": {"name": "John Doe", "phone": "123456789"},
+ *         "items": [
+ *           {
+ *             "service_name": "Oil change",
+ *             "vehicle_description": "Toyota Camry",
+ *             "booking_time": "2026-12-03T07:00:00.000Z",
+ *             "customer_notes": null
+ *           }
+ *         ]
+ *       }
+ *     ]
+ *
+ * @apiUse UnauthorizedError
+ * @apiUse ForbiddenError
+ */
+
+/**
+ * @api {patch} /bookings/:id/status Update booking status
+ * @apiName PatchBookingStatus
+ * @apiGroup Bookings
+ * @apiVersion 1.0.0
+ * @apiDescription Changes the status of a booking.
+ *   Only for users with role <code>employee</code> or <code>admin</code>.
+ *
+ * @apiUse TokenHeader
+ * @apiParam {Number} id Booking ID.
+ * @apiBody {String="scheduled","in_progress","completed","cancelled"} status New status.
+ *
+ * @apiParamExample {json} Request-Example:
+ *     {
+ *       "status": "in_progress"
+ *     }
+ *
+ * @apiSuccessExample {json} 200 OK:
+ *     {
+ *       "message": "Booking status updated",
+ *       "bookingId": 1,
+ *       "status": "in_progress"
+ *     }
+ *
+ * @apiUse ValidationError
+ * @apiUse UnauthorizedError
+ * @apiUse ForbiddenError
+ * @apiError (404 Not Found) BookingNotFound No booking with this ID.
+ * @apiErrorExample {json} 404 Not Found:
+ *     {
+ *       "error": {
+ *         "message": "Booking with ID 999 not found",
+ *         "status": 404
+ *       }
+ *     }
+ */
+
+bookingRouter
+  .route('/:id/status')
+  .patch(
+    authenticateToken,
+    requireRole('employee', 'admin'),
+    param('id').isInt({min: 1}).toInt(),
+    body('status').isIn(BOOKING_STATUSES).withMessage(`must be one of ${BOOKING_STATUSES.join(', ')}`),
+    validationErrors,
+    patchBookingStatus
+  );
+
 bookingRouter
   .route('/')
+  .get(authenticateToken, requireRole('employee', 'admin'), getBookings)
   .post(
     body('items').isArray({ min: 1 }).withMessage('Items must be an array with at least one item'),
     body('items.*.service_id').isInt({ min: 1 }).toInt(),

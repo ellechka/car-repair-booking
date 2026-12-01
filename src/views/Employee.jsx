@@ -20,11 +20,13 @@ const Employee = () => {
   const {getBookings, updateBookingStatus} = useBookings();
   const [bookings, setBookings] = useState([]);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     getBookings()
       .then(setBookings)
-      .catch((err) => setError(err.message));
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -41,6 +43,7 @@ const Employee = () => {
     <main className="employee-page">
       <h1>Employee page</h1>
       <p className="employee-welcome">Welcome, {employeeAccount.name}.</p>
+      {loading && <p>Loading bookings…</p>}
       {error && <p>{error}</p>}
       <div className="employee-work-list">
         {COLUMNS.map((column, i) => (

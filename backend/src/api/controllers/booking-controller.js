@@ -1,4 +1,4 @@
-import {addBooking} from '../models/booking-model.js';
+import {addBooking, listBookings, updateBookingStatus} from '../models/booking-model.js';
 import {listServices} from '../models/service-model.js';
 
 const postBooking = async (req, res, next) => {
@@ -34,4 +34,22 @@ const postBooking = async (req, res, next) => {
   res.status(201).json({ message: 'Booking created successfully', bookingId: booking_id });
 };
 
-export { postBooking };
+// List all bookings (employee view)
+const getBookings = async (req, res) => {
+  res.json(await listBookings());
+};
+
+// Change the status of a booking
+const patchBookingStatus = async (req, res, next) => {
+  const {id} = req.params;
+  const {status} = req.body;
+  const updated = await updateBookingStatus(id, status);
+  if (!updated) {
+    const error = new Error(`Booking with ID ${id} not found`);
+    error.status = 404;
+    return next(error);
+  }
+  res.json({message: 'Booking status updated', bookingId: id, status});
+};
+
+export { postBooking, getBookings, patchBookingStatus };

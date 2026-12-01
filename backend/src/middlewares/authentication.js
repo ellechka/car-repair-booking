@@ -20,4 +20,14 @@ const authenticateToken = (req, res, next) => {
   }
 };
 
-export {authenticateToken};
+// Middleware to allow only users with one of the given roles (use after authenticateToken)
+const requireRole = (...roles) => (req, res, next) => {
+  if (!roles.includes(res.locals.user?.role)) {
+    const error = new Error('Forbidden');
+    error.status = 403;
+    return next(error);
+  }
+  next();
+};
+
+export {authenticateToken, requireRole};
