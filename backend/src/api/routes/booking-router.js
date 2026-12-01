@@ -21,7 +21,7 @@ const bookingRouter = express.Router();
  * @apiBody {Object[]} items Cart items, at least one.
  * @apiBody {Number} items.service_id ID of an active service.
  * @apiBody {String} items.booking_time Date and time, ISO 8601, e.g. "2026-12-03 09:00:00".
- * @apiBody {String{..200}} [items.vehicle_description] Free-text vehicle, e.g. "Toyota Corolla (ABC-123)". Required if no vehicle_id is given.
+ * @apiBody {String{1..200}} items.vehicle_description Free-text vehicle, e.g. "Toyota Corolla (ABC-123)". Required if no vehicle_id is given.
  * @apiBody {String{0..500}} [items.customer_notes] Optional customer notes.
  *
  * @apiParamExample {json} Request-Example:
@@ -29,7 +29,7 @@ const bookingRouter = express.Router();
  *       "guest": {
  *        "name": "John Doe",
  *        "email": "john.doe@example.com",
- *        "phone": "123456789"
+ *        "phone": "123456789"§
  *      },
  *      "items": [
  *        {
@@ -63,8 +63,9 @@ bookingRouter
   .post(
     body('items').isArray({ min: 1 }).withMessage('Items must be an array with at least one item'),
     body('items.*.service_id').isInt({ min: 1 }).toInt(),
-    body('items.*.booking_time').isISO8601({strict: true}).withMessage('Booking time must be a valid date'), // ISO 8601 = YYYY-MM-DDT HH:mm:ss so date and time. strict rejects dates like feb 30th
-    body('items.*.vehicle_description').isString().isLength({ max: 200 }).optional({ nullable: true }),
+    body('items.*.booking_time').isISO8601({strict: true}).withMessage('Booking time must be a valid date')
+    .custom((value) => new Date(value) > new Date()).withMessage('Booking time must be in the future'), // ISO 8601 = YYYY-MM-DDT HH:mm:ss so date and time. strict rejects dates like feb 30th
+    body('items.*.vehicle_description').trim().isString().isLength({ min: 1, max: 200 }),
     body('items.*.customer_notes') .isString().isLength({ max: 500 }).optional({ nullable: true }),
     body('guest.name').trim().isString().isLength({ min: 1, max: 100 }),
     body('guest.email').trim().customSanitizer((value) => value.toLowerCase()).isEmail().withMessage('must be a valid email'),

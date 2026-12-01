@@ -17,7 +17,7 @@ const postBooking = async (req, res, next) => {
     items.push({
       service_id: service.id,
       price_cents: service.price_cents,
-      vehicle_id: item.vehicle_id,
+      //vehicle_id: item.vehicle_id, "disabled" because we don't have a vehicle_id check for logged in users yet.
       vehicle_description: item.vehicle_description,
       booking_time: item.booking_time,
       customer_notes: item.customer_notes
