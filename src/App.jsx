@@ -13,6 +13,7 @@ import Services from './views/menu/services';
 import Shop from './views/menu/shop';
 import FAQ from './views/menu/faq';
 import Contact from './views/menu/contact';
+import Cart from './views/Cart';
 
 const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -27,6 +28,7 @@ const App = () => {
              <Route path="/" element={<Guest />} />
              <Route path="/guest" element={<Guest />} />
              <Route path="/home" element={<Guest />} />
+             <Route path="/cart" element={<Cart />} />
              <Route
                path="/profile"
                element={isAuthenticated ? <Profile /> : <Navigate to="/login" replace />}

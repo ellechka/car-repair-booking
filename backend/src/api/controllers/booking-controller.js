@@ -1,0 +1,37 @@
+import {addBooking} from '../models/booking-model.js';
+import {listServices} from '../models/service-model.js';
+
+const postBooking = async (req, res, next) => {
+  const services = await listServices();
+
+  const items = []
+  for (const item of req.body.items) {
+    const service = services.find(s => s.id === item.service_id); // Find the service by ID from the list of services, price comes from the DB not from clien.
+    if (!service) {
+      const error = new Error(`Service with ID ${item.service_id} not found`);
+      error.status = 400;
+      return next(error);
+    }
+
+    // Add the item to the booking items array with the correct price from the database
+    items.push({
+      service_id: service.id,
+      price_cents: service.price_cents,
+      //vehicle_id: item.vehicle_id, "disabled" because we don't have a vehicle_id check for logged in users yet.
+      vehicle_description: item.vehicle_description,
+      booking_time: item.booking_time,
+      customer_notes: item.customer_notes
+    });
+  }
+
+  // Add the booking to the database
+  const booking_id = await addBooking({
+    guest_name: req.body.guest?.name,
+    guest_email: req.body.guest?.email,
+    guest_phone: req.body.guest?.phone,
+    items,
+    });
+  res.status(201).json({ message: 'Booking created successfully', bookingId: booking_id });
+};
+
+export { postBooking };

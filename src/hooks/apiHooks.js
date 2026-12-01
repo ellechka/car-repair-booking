@@ -1,4 +1,5 @@
 import {fetchData} from '../utils/fetchData';
+import {useState, useEffect} from 'react';
 
 const AUTH_API = import.meta.env.VITE_AUTH_API;
 
@@ -29,14 +30,39 @@ const useUser = () => {
     };
     return await fetchData(AUTH_API + '/users', fetchOptions);
   };
-    const getUserByToken = async (token) => {
+  const getUserByToken = async (token) => {
     const result = await fetchData(AUTH_API + '/auth/me', {
       headers: {Authorization: 'Bearer ' + token},
     });
     return result.user;
   };
-
   return {postUser, getUserByToken};
 };
 
-export {useAuthentication, useUser};
+const useServices = () => {
+  const [services, setServices] = useState([]);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    fetchData(AUTH_API + '/services')
+      .then((data) => setServices(data))
+      .catch((err) => setError(err.message));
+  }, []);
+
+  return {services, error};
+};
+
+const useBooking = () => {
+  const postBooking = async (inputs) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(inputs),
+    };
+    return await fetchData(AUTH_API + '/bookings', fetchOptions);
+  };
+
+  return {postBooking};
+};
+
+export {useAuthentication, useUser, useServices, useBooking};

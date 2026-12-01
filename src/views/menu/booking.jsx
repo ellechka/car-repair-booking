@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {useCart} from '../../CartContext';
-import {services} from '../../data/services';
+import {useServices} from '../../hooks/apiHooks';
 import './Booking.css';
 
 export const formatPrice = (cents) => `${(cents / 100).toFixed(2)} €`;
@@ -14,6 +14,7 @@ const getToday = () => {
 
 const Booking = () => {
   const {items, addItems} = useCart();
+  const {services, error} = useServices();
 
   const [serviceId, setServiceId] = useState('');
   const [carModel, setCarModel] = useState('');
@@ -51,6 +52,7 @@ const Booking = () => {
   return (
     <main className="booking-page">
       <h1>Booking</h1>
+      {error && <p className="booking-error">{error}</p>}
 
       <form className="booking-form" onSubmit={handleSubmit}>
         <label className="booking-field">

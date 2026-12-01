@@ -1,12 +1,14 @@
 import { Link, Outlet, useLocation, useNavigate } from "react-router";
 import MenuDrawer from "./MenuDrawer/MenuDrawer.jsx";
 import { useAuth } from "../AuthContext";
+import {useCart} from "../CartContext";
 import "./Layout.css";
 
 export default function Layout() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { isAuthenticated, setIsAuthenticated, userRole, setUserRole } = useAuth();
+  const { items } = useCart();
   const isEmployeePage = pathname === "/employee";
 
   function handleLogout() {
@@ -26,6 +28,7 @@ export default function Layout() {
             {isAuthenticated && userRole === "employee" && <Link to="/employee">Employee page</Link>}
             {isAuthenticated && <Link to="/upload">Upload</Link>}
             {isAuthenticated && <Link to="/profile">Profile</Link>}
+            <Link to="/cart">Cart ({items.length})</Link>
           </nav>
         )}
         <nav className="site-account-nav" aria-label="Account navigation">
