@@ -3,7 +3,7 @@ import {useCart} from '../../CartContext';
 import {useServices} from '../../hooks/apiHooks';
 import './Booking.css';
 
-const formatPrice = (cents) => `${(cents / 100).toFixed(2)} €`;
+export const formatPrice = (cents) => `${(cents / 100).toFixed(2)} €`;
 
 // Today's date in local time as YYYY-MM-DD (for the date input's min).
 const getToday = () => {
