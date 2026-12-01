@@ -37,4 +37,48 @@ const addBooking = async (bookingData) => {
   }
 };
 
-export { addBooking };
+// List all bookings with their items, grouped by booking (for employees)
+const listBookings = async () => {
+  const [rows] = await promisePool.execute(
+    `SELECT b.id, b.status,
+            COALESCE(u.name, b.guest_name) AS customer_name,
+            COALESCE(u.phone, b.guest_phone) AS customer_phone,
+            s.name AS service_name, bi.vehicle_description, bi.booking_time, bi.customer_notes
+     FROM bookings b
+     JOIN booking_items bi ON bi.booking_id = b.id
+     JOIN services s ON s.id = bi.service_id
+     LEFT JOIN users u ON u.id = b.user_id
+     ORDER BY bi.booking_time, b.id, bi.id`
+  );
+
+  // Group the rows by booking ID, a Map keeps the order from the query
+  const bookings = new Map();
+  for (const row of rows) {
+    if (!bookings.has(row.id)) {
+      bookings.set(row.id, {
+        id: row.id,
+        status: row.status,
+        customer: {name: row.customer_name, phone: row.customer_phone},
+        items: [],
+      });
+    }
+    bookings.get(row.id).items.push({
+      service_name: row.service_name,
+      vehicle_description: row.vehicle_description,
+      booking_time: row.booking_time,
+      customer_notes: row.customer_notes,
+    });
+  }
+  return [...bookings.values()];
+};
+
+// Update the status of a booking, returns false if the booking does not exist
+const updateBookingStatus = async (id, status) => {
+  const [result] = await promisePool.execute(
+    'UPDATE bookings SET status = ? WHERE id = ?',
+    [status, id]
+  );
+  return result.affectedRows > 0;
+};
+
+export { addBooking, listBookings, updateBookingStatus };
