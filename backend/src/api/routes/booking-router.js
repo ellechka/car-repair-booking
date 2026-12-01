@@ -53,7 +53,8 @@ const bookingRouter = express.Router();
  * @apiError (400 Bad Request) UnknownService
  * @apiErrorExample {json} 400 Bad Request:
  *     {
- *       "error":{message: "Service with ID 999 not found or inactive"}
+ *       "error":{message: "Service with ID 999 not found",
+ *       "status": 400}
  *     }
  */
 

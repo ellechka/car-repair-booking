@@ -13,7 +13,6 @@ import Services from './views/menu/services';
 import Shop from './views/menu/shop';
 import FAQ from './views/menu/faq';
 import Contact from './views/menu/contact';
-//import Contact from './views/menu/contact';
 import Cart from './views/Cart';
 
 const App = () => {
