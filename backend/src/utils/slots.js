@@ -35,3 +35,22 @@ export const freeStarts = (bookings, hours, minStart = OPEN) => {
   }
   return result;
 };
+
+/**
+ * Earliest start hour allowed for a booking on `date` (the 2-hour rule).
+ * @param {string} date - 'YYYY-MM-DD'
+ * @param {Date} now - current time, a parameter so tests can fix it
+ * @returns {number} hour, e.g. 8, 13 or 24 (= nothing fits)
+ */
+
+export const earliestStart = (date, now = new Date()) => {
+  //Helsinki time, because the shop is in Finland, regardless of the server's timezone. sv-SE gives "YYYY-MM-DD HH:MM:SS": easy to slice, and dates compare correctly as strings
+  const timeNowFi = now.toLocaleString('sv-SE', {timeZone: 'Europe/Helsinki'});
+  const today = timeNowFi.slice(0, 10); // 'YYYY-MM-DD'
+  const hour = Number(timeNowFi.slice(11, 13)); // 'HH'
+  const minute = Number(timeNowFi.slice(14, 16)); // 'MM'
+
+  if (date < today) return 24;
+  if (date > today) return OPEN;
+  return hour + 2 + (minute > 0 ? 1 : 0); // same-day bookings must be at least 2 hours later
+};

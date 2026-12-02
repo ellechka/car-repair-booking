@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {freeStarts} from './slots.js';
+import {earliestStart} from './slots.js';
 
 test('empty day, 1 hour service', () => {
   assert.deepEqual(
@@ -70,4 +71,24 @@ test('both bays busy at 13, 1 hour service', () => {
     freeStarts(bookings, 1),
     [8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19]
   );
+});
+
+test('earliestStart: today 10:30 → 13', () => {
+  const now = new Date('2026-12-14T10:30:00+02:00');
+  assert.equal(earliestStart('2026-12-14', now), 13);
+});
+
+test('earliestStart: today 18:00 → 21', () => {
+  const now = new Date('2026-12-14T18:00:00+02:00');
+  assert.equal(earliestStart('2026-12-14', now), 20);
+});
+
+test('earliestStart: today 15:30 -> 17', () => {
+  const now = new Date('2026-12-14T15:30:00+02:00');
+  assert.equal(earliestStart('2026-12-14', now), 18);
+});
+
+test('earliestStart: today 15:00 -> 17', () => {
+  const now = new Date('2026-12-14T15:00:00+02:00');
+  assert.equal(earliestStart('2026-12-14', now), 17);
 });
