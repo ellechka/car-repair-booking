@@ -1,5 +1,5 @@
 import {fetchData} from '../utils/fetchData';
-import {useState, useEffect} from 'react';
+import {useState, useEffect, useCallback} from 'react';
 
 const AUTH_API = import.meta.env.VITE_AUTH_API;
 
@@ -43,13 +43,40 @@ const useServices = () => {
   const [services, setServices] = useState([]);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    fetchData(AUTH_API + '/services')
-      .then((data) => setServices(data))
+  // Fetch the active services, also called again after a service is changed
+  const reload = useCallback(() => {
+    return fetchData(AUTH_API + '/services')
+      .then((data) => {
+        setServices(data);
+        setError('');
+      })
       .catch((err) => setError(err.message));
   }, []);
 
-  return {services, error};
+  useEffect(() => {
+    reload();
+  }, [reload]);
+
+  return {services, error, reload};
+};
+
+// Create, update and delete services (requires an employee or admin token)
+const useServiceAdmin = () => {
+  const request = (method, path, body) =>
+    fetchData(AUTH_API + path, {
+      method,
+      headers: {
+        Authorization: 'Bearer ' + localStorage.getItem('token'),
+        'Content-Type': 'application/json',
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+
+  const createService = (fields) => request('POST', '/services', fields);
+  const updateService = (id, fields) => request('PATCH', `/services/${id}`, fields);
+  const deleteService = (id) => request('DELETE', `/services/${id}`);
+
+  return {createService, updateService, deleteService};
 };
 
 const useBooking = () => {
@@ -65,4 +92,4 @@ const useBooking = () => {
   return {postBooking};
 };
 
-export {useAuthentication, useUser, useServices, useBooking};
+export {useAuthentication, useUser, useServices, useServiceAdmin, useBooking};
