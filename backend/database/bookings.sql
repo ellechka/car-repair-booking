@@ -33,3 +33,4 @@ CREATE TABLE booking_items (
     CONSTRAINT CHK_vehicle_details CHECK (vehicle_id IS NOT NULL OR vehicle_description IS NOT NULL)       -- ensure either vehicle_id is provided or vehicle_description is provided.
 ) ENGINE=InnoDB;
 
+CREATE INDEX idx_booking_time ON booking_items (booking_time);

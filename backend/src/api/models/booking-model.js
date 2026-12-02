@@ -32,7 +32,7 @@ const addBooking = async (bookingData) => {
   } catch (error) {
     await conn.rollback();
     throw error;
-  } finally { // Ensure the connection is released back to the pool 
+  } finally { // Ensure the connection is released back to the pool
     conn.release();
   }
 };
@@ -81,4 +81,20 @@ const updateBookingStatus = async (id, status) => {
   return result.affectedRows > 0;
 };
 
-export { addBooking, listBookings, updateBookingStatus };
+// Active bookings on one day, as {start, hours} for freeStarts
+const fetchDailyBookings = async (date, conn = promisePool) => {
+  const [rows] = await conn.execute( // SQL query to get active bookings for a specific date with start hour and duration in hours.
+    `SELECT HOUR(bi.booking_time) AS start,
+    (s.duration_minutes + 59) DIV 60 AS hours
+    FROM booking_items bi
+    JOIN services s ON s.id = bi.service_id
+    JOIN bookings b ON b.id = bi.booking_id
+    WHERE b.status <> 'cancelled'
+    AND bi.booking_time >= ?
+    AND bi.booking_time < ? + INTERVAL 1 DAY`,
+    [date, date]
+  );
+  return rows;
+};
+
+export { addBooking, listBookings, updateBookingStatus,fetchDailyBookings };
