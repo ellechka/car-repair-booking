@@ -4,7 +4,6 @@ import { useServices } from '../hooks/apiHooks';
 import { formatPrice } from './menu/booking.jsx';
 import './Guest.css';
 
-// TODO: replace with the garage's real address
 const address = 'Mannerheimintie 1, Helsinki';
 
 const steps = [
