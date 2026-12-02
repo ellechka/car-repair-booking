@@ -30,7 +30,7 @@
   border-radius: 6px;
 }
 
-.booking-form button {
+.booking-form > button {
   align-self: flex-start;
   font: inherit;
   padding: 8px 20px;
@@ -38,7 +38,7 @@
   cursor: pointer;
 }
 
-.booking-form button:disabled {
+.booking-form > button:disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
@@ -50,4 +50,25 @@
 .booking-error {
   margin: 0;
   color: #b00020;
+}
+/*react-day-picker = rpd*/
+.booking-page .rdp-root {
+  --rdp-accent-color: #2f6fb5;
+  --rpd-today-color: #ab8b0b;
+}
+.booking-page .rdp-caption {
+  font-size: 2rem;
+}
+.booking-page .rdp-disabled {
+  color: #999;
+  text-decoration: line-through;
+}
+.today-button {
+  align-self: flex-start;
+  font: inherit;
+  padding: 3px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #2f6fb5;
+  color: white;
 }

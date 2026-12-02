@@ -92,4 +92,24 @@ const useBooking = () => {
   return {postBooking};
 };
 
-export {useAuthentication, useUser, useServices, useServiceAdmin, useBooking};
+const useHolidays = (year) => {
+  const [holidays, setHolidays] = useState([]);
+
+  useEffect(() => {
+    const fetchHolidays = async () => {
+      try {
+        const data = await fetchData(AUTH_API + `/holidays?year=${year}`);
+        setHolidays(data);
+      } catch (error) {
+        setHolidays([]);
+        console.error('Error fetching holidays:', error);
+      }
+    };
+
+    fetchHolidays();
+  }, [year]);
+
+  return holidays;
+};
+
+export {useAuthentication, useUser, useServices, useServiceAdmin, useBooking, useHolidays};

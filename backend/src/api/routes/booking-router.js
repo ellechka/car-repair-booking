@@ -14,6 +14,8 @@ import {getClosedReason} from '../models/holiday-model.js';
 
 const BOOKING_STATUSES = ['scheduled', 'in_progress', 'completed', 'cancelled'];
 
+const CUTOFF_HOUR = 16;
+
 const bookingRouter = express.Router();
 
 /**
@@ -171,8 +173,31 @@ bookingRouter
     body('items.*.booking_time')
       .isISO8601({strict: true})
       .withMessage('Booking time must be a valid date')
-      .custom((value) => new Date(value) > new Date())
-      .withMessage('Booking time must be in the future'), // ISO 8601 = YYYY-MM-DDT HH:mm:ss so date and time. strict rejects dates like feb 30th
+      .custom((value) => {
+        const now = new Date();
+
+        // needs to be sv-SE because fi-FI uses dots as separators and DayPicker doesn't recognize that format.
+        const todayFi = now.toLocaleDateString('sv-SE', {
+          timeZone: 'Europe/Helsinki',
+        });
+        const hourFi = Number(
+          now.toLocaleTimeString('fi-FI', {
+            timeZone: 'Europe/Helsinki',
+            hour: '2-digit',
+            hour12: false,
+          })
+        );
+        const day = value.slice(0, 10);
+        if (day < todayFi) {
+          throw new Error('Booking time must be today or in the future');
+        }
+        if (day === todayFi && hourFi >= CUTOFF_HOUR) {
+          throw new Error(
+            `Same-day bookings are not allowed after ${CUTOFF_HOUR}:00`
+          );
+        }
+        return true;
+      }),
     body('items.*.vehicle_description')
       .trim()
       .isString()

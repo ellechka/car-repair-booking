@@ -1,15 +1,24 @@
 import {useState} from 'react';
 import {useCart} from '../../CartContext';
-import {useServices} from '../../hooks/apiHooks';
+import {useServices, useHolidays} from '../../hooks/apiHooks';
+import {DayPicker} from 'react-day-picker';
+import 'react-day-picker/style.css';
 import './Booking.css';
 
 export const formatPrice = (cents) => `${(cents / 100).toFixed(2)} €`;
 
-// Today's date in local time as YYYY-MM-DD (for the date input's min).
-const getToday = () => {
-  const d = new Date();
+// 'YYYY-MM-DD' in local time — don't use toISOString(), it converts to UTC and can shift the day
+const formatDate = (d) => {
   const pad = (n) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
+
+const CUTOFF_HOUR = 16; // same-day bookings not allowed after this hour (local time)
+
+// 'YYYY-MM-DD' → Date at local midnight
+const toDate = (s) => {
+  const [year, month, day] = s.split('-').map(Number);
+  return new Date(year, month - 1, day);
 };
 
 const Booking = () => {
@@ -22,6 +31,27 @@ const Booking = () => {
   const [date, setDate] = useState('');
   const [notes, setNotes] = useState('');
   const [message, setMessage] = useState('');
+  const [month, setMonth] = useState(new Date());
+
+  const holidays = useHolidays(month.getFullYear());
+
+  const [firstBookableDay] = useState(() => {
+    const d = new Date();
+    if (d.getHours() >= CUTOFF_HOUR) d.setDate(d.getDate() + 1);
+    d.setHours(0, 0, 0, 0);
+    return d;
+  });
+
+  const lastBookableDay = new Date(firstBookableDay);
+  lastBookableDay.setMonth(lastBookableDay.getMonth() + 12); // limit to 6 months in the future
+
+  // Disable past days, Sundays and public holidays
+
+  const disabledDays = [
+    {before: firstBookableDay}, // past days
+    {dayOfWeek: [0]}, // Sundays
+    ...holidays.map((h) => toDate(h.date)), // public holidays
+  ];
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -96,16 +126,27 @@ const Booking = () => {
           />
         </label>
 
-        <label className="booking-field">
+        <div className="booking-field">
           Date
-          <input
-            type="date"
-            value={date}
-            min={getToday()}
-            onChange={(e) => setDate(e.target.value)}
-            required
+          <DayPicker
+            mode="single"
+            selected={date ? toDate(date) : undefined}
+            onSelect={(d) => setDate(d ? formatDate(d) : '')}
+            disabled={disabledDays}
+            month={month}
+            onMonthChange={setMonth}
+            weekStartsOn={1}
+            startMonth={firstBookableDay} // limit to tomorrow or later
+            endMonth={lastBookableDay}
           />
-        </label>
+          <button
+            type="button"
+            className="today-button"
+            onClick={() => setMonth(new Date())}
+          >
+            Today
+          </button>
+        </div>
 
         <label className="booking-field">
           Additional information
@@ -117,7 +158,7 @@ const Booking = () => {
           />
         </label>
 
-        <button type="submit" disabled={serviceId === ''}>
+        <button type="submit" disabled={serviceId === '' || date === ''}>
           Add to cart
         </button>
 
