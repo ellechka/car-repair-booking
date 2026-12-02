@@ -1,21 +1,11 @@
 import { Link } from 'react-router';
 import GarageMap from '../components/GarageMap';
+import { useServices } from '../hooks/apiHooks';
+import { formatPrice } from './menu/booking.jsx';
 import './Guest.css';
 
 // TODO: replace with the garage's real address
 const address = 'Mannerheimintie 1, Helsinki';
-
-const repairs = [
-  {name: 'Oil change', price: 'from 89 €', duration: 'approx. 1 h'},
-  {name: 'Tyre change', price: 'from 40 €', duration: 'approx. 45 min'},
-  {name: 'Brake service', price: 'from 149 €', duration: 'approx. 2 h'},
-  {name: 'Battery replacement', price: 'from 129 €', duration: 'approx. 30 min'},
-  {name: 'AC service', price: 'from 99 €', duration: 'approx. 1 h'},
-  {name: 'Diagnostics', price: 'from 59 €', duration: 'approx. 1 h'},
-  {name: 'Timing belt', price: 'from 449 €', duration: 'approx. 4–5 h'},
-  {name: 'Wheel alignment', price: 'from 79 €', duration: 'approx. 1 h'},
-  {name: 'Inspection prep', price: 'from 69 €', duration: 'approx. 1 h'},
-];
 
 const steps = [
   ['1', 'Choose a repair', 'Browse the repairs and services, then pick what your car needs.'],
@@ -23,7 +13,10 @@ const steps = [
   ['3', 'Bring your car', 'Drop off your car. We can follow the repair status online.'],
 ];
 
-const Guest = () => (
+const Guest = () => {
+  const { services } = useServices();
+
+  return (
   <div className="guest-page">
     <section className="guest-hero">
         <p className="eyebrow">Reliable care for every journey</p>
@@ -42,17 +35,20 @@ const Guest = () => (
           <p>Transparent pricing and expert mechanics, all in one place.</p>
         </div>
         <div className="repair-grid">
-          {repairs.map((repair) => (
-            <article className="repair-card" key={repair.name}>
+          {/* Shows a preview of the first 6 services from the API */}
+          {services.slice(0, 6).map((service) => (
+            <article className="repair-card" key={service.id}>
               <div>
-                <h3>{repair.name}</h3>
-                <p>{repair.price}</p>
-                <small>{repair.duration}</small>
+                <h3>{service.name}</h3>
+                <p>{formatPrice(service.price_cents)}</p>
+                <small>approx. {service.duration_minutes} min</small>
               </div>
-              <Link className="card-link" to="/single">Details <span aria-hidden="true">→</span></Link>
             </article>
           ))}
         </div>
+        <Link className="button button-primary see-all-services" to="/services">
+          See all services <span aria-hidden="true">→</span>
+        </Link>
       </section>
 
       <section className="how-section" id="how-it-works" aria-labelledby="how-title">
@@ -101,6 +97,7 @@ const Guest = () => (
     </main>
 
   </div>
-);
+  );
+};
 
 export default Guest;
