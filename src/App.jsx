@@ -39,7 +39,7 @@ const App = () => {
              />
              <Route
                path="/employee"
-               element={isAuthenticated && userRole === 'employee'
+               element={isAuthenticated && ['employee', 'admin'].includes(userRole)
                  ? <Employee />
                  : <Navigate to="/login" replace />}
              />
