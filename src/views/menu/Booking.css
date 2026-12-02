@@ -54,7 +54,7 @@
 /*react-day-picker = rpd*/
 .booking-page .rdp-root {
   --rdp-accent-color: #2f6fb5;
-  --rpd-today-color: #ab8b0b;
+  --rdp-today-color: #2f6fb5;
 }
 .booking-page .rdp-caption {
   font-size: 2rem;
@@ -71,4 +71,8 @@
   cursor: pointer;
   background-color: #2f6fb5;
   color: white;
+}
+.booking-page .rdp-today {
+  font-weight: bold;
+  text-decoration: underline;
 }

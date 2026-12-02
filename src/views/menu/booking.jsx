@@ -43,7 +43,7 @@ const Booking = () => {
   });
 
   const lastBookableDay = new Date(firstBookableDay);
-  lastBookableDay.setMonth(lastBookableDay.getMonth() + 12); // limit to 6 months in the future
+  lastBookableDay.setMonth(lastBookableDay.getMonth() + 12); // limit to 12 months in the future
 
   // Disable past days, Sundays and public holidays
 
@@ -136,7 +136,7 @@ const Booking = () => {
             month={month}
             onMonthChange={setMonth}
             weekStartsOn={1}
-            startMonth={firstBookableDay} // limit to tomorrow or later
+            startMonth={firstBookableDay}
             endMonth={lastBookableDay}
           />
           <button

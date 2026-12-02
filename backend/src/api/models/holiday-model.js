@@ -33,14 +33,14 @@ const getClosedReason = async (date) => {
     const holidays = await getHolidays(year);
     const holiday = holidays.find((h) => h.date === date);
     if (holiday) {
-      return `We're closed on ${holiday.localName}`;
+      return `We are closed on ${holiday.localName}`;
     }
   } catch (error) {
     console.error('Error fetching holidays:', error.message);
   }
 
   if (sunday) {
-    return 'Closed on Sundays';
+    return 'We are closed on Sundays';
   }
   return null;
 };
