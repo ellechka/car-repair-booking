@@ -22,20 +22,21 @@ const useAuthentication = () => {
 
 //authentication hook for registering a new user
 const useUser = () => {
-  const postUser = async (inputs) => {
+  const postUser = useCallback(async (inputs) => {
     const fetchOptions = {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify(inputs),
     };
     return await fetchData(AUTH_API + '/users', fetchOptions);
-  };
-  const getUserByToken = async (token) => {
+  }, []);
+  const getUserByToken = useCallback(async (token) => {
     const result = await fetchData(AUTH_API + '/auth/me', {
       headers: {Authorization: 'Bearer ' + token},
     });
     return result.user;
-  };
+  }, []);
+
   return {postUser, getUserByToken};
 };
 
