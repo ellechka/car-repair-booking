@@ -1,6 +1,7 @@
 import {useUser} from "../hooks/apiHooks.js";
 import {useEffect, useState} from "react";
 import {useNavigate} from "react-router";
+import "./Profile.css";
 
 /* The profile page allows the user to change their personal data, vehicle data,
 and view their bookings, as well as add an avatar.
@@ -245,7 +246,34 @@ const Profile = () => {
             {activeTab === 'changePassword' && (
                 <section id="panel-changePassword" role="tabpanel" aria-labelledby="tab-changePassword">
                     <h2>Change password</h2>
-                    <p>Password change form will go gere</p>
+
+                    <label htmlFor="current-password">Current password</label>
+                    <input
+                        id="current-password"
+                        name="currentPassword"
+                        type="password"
+                        autoComplete="current-password"
+                    />
+
+                    <label htmlFor="new-password">New password</label>
+                    <input
+                        id="new-password"
+                        name="newPassword"
+                        type="password"
+                        autoComplete="new-password"
+                        minLength={8}
+                    />
+
+                    <label htmlFor="confirm-password">Confirm new password</label>
+                    <input
+                        id="confirm-password"
+                        name="confirmPassword"
+                        type="password"
+                        autoComplete="new-password"
+                        minLength={8}
+                    />
+
+                    <button type="button">Update password</button>
                 </section>
             )}
 
@@ -253,7 +281,41 @@ const Profile = () => {
             {activeTab === 'vehicles' && (
                 <section id="panel-vehicles" role="tabpanel" aria-labelledby="tab-vehicles">
                     <h2>Vehicles</h2>
-                    <p>Vehicles list will go here</p>
+                    <details>
+                        <summary>Add new vehicle</summary>
+                        <fieldset>
+                            <legend>Vehicle details</legend>
+
+                            <label htmlFor="vehicle-make">Make</label>
+                            <input id="vehicle-make" name="make" type="text" />
+
+                            <label htmlFor="vehicle-model">Model</label>
+                            <input id="vehicle-model" name="model" type="text" />
+
+                            <label htmlFor="vehicle-year">Year</label>
+                            <input id="vehicle-year" name="year" type="number" />
+
+                            <label htmlFor="vehicle-plate">Plate</label>
+                            <input id="vehicle-plate" name="plate" type="text" />
+
+                            <label htmlFor="vehicle-vin">VIN</label>
+                            <input id="vehicle-vin" name="vin" type="text" />
+
+                            <button type="button">Save vehicle</button>
+                        </fieldset>
+                    </details>
+
+                    <article>
+                        <h3>Toyota Corolla</h3>
+                        <p>Year: 2020</p>
+                        <p>Plate: ABC-123</p>
+                    </article>
+
+                    <article>
+                        <h3>Honda Civic</h3>
+                        <p>Year: 2018</p>
+                        <p>Plate: DEF-456</p>
+                    </article>
                 </section>
             )}
 
@@ -261,7 +323,19 @@ const Profile = () => {
             {activeTab === 'bookings' && (
                 <section id="panel-bookings" role="tabpanel" aria-labelledby="tab-bookings">
                     <h2>Bookings</h2>
-                    <p>Bookings list will go here</p>
+                    <article>
+                        <h3>Oil change</h3>
+                        <p>Vehicle: Toyota Corolla (ABC-123)</p>
+                        <p>Date: December 10, 2026</p>
+                        <p>Status: Scheduled</p>
+                    </article>
+
+                    <article>
+                        <h3>Brake inspection</h3>
+                        <p>Vehicle: Honda Civic (DEF-456)</p>
+                        <p>Date: November 20, 2026</p>
+                        <p>Status: Completed</p>
+                    </article>
                 </section>
             )}
         </main>
