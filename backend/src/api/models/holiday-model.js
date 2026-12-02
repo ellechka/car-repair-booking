@@ -7,12 +7,21 @@ const getHolidays = async (year) => {
     return cache.get(cacheKey);
   }
 
-  const response = await fetch(`${HOLIDAY_URL}/${year}/FI`, {signal: AbortSignal.timeout(5000)});
+  const response = await fetch(`${HOLIDAY_URL}/${year}/FI`, {
+    signal: AbortSignal.timeout(5000),
+  });
   if (!response.ok) {
     throw new Error(`Failed to fetch holidays: ${response.status}`);
   }
 
-  const holidays = await response.json();
+  const data = await response.json();
+
+  // Map the data to only include the necessary fields
+  const holidays = data.map(({date, localName, name}) => ({
+    date,
+    localName,
+    name,
+  }));
   cache.set(cacheKey, holidays);
   return holidays;
 };
@@ -20,11 +29,11 @@ const getHolidays = async (year) => {
 const getClosedReason = async (date) => {
   const sunday = new Date(date).getUTCDay() === 0;
   try {
-  const year = new Date(date).getUTCFullYear();
-  const holidays = await getHolidays(year);
-  const holiday = holidays.find(h => h.date === date);
-  if (holiday) {
-    return `Closed on ${holiday.localName}`;
+    const year = new Date(date).getUTCFullYear();
+    const holidays = await getHolidays(year);
+    const holiday = holidays.find((h) => h.date === date);
+    if (holiday) {
+      return `We're closed on ${holiday.localName}`;
     }
   } catch (error) {
     console.error('Error fetching holidays:', error.message);
@@ -36,9 +45,4 @@ const getClosedReason = async (date) => {
   return null;
 };
 
-console.log(await getClosedReason('2026-12-06')); // Closed on Itsenäisyyspäivä (Sunday + holiday)
-console.log(await getClosedReason('2026-12-24')); // Closed on Jouluaatto (weekday holiday)
-console.log(await getClosedReason('2026-12-13')); // Closed on Sundays
-console.log(await getClosedReason('2026-12-10')); // null
-
-export { getHolidays, getClosedReason };
+export {getHolidays, getClosedReason};
