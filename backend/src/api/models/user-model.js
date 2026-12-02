@@ -22,4 +22,18 @@ const addUser = async (user) => {
   return {id: result.insertId};
 };
 
-export {findUserByEmail, addUser};
+const updateUserById = async (id, {name, email, phone}) => {
+  await promisePool.execute(
+    'UPDATE users SET name = ?, email = ?, phone = ? WHERE id = ?',
+    [name, email, phone, id]
+  );
+
+  const [rows] = await promisePool.execute(
+    'SELECT id, name, email, phone, role FROM users WHERE id = ?',
+    [id]
+  );
+
+  return rows[0];
+};
+
+export {findUserByEmail, addUser, updateUserById};
