@@ -5,7 +5,7 @@ import {DayPicker} from 'react-day-picker';
 import 'react-day-picker/style.css';
 import './Booking.css';
 
-export const formatPrice = (cents) => `${(cents / 100).toFixed(2)} €`;
+export const formatPrice = (cents) => `${(cents / 100).toFixed(2)} €`; //lint is giving error on this, needs looking into.
 
 // 'YYYY-MM-DD' in local time — don't use toISOString(), it converts to UTC and can shift the day
 const formatDate = (d) => {
