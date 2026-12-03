@@ -1,9 +1,10 @@
 import express from 'express';
-import {body, param} from 'express-validator';
+import {body, param, query} from 'express-validator';
 import {
   getBookings,
   patchBookingStatus,
   postBooking,
+  getSlots,
 } from '../controllers/booking-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
 import {
@@ -228,5 +229,51 @@ bookingRouter
     validationErrors,
     postBooking
   );
+
+/**
+ * @api {get} /bookings/slots?date=:date&service_id=:service_id List free start times
+ * @apiName GetBookingSlots
+ * @apiGroup Bookings
+ * @apiVersion 1.0.0
+ * @apiDescription Lists the hours a service can start on a day. The shop is open
+ *   Mon–Sat 8–20 with two bays, so an hour is full when two cars are booked in it.
+ *   A service takes its duration rounded up to whole hours and must end by 20:00.
+ *   Same-day bookings must start at least 2 hours from now (Helsinki time).
+ *   Sundays and Finnish public holidays return an empty list and the reason.
+ *   Public, no login needed.
+ *
+ * @apiQuery {String} date Day as <code>YYYY-MM-DD</code>.
+ * @apiQuery {Number} service_id ID of an active service.
+ *
+ * @apiSuccess {Number[]} slots Free start hours, e.g. <code>13</code> means 13:00.
+ * @apiSuccess {String} closedReason Why the shop is closed that day, or <code>null</code>.
+ * @apiSuccessExample {json} 200 OK, open day:
+ *     {
+ *       "slots": [8, 9, 10, 11, 12, 14, 15, 16, 17],
+ *       "closedReason": null
+ *     }
+ * @apiSuccessExample {json} 200 OK, closed day:
+ *     {
+ *       "slots": [],
+ *       "closedReason": "We are closed on Jouluaatto"
+ *     }
+ *
+ * @apiUse ValidationError
+ * @apiError (404 Not Found) ServiceNotFound No active service with this ID.
+ * @apiErrorExample {json} 404 Not Found:
+ *     {
+ *       "error": {
+ *         "message": "Service with ID 999 not found or is not active",
+ *         "status": 404
+ *       }
+ *     }
+ */
+bookingRouter.get(
+  '/slots',
+  query('date').isDate({format: 'YYYY-MM-DD', strict: true}),
+  query('service_id').isInt({min: 1}).toInt(),
+  validationErrors,
+  getSlots
+);
 
 export default bookingRouter;

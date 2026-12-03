@@ -20,8 +20,8 @@ export const freeStarts = (bookings, hours, minStart = OPEN) => {
   }
 
   const result = [];
-  const first = Math.max(OPEN, minStart);
-  const last = CLOSE - hours;
+  const first = Math.max(OPEN, minStart); // first possible start hour for a service 
+  const last = CLOSE - hours; // last possible start hour for a service of `hours` length
 
   for (let start = first; start <= last; start++) {
     let fits = true;
