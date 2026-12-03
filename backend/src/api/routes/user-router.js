@@ -1,7 +1,8 @@
 import express from 'express';
 import {body} from 'express-validator';
-import {postUser} from '../controllers/user-controller.js';
+import {postUser, patchUser} from '../controllers/user-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
+import {authenticateToken} from "../../middlewares/authentication.js";
 
 const userRouter = express.Router();
 
@@ -56,5 +57,65 @@ userRouter
     validationErrors,
     postUser
   );
+
+/**
+ * @api {patch} /users/me Update current user's profile
+ * @apiName PatchUser
+ * @apiGroup Users
+ * @apiVersion 1.0.0
+ * @apiDescription Updates the profile information of the authenticated user.
+ *   The user ID is taken from the authentication token.
+ *
+ * @apiUse TokenHeader
+ *
+ * @apiBody {String{1..120}} name User's full name.
+ * @apiBody {String} email User's email address. It is trimmed and stored in lowercase.
+ * @apiBody {String{..40}} [phone] User's phone number.
+ *
+ * @apiParamExample {json} Request-Example:
+ *     {
+ *       "name": "John Doe",
+ *       "email": "john.doe@example.com",
+ *       "phone": "+358401234567"
+ *     }
+ *
+ * @apiSuccess {Object} user Updated user profile.
+ * @apiSuccess {Number} user.id User ID.
+ * @apiSuccess {String} user.name User's full name.
+ * @apiSuccess {String} user.email User's email address.
+ * @apiSuccess {String} user.phone User's phone number, or null.
+ * @apiSuccess {String} user.role User's role.
+ * @apiSuccessExample {json} 200 OK:
+ *     HTTP/1.1 200 OK
+ *     {
+ *       "user": {
+ *         "id": 5,
+ *         "name": "John Doe",
+ *         "email": "john.doe@example.com",
+ *         "phone": "+358401234567",
+ *         "role": "customer"
+ *       }
+ *     }
+ *
+ * @apiUse ValidationError
+ * @apiUse UnauthorizedError
+ * @apiError (404 Not Found) UserNotFound The authenticated user was not found.
+ * @apiError (409 Conflict) EmailTaken The email address is already registered.
+ */
+
+userRouter
+  .route('/me')
+  .patch(
+    authenticateToken,
+    body('name').trim().isLength({min: 1, max: 120})
+      .withMessage('required, max 120 characters'),
+    body('email').trim()
+      .customSanitizer((value) => value.toLowerCase())
+      .isEmail().withMessage('must be a valid email'),
+    body('phone').trim().isLength({min: 1, max: 40})
+      .withMessage('required, max 40 characters'),
+    validationErrors,
+    patchUser
+  )
 
 export default userRouter;
