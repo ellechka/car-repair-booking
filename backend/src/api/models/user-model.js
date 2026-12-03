@@ -22,12 +22,15 @@ const addUser = async (user) => {
   return {id: result.insertId};
 };
 
+// Update a user's information except password by their ID
 const updateUserById = async (id, {name, email, phone}) => {
+  // Update the user's name, email, and phone in the database
   await promisePool.execute(
     'UPDATE users SET name = ?, email = ?, phone = ? WHERE id = ?',
     [name, email, phone, id]
   );
 
+  // Retrieve the updated user information from the database
   const [rows] = await promisePool.execute(
     'SELECT id, name, email, phone, role FROM users WHERE id = ?',
     [id]
