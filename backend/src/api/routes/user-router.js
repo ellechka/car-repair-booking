@@ -1,6 +1,6 @@
 import express from 'express';
 import {body} from 'express-validator';
-import {postUser, patchUser} from '../controllers/user-controller.js';
+import {postUser, patchUser, patchPassword} from '../controllers/user-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
 import {authenticateToken} from "../../middlewares/authentication.js";
 
@@ -117,5 +117,55 @@ userRouter
     validationErrors,
     patchUser
   )
+
+/**
+ * @api {patch} /users/me/password Change current user's password
+ * @apiName PatchUserPassword
+ * @apiGroup Users
+ * @apiVersion 1.0.0
+ * @apiDescription Changes the password of the authenticated user.
+ *   The user ID is taken from the authentication token.
+ *
+ * @apiUse TokenHeader
+ *
+ * @apiBody {String} currentPassword The user's current password.
+ * @apiBody {String{8..}} newPassword The new password, at least 8 characters.
+ *
+ * @apiParamExample {json} Request-Example:
+ *     {
+ *       "currentPassword": "oldPassword123",
+ *       "newPassword": "newPassword456"
+ *     }
+ *
+ * @apiSuccess {String} message Confirmation message.
+ * @apiSuccessExample {json} 200 OK:
+ *     HTTP/1.1 200 OK
+ *     {
+ *       "message": "Password updated successfully."
+ *     }
+ *
+ * @apiUse ValidationError
+ * @apiUse UnauthorizedError
+ * @apiError (401 Unauthorized) InvalidCurrentPassword The current password is incorrect.
+ * @apiErrorExample {json} 401 Unauthorized:
+ *     HTTP/1.1 401 Unauthorized
+ *     {
+ *       "error": {
+ *         "message": "Current password is incorrect",
+ *         "status": 401
+ *       }
+ *     }
+ * @apiError (404 Not Found) UserNotFound The authenticated user was not found.
+ */
+
+userRouter
+  .route('/me/password')
+  .patch(
+    authenticateToken,
+    body('currentPassword').notEmpty().withMessage('required'),
+    body('newPassword').isLength({ min: 8 }).withMessage('min. 8 characters'),
+    validationErrors,
+    patchPassword
+  );
 
 export default userRouter;
