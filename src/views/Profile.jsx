@@ -3,8 +3,8 @@ import {useEffect, useState} from "react";
 import {useNavigate} from "react-router";
 import "./Profile.css";
 
-/* The profile page allows the user to change their personal data, vehicle data,
-and view their bookings, as well as add an avatar.
+/* The profile page allows the user to change their personal data and vehicle data,
+and view their bookings.
 The page has tabs Basic info, Change password, Vehicles and Bookings.
 */
 
@@ -18,18 +18,17 @@ const Profile = () => {
         { id: 'bookings', label: 'Bookings' },
     ];
 
-    const { getUserByToken } = useUser();
+    const { getUserByToken, patchProfile } = useUser();
     const navigate = useNavigate();
 
     const [profile, setProfile] = useState(null);
     const [draft, setDraft] = useState(null);
-    const [avatar, setAvatar] = useState('');
-    const [avatarDraft, setAvatarDraft] = useState('');
     const [editing, setEditing] = useState(false);
     const [error, setError] = useState('');
-    const [avatarError, setAvatarError] = useState('');
     const [message, setMessage] = useState('');
     const [activeTab, setActiveTab] = useState('basicInfo');
+    const [saving, setSaving] = useState(false);
+    const [saveError, setSaveError] = useState('');
 
     // Load the authorized user's profile when the component mounts
     useEffect(() => {
@@ -79,10 +78,7 @@ const Profile = () => {
             email: profile.email,
             phone: profile.phone,
         });
-        // Start the avatar preview with the currenly selected avatar
-        setAvatarDraft(avatar);
-        // Clear any previous avatar error or message
-        setAvatarError('');
+        // Clear any previous message
         setMessage('');
 
         setEditing(true);
@@ -95,8 +91,6 @@ const Profile = () => {
             email: profile.email,
             phone: profile.phone,
         });
-        setAvatarDraft(avatar);
-        setAvatarError('');
         setMessage('');
         setEditing(false);
     }
@@ -107,59 +101,60 @@ const Profile = () => {
 
         // Keep the other draft fields unchanged and update this one.
         setDraft((current) => ({ ...current, [name]: value }));
-    }
-
-    // Handle choosing an avatar image
-    function handleAvatarChange(event) {
-        const file = event.target.files?.[0];
-        event.target.value = '';
-
-        if (!file) return;
-
-        // Rejects files that are not images (e.g., .txt, .pdf, etc.)
-        if (!file.type.startsWith('image/')) {
-            setAvatarError('Please select a valid image file.');
-            return;
-        }
-
-        // Create reader to load the image for preview
-        const reader = new FileReader();
-
-        // Once reading finishes, save the image data for the preview
-        reader.onload = () => {
-            if (typeof reader.result === 'string')
-            {
-                setAvatarDraft(reader.result);
-                setAvatarError('');
-            } else {
-                setAvatarError('Failed to read the image file.');
-            }
-        };
-
-        // Show an error if the file could not be read
-        reader.onerror = () => {
-            setAvatarError('Failed to read the image file.');
-        };
-
-        // Read the image as a data URL can be used as the src of an <img> element
-        reader.readAsDataURL(file);
+        setSaveError('');
+        setMessage('');
     }
 
     // Apply the edited profile values in the frontend
     // TODO: Send updated profile data to the backend and database
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
 
-        setProfile((current) => ({
-            ...current,
-            name: draft.name,
-            email: draft.email,
-            phone: draft.phone,
-        }));
+        const updatedProfile = {
+            name: draft.name.trim(),
+            email: draft.email.trim(),
+            phone: draft.phone.trim(),
+        }
 
-        setAvatar(avatarDraft);
-        setEditing(false);
-        setMessage('Profile updated successfully.');
+        const unchanged =
+            updatedProfile.name === (profile.name ?? '').trim() &&
+            updatedProfile.email === (profile.email ?? '').trim() &&
+            updatedProfile.phone === (profile.phone ?? '').trim();
+
+        if (unchanged) {
+            setSaveError('');
+            setMessage('Already up to date. No changes were made.');
+            return;
+        }
+
+        if (!updatedProfile.name || !updatedProfile.email) {
+            setSaveError('Name and email cannot be empty.');
+            setMessage('');
+            return;
+        }
+
+        setSaving(true);
+        setSaveError('');
+        setMessage('');
+
+        try {
+            const { user } = await patchProfile(updatedProfile);
+
+            setProfile(user);
+
+            setDraft({
+                name: user.name ?? "",
+                email: user.email ?? "",
+                phone: user.phone ?? "",
+            });
+
+            setEditing(false);
+            setMessage('Profile updated successfully.');
+        } catch (requestError) {
+            setSaveError(requestError.message || 'Failed to save profile.');
+        } finally {
+            setSaving(false);
+        }
     }
 
     if (error) {
@@ -210,31 +205,19 @@ const Profile = () => {
                             <label htmlFor="profile-email">Email</label>
                             <input id="profile-email" name="email" type="email" value={draft.email} onChange={handleChange} required/>
 
-                            <label htmlFor="profile-phone">Phone</label>
-                            <input id="profile-phone" name="phone" type="tel" value={draft.phone} onChange={handleChange} required/>
+                            <label htmlFor="profile-phone">Phone (optional)</label>
+                            <input id="profile-phone" name="phone" type="tel" value={draft.phone} onChange={handleChange}/>
 
-                            {/* Allow the user to select an image file for the avatar. */}
-                            <label htmlFor="profile-avatar">Avatar</label>
-                            <input id="profile-avatar" name="avatar" type="file" accept="image/*" onChange={handleAvatarChange}/>
-
-                            {/* Show an error if the selected image cannot be used. */}
-                            {avatarError && <p role="alert">{avatarError}</p>}
-                            {/* Preview the selected avatar before applying it. */}
-                            {avatarDraft && (
-                                <img src={avatarDraft} alt="Avatar preview"/>
-                            )}
-
-
-                            <button type="submit">Save changes</button>
+                            {saveError && <p role="alert">{saveError}</p>}
+                            <button type="submit" disabled={saving}>{saving ? "Saving..." : "Save changes"}</button>
                             <button type="button" onClick={cancelEditing}>Cancel</button>
                         </form>
                     ) : (
                         <>
                             {/* Show predefined fields of authorized user's data by token. */}
-                            {avatar && (<img src={avatar} alt="User avatar"/>)}
                             <p>Name: {profile.name}</p>
                             <p>Email: {profile.email}</p>
-                            <p>Phone: {profile.phone}</p>
+                            <p>Phone: {profile.phone || 'Not provided'}</p>
 
                             <button type="button" onClick={startEditing}>Edit profile</button>
                         </>
