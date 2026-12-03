@@ -1,6 +1,6 @@
 import {useState} from 'react';
+import {Link, Navigate, useLocation} from 'react-router';
 import {useCart} from '../../CartContext';
-import {useServices} from '../../hooks/apiHooks';
 import './Booking.css';
 
 export const formatPrice = (cents) => `${(cents / 100).toFixed(2)} €`;
@@ -14,20 +14,20 @@ const getToday = () => {
 
 const Booking = () => {
   const {items, addItems} = useCart();
-  const {services, error} = useServices();
+  // The service chosen on the Services page (passed via router state)
+  const service = useLocation().state?.service;
 
-  const [serviceId, setServiceId] = useState('');
   const [carModel, setCarModel] = useState('');
   const [carPlate, setCarPlate] = useState('');
   const [date, setDate] = useState('');
   const [notes, setNotes] = useState('');
   const [message, setMessage] = useState('');
 
+  // No service chosen (e.g. page refreshed or opened directly)
+  if (!service) return <Navigate to="/services" replace />;
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    const service = services.find((s) => s.id === Number(serviceId));
-    if (!service) return;
-
     addItems([
       {
         id: crypto.randomUUID(),
@@ -45,34 +45,18 @@ const Booking = () => {
     );
 
     // Keep car and date so the user can quickly add more for the same car.
-    setServiceId('');
     setNotes('');
   };
 
   return (
     <main className="booking-page">
       <h1>Booking</h1>
-      {error && <p className="booking-error">{error}</p>}
 
       <form className="booking-form" onSubmit={handleSubmit}>
-        <label className="booking-field">
-          Service
-          <select
-            value={serviceId}
-            onChange={(e) => setServiceId(e.target.value)}
-            required
-          >
-            <option value="" disabled>
-              Select a service
-            </option>
-            {services.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name} — {formatPrice(s.price_cents)} · {s.duration_minutes}{' '}
-                min
-              </option>
-            ))}
-          </select>
-        </label>
+        <p>
+          {service.name} — {formatPrice(service.price_cents)} ·{' '}
+          {service.duration_minutes} min
+        </p>
 
         <label className="booking-field">
           Car model
@@ -117,11 +101,17 @@ const Booking = () => {
           />
         </label>
 
-        <button type="submit" disabled={serviceId === ''}>
+        <button type="submit">
           Add to cart
         </button>
 
-        {message && <p className="booking-message">{message}</p>}
+        {message && (
+          <div className="booking-added">
+            <p className="booking-message">{message}</p>
+            <Link to="/services">Go to services</Link>
+            <Link to="/cart">Go to cart</Link>
+          </div>
+        )}
       </form>
     </main>
   );
