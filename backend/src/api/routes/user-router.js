@@ -1,7 +1,8 @@
 import express from 'express';
 import {body} from 'express-validator';
-import {postUser} from '../controllers/user-controller.js';
+import {postUser, patchUser, patchPassword} from '../controllers/user-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
+import {authenticateToken} from "../../middlewares/authentication.js";
 
 const userRouter = express.Router();
 
@@ -55,6 +56,116 @@ userRouter
     body('password').isLength({min: 8}).withMessage('min. 8 characters'),
     validationErrors,
     postUser
+  );
+
+/**
+ * @api {patch} /users/me Update current user's profile
+ * @apiName PatchUser
+ * @apiGroup Users
+ * @apiVersion 1.0.0
+ * @apiDescription Updates the profile information of the authenticated user.
+ *   The user ID is taken from the authentication token.
+ *
+ * @apiUse TokenHeader
+ *
+ * @apiBody {String{1..120}} name User's full name.
+ * @apiBody {String} email User's email address. It is trimmed and stored in lowercase.
+ * @apiBody {String{..40}} [phone] User's phone number.
+ *
+ * @apiParamExample {json} Request-Example:
+ *     {
+ *       "name": "John Doe",
+ *       "email": "john.doe@example.com",
+ *       "phone": "+358401234567"
+ *     }
+ *
+ * @apiSuccess {Object} user Updated user profile.
+ * @apiSuccess {Number} user.id User ID.
+ * @apiSuccess {String} user.name User's full name.
+ * @apiSuccess {String} user.email User's email address.
+ * @apiSuccess {String} user.phone User's phone number, or null.
+ * @apiSuccess {String} user.role User's role.
+ * @apiSuccessExample {json} 200 OK:
+ *     HTTP/1.1 200 OK
+ *     {
+ *       "user": {
+ *         "id": 5,
+ *         "name": "John Doe",
+ *         "email": "john.doe@example.com",
+ *         "phone": "+358401234567",
+ *         "role": "customer"
+ *       }
+ *     }
+ *
+ * @apiUse ValidationError
+ * @apiUse UnauthorizedError
+ * @apiError (404 Not Found) UserNotFound The authenticated user was not found.
+ * @apiError (409 Conflict) EmailTaken The email address is already registered.
+ */
+
+userRouter
+  .route('/me')
+  .patch(
+    authenticateToken,
+    body('name').trim().isLength({min: 1, max: 120})
+      .withMessage('required, max 120 characters'),
+    body('email').trim()
+      .customSanitizer((value) => value.toLowerCase())
+      .isEmail().withMessage('must be a valid email'),
+    body('phone').trim().isLength({min: 1, max: 40})
+      .withMessage('required, max 40 characters'),
+    validationErrors,
+    patchUser
+  )
+
+/**
+ * @api {patch} /users/me/password Change current user's password
+ * @apiName PatchUserPassword
+ * @apiGroup Users
+ * @apiVersion 1.0.0
+ * @apiDescription Changes the password of the authenticated user.
+ *   The user ID is taken from the authentication token.
+ *
+ * @apiUse TokenHeader
+ *
+ * @apiBody {String} currentPassword The user's current password.
+ * @apiBody {String{8..}} newPassword The new password, at least 8 characters.
+ *
+ * @apiParamExample {json} Request-Example:
+ *     {
+ *       "currentPassword": "oldPassword123",
+ *       "newPassword": "newPassword456"
+ *     }
+ *
+ * @apiSuccess {String} message Confirmation message.
+ * @apiSuccessExample {json} 200 OK:
+ *     HTTP/1.1 200 OK
+ *     {
+ *       "message": "Password updated successfully."
+ *     }
+ *
+ * @apiUse ValidationError
+ * @apiUse UnauthorizedError
+ * @apiError (401 Unauthorized) InvalidCurrentPassword The current password is incorrect.
+ * @apiErrorExample {json} 401 Unauthorized:
+ *     HTTP/1.1 401 Unauthorized
+ *     {
+ *       "error": {
+ *         "message": "Current password is incorrect",
+ *         "status": 401
+ *       }
+ *     }
+ * @apiError (404 Not Found) UserNotFound The authenticated user was not found.
+ */
+
+userRouter
+  .route('/me/password')
+  .patch(
+    authenticateToken,
+    body('currentPassword').notEmpty().withMessage('required'),
+    body('newPassword').isLength({ min: 8 }).withMessage('min. 8 characters'),
+    validationErrors,
+    patchPassword
   );
 
 export default userRouter;
