@@ -37,7 +37,26 @@ const useUser = () => {
     return result.user;
   }, []);
 
-  return {postUser, getUserByToken};
+  // update user profile hook
+  const patchProfile = useCallback(async (inputs) => {
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      throw new Error('You must be logged in to update the profile.');
+    }
+
+    // Make sure to include the Authorization header with the token in the request
+    return await fetchData(AUTH_API + '/users/me', {
+      method: 'PATCH',
+      headers: {
+        Authorization: 'Bearer ' + token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(inputs),
+    });
+  }, []);
+
+  return {postUser, getUserByToken, patchProfile};
 };
 
 const useServices = () => {
@@ -65,5 +84,6 @@ const useBooking = () => {
 
   return {postBooking};
 };
+
 
 export {useAuthentication, useUser, useServices, useBooking};
