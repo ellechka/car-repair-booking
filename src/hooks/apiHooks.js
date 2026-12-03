@@ -83,13 +83,40 @@ const useServices = () => {
   const [services, setServices] = useState([]);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    fetchData(AUTH_API + '/services')
-      .then((data) => setServices(data))
+  // Fetch the active services, also called again after a service is changed
+  const reload = useCallback(() => {
+    return fetchData(AUTH_API + '/services')
+      .then((data) => {
+        setServices(data);
+        setError('');
+      })
       .catch((err) => setError(err.message));
   }, []);
 
-  return {services, error};
+  useEffect(() => {
+    reload();
+  }, [reload]);
+
+  return {services, error, reload};
+};
+
+// Create, update and delete services (requires an employee or admin token)
+const useServiceAdmin = () => {
+  const request = (method, path, body) =>
+    fetchData(AUTH_API + path, {
+      method,
+      headers: {
+        Authorization: 'Bearer ' + localStorage.getItem('token'),
+        'Content-Type': 'application/json',
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+
+  const createService = (fields) => request('POST', '/services', fields);
+  const updateService = (id, fields) => request('PATCH', `/services/${id}`, fields);
+  const deleteService = (id) => request('DELETE', `/services/${id}`);
+
+  return {createService, updateService, deleteService};
 };
 /* Hook for the vehicle API requests of the logged-in user.
 Every function takes the token as the last argument and throws if it is missing;
@@ -175,4 +202,4 @@ const useBooking = () => {
 };
 
 
-export {useAuthentication, useUser, useServices, useBooking, useVehicles};
+export {useAuthentication, useUser, useServices, useServiceAdmin, useBooking, useVehicles};

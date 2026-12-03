@@ -25,7 +25,7 @@ export default function Layout() {
         {!isEmployeePage && (
           <nav className="site-page-nav" aria-label="Main navigation">
             <Link to="/">Home</Link>
-            {isAuthenticated && userRole === "employee" && <Link to="/employee">Employee page</Link>}
+            {isAuthenticated && ["employee", "admin"].includes(userRole) && <Link to="/employee">Employee page</Link>}
             {isAuthenticated && <Link to="/upload">Upload</Link>}
             {isAuthenticated && <Link to="/profile">Profile</Link>}
             <Link to="/cart">Cart ({items.length})</Link>

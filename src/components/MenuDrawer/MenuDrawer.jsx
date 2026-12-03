@@ -5,7 +5,6 @@ import './MenuDrawer.css';
 
 // Menu entries. add routing later
 const ITEMS = [
-  { label: 'Booking', icon: 'assignment', to: '/booking' },
   { label: 'Services', icon: 'car_repair', to: '/services' },
   { label: 'Shop', icon: 'shopping_cart', to: '/shop' },
   { label: 'FAQ', icon: 'help_outline', to: '/faq' },

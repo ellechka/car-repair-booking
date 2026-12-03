@@ -39,14 +39,12 @@ a {
 }
 
 .guest-brand,
-.button,
-.card-link {
+.button {
   font-weight: bold;
   text-decoration: none;
 }
 
-.button,
-.card-link {
+.button {
   background: #356eb3;
   border-radius: 3px;
   color: white;
@@ -58,8 +56,7 @@ a {
   color: inherit;
 }
 
-.button-light,
-.card-link {
+.button-light {
   background: #e8eef6;
   color: #356eb3;
 }
@@ -108,7 +105,7 @@ a {
 }
 
 .repair-card {
-  align-items: end;
+  align-items: start;
   border: 1px solid #ddd;
   display: flex;
   justify-content: space-between;
@@ -125,9 +122,11 @@ a {
   font-size: small;
 }
 
-.card-link {
-  font-size: small;
-  padding: 6px 8px;
+.see-all-services {
+  display: block;
+  margin: 24px auto 0;
+  padding: 12px 24px;
+  width: fit-content;
 }
 
 .how-section,

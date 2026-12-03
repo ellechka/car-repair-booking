@@ -217,3 +217,101 @@
   white-space: nowrap;
   width: 1px;
 }
+
+/* Staff controls for adding, editing and deleting services */
+.services-heading-side {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.services-admin-error {
+  background: #fdecec;
+  border: 1px solid #f3b9b9;
+  border-radius: 9px;
+  color: #a12626;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+}
+
+.service-input {
+  border: 1px solid #c9d4e2;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 6px 8px;
+  resize: vertical;
+  width: 100%;
+}
+
+.service-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.service-actions .service-book-button,
+.service-secondary-button,
+.service-danger-button {
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 7px 12px;
+}
+
+.service-secondary-button {
+  background: #fff;
+  border: 1px solid #356eb3;
+  color: #356eb3;
+}
+
+.service-secondary-button:hover:not(:disabled) {
+  background: #eaf1fa;
+}
+
+.service-danger-button {
+  background: #c23b3b;
+  border: 1px solid #c23b3b;
+  color: #fff;
+}
+
+.service-danger-button:hover:not(:disabled) {
+  background: #a12626;
+}
+
+.services-page button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.services-table tbody tr.is-editing,
+.services-table tbody tr.is-editing:hover {
+  background: #fffbe6;
+  transform: none;
+}
+
+/* Delete confirmation modal */
+.delete-dialog {
+  border: none;
+  border-radius: 12px;
+  color: #59677a;
+  max-width: 420px;
+  padding: 24px;
+}
+
+.delete-dialog h2 {
+  color: #172033;
+  margin: 0 0 12px;
+}
+
+.delete-dialog .service-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.delete-dialog::backdrop {
+  background: rgb(23 32 51 / 45%);
+}
