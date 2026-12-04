@@ -206,7 +206,7 @@ const LoginPage = () => {
                             </div>
 
                             <div className="form-field">
-                                <label htmlFor="register-phone">Phone</label>
+                                <label htmlFor="register-phone">Phone (optional)</label>
                                 <input
                                     id="register-phone"
                                     name="phone"

@@ -22,21 +22,61 @@ const useAuthentication = () => {
 
 //authentication hook for registering a new user
 const useUser = () => {
-  const postUser = async (inputs) => {
+  const postUser = useCallback(async (inputs) => {
     const fetchOptions = {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify(inputs),
     };
     return await fetchData(AUTH_API + '/users', fetchOptions);
-  };
-  const getUserByToken = async (token) => {
+  }, []);
+  const getUserByToken = useCallback(async (token) => {
     const result = await fetchData(AUTH_API + '/auth/me', {
       headers: {Authorization: 'Bearer ' + token},
     });
     return result.user;
-  };
-  return {postUser, getUserByToken};
+  }, []);
+
+  // update user profile hook
+  const patchProfile = useCallback(async (inputs) => {
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      throw new Error('You must be logged in to update the profile.');
+    }
+
+    // Make sure to include the Authorization header with the token in the request
+    return await fetchData(AUTH_API + '/users/me', {
+      method: 'PATCH',
+      headers: {
+        Authorization: 'Bearer ' + token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(inputs),
+    });
+  }, []);
+// Change the user's password. The token is read from local storage;
+// backend errors (e.g. wrong current password) are thrown by fetchData.
+  const patchPassword = useCallback( async ({currentPassword, newPassword}) => {
+    const token = localStorage.getItem('token');
+
+    // Fail early if the user is not logged in
+    if (!token) {
+      throw new Error('You must be logged in to update the password.');
+    }
+
+    return fetchData(AUTH_API + '/users/me/password', {
+      method: 'PATCH',
+      headers: {
+        Authorization: 'Bearer ' + token,
+        'Content-Type': 'application/json',
+      },
+      // confirmPassword is checked in the browser and not sent
+      body: JSON.stringify({currentPassword, newPassword}),
+    });
+  }, []);
+
+  return {postUser, getUserByToken, patchProfile, patchPassword};
 };
 
 const useServices = () => {
@@ -78,12 +118,86 @@ const useServiceAdmin = () => {
 
   return {createService, updateService, deleteService};
 };
+/* Hook for the vehicle API requests of the logged-in user.
+Every function takes the token as the last argument and throws if it is missing;
+backend errors are thrown by fetchData and shown by the components. */
+const useVehicles = () => {
+  // Get all vehicles of the user
+  const getVehiclesByUserToken = useCallback( async (token) => {
+    if (!token) {
+      throw new Error('You must be logged in to view your vehicle.');
+    }
+
+    return fetchData(AUTH_API + '/users/me/vehicles', {
+      headers: {Authorization: 'Bearer ' + token},
+    });
+  }, []);
+
+  // Add a new vehicle to the user
+  const postVehicle = useCallback(async (inputs, token) => {
+    if (!token) {
+      throw new Error('You must be logged in to add a vehicle.');
+    }
+
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token,
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    return fetchData(AUTH_API + '/users/me/vehicles', fetchOptions);
+  }, []);
+
+  // Update the vehicle by its id
+  const patchVehicle = useCallback(async (vehicleId, inputs, token) => {
+    if (!token) {
+      throw new Error('You must be logged in to update a vehicle.');
+    }
+
+    const fetchOptions = {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token,
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    return fetchData(AUTH_API + '/users/me/vehicles/' + vehicleId, fetchOptions);
+  }, []);
+
+  // Delete the vehicle by its id
+  const deleteVehicle = useCallback(async (vehicleId, token) => {
+    if (!token) {
+      throw new Error('You must be logged in to delete a vehicle.');
+    }
+
+    const fetchOptions = {
+      method: 'DELETE',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+
+    return fetchData(AUTH_API + '/users/me/vehicles/' + vehicleId, fetchOptions);
+  }, []);
+
+  return { getVehiclesByUserToken, postVehicle, patchVehicle, deleteVehicle };
+}
 
 const useBooking = () => {
   const postBooking = async (inputs) => {
+    // Logged-in users send their token so the booking is linked to their account
+    const token = localStorage.getItem('token');
     const fetchOptions = {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token && {Authorization: 'Bearer ' + token}),
+      },
       body: JSON.stringify(inputs),
     };
     return await fetchData(AUTH_API + '/bookings', fetchOptions);
@@ -134,10 +248,10 @@ const useSlots = (date, serviceId) => {
         }
       } catch (error) {
         if (!ignore) {
-        setSlots([]);
-        setClosedReason('Could not load free times, please try again');
-      }
-      console.log('Error fetching slots:', error);
+          setSlots([]);
+          setClosedReason('Could not load free times, please try again');
+        }
+        console.error('Error fetching slots:', error);
       }
     };
 
@@ -150,4 +264,4 @@ const useSlots = (date, serviceId) => {
   return {slots, closedReason};
 };
 
-export {useAuthentication, useUser, useServices, useServiceAdmin, useBooking, useHolidays, useSlots};
+export {useAuthentication, useUser, useServices, useServiceAdmin, useBooking, useVehicles, useHolidays, useSlots};

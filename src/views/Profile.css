@@ -1,0 +1,142 @@
+.profile {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 900px;
+  padding: 32px 20px;
+  width: 100%;
+}
+
+.profile h1,
+.profile h2,
+.profile h3 {
+  color: #172033;
+}
+
+.profile [role="tablist"] {
+  border-bottom: 1px solid #dfe7f1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.profile [role="tab"] {
+  background: #f3f7fc;
+  border: 1px solid #dfe7f1;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  color: #43536a;
+  cursor: pointer;
+  padding: 10px 16px;
+}
+
+.profile [role="tab"][aria-selected="true"] {
+  background: #356eb3;
+  color: #fff;
+}
+
+.profile [role="tabpanel"] {
+  background: #f3f7fc;
+  border: 1px solid #dfe7f1;
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.profile form {
+  display: grid;
+  gap: 10px;
+  max-width: 480px;
+}
+
+.profile input {
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font: inherit;
+  margin-bottom: 8px;
+  padding: 10px;
+  width: 100%;
+}
+
+.profile button {
+  background: #356eb3;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  margin: 4px 8px 4px 0;
+  padding: 10px 16px;
+}
+
+.profile button:hover {
+  background: #28578f;
+}
+
+.profile article {
+  background: #fff;
+  border: 1px solid #dfe7f1;
+  border-radius: 6px;
+  margin: 12px 0;
+  padding: 16px;
+}
+
+.profile article h3 {
+  margin-top: 0;
+}
+
+.profile details {
+  margin: 16px 0;
+}
+
+.profile details summary {
+  background: #356eb3;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-block;
+  list-style: none;
+  padding: 10px 16px;
+}
+
+.profile details summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile details[open] summary {
+  margin-bottom: 12px;
+}
+
+.profile fieldset {
+  background: #fff;
+  border: 1px solid #dfe7f1;
+  border-radius: 6px;
+  display: grid;
+  gap: 10px;
+  max-width: 460px;
+  padding: 16px;
+}
+
+.profile fieldset legend {
+  color: #43536a;
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.profile [role="alert"] {
+  color: #b42318;
+}
+
+@media (max-width: 600px) {
+  .profile {
+    padding: 24px 14px;
+  }
+
+  .profile [role="tabpanel"] {
+    padding: 16px;
+  }
+
+  .profile [role="tab"] {
+    padding: 9px 11px;
+  }
+}

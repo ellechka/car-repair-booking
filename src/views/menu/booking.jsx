@@ -1,11 +1,12 @@
 import {useState} from 'react';
+import {Link, Navigate, useLocation} from 'react-router';
 import {useCart} from '../../CartContext';
-import {useServices, useHolidays, useSlots} from '../../hooks/apiHooks';
+import {useHolidays, useSlots} from '../../hooks/apiHooks';
 import {DayPicker} from 'react-day-picker';
 import 'react-day-picker/style.css';
 import './Booking.css';
 
-export const formatPrice = (cents) => `${(cents / 100).toFixed(2)} €`; //lint is giving error on this, needs looking into.
+export const formatPrice = (cents) => `${(cents / 100).toFixed(2)} €`;
 
 // 'YYYY-MM-DD' in local time — don't use toISOString(), it converts to UTC and can shift the day
 const formatDate = (d) => {
@@ -13,8 +14,8 @@ const formatDate = (d) => {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
 
+// 8 → '08:00'
 const formatHour = (h) => `${String(h).padStart(2, '0')}:00`;
-
 
 // 'YYYY-MM-DD' → Date at local midnight
 const toDate = (s) => {
@@ -24,9 +25,9 @@ const toDate = (s) => {
 
 const Booking = () => {
   const {items, addItems} = useCart();
-  const {services, error} = useServices();
+  // The service chosen on the Services page (passed via router state)
+  const service = useLocation().state?.service;
 
-  const [serviceId, setServiceId] = useState('');
   const [carModel, setCarModel] = useState('');
   const [carPlate, setCarPlate] = useState('');
   const [date, setDate] = useState('');
@@ -34,32 +35,32 @@ const Booking = () => {
   const [message, setMessage] = useState('');
   const [month, setMonth] = useState(new Date());
   const [time, setTime] = useState('');
-  const {slots, closedReason} = useSlots(date, serviceId);
-
-  const holidays = useHolidays(month.getFullYear());
-
+  // Today stays selectable; /slots decides which times are still bookable (2-hour rule)
   const [firstBookableDay] = useState(() => {
     const d = new Date();
     d.setHours(0, 0, 0, 0);
     return d;
   });
 
+  // All hooks must run before the early return below
+  const holidays = useHolidays(month.getFullYear());
+  const {slots, closedReason} = useSlots(date, service?.id);
+
+  // No service chosen (e.g. page refreshed or opened directly)
+  if (!service) return <Navigate to="/services" replace />;
+
   const lastBookableDay = new Date(firstBookableDay);
   lastBookableDay.setMonth(lastBookableDay.getMonth() + 12); // limit to 12 months in the future
 
   // Disable past days, Sundays and public holidays
-
   const disabledDays = [
-    {before: firstBookableDay}, // past days
-    {dayOfWeek: [0]}, // Sundays
-    ...holidays.map((h) => toDate(h.date)), // public holidays
+    {before: firstBookableDay},
+    {dayOfWeek: [0]},
+    ...holidays.map((h) => toDate(h.date)),
   ];
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const service = services.find((s) => s.id === Number(serviceId));
-    if (!service) return;
-
     addItems([
       {
         id: crypto.randomUUID(),
@@ -78,7 +79,6 @@ const Booking = () => {
     );
 
     // Keep car and date so the user can quickly add more for the same car.
-    setServiceId('');
     setNotes('');
     setTime('');
   };
@@ -86,30 +86,12 @@ const Booking = () => {
   return (
     <main className="booking-page">
       <h1>Booking</h1>
-      {error && <p className="booking-error">{error}</p>}
 
       <form className="booking-form" onSubmit={handleSubmit}>
-        <label className="booking-field">
-          Service
-          <select
-            value={serviceId}
-            onChange={(e) => {
-              setServiceId(e.target.value);
-              setTime('');
-            }}
-            required
-          >
-            <option value="" disabled>
-              Select a service
-            </option>
-            {services.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name} — {formatPrice(s.price_cents)} · {s.duration_minutes}{' '}
-                min
-              </option>
-            ))}
-          </select>
-        </label>
+        <p>
+          {service.name} — {formatPrice(service.price_cents)} ·{' '}
+          {service.duration_minutes} min
+        </p>
 
         <label className="booking-field">
           Car model
@@ -157,33 +139,33 @@ const Booking = () => {
             Today
           </button>
         </div>
-        {date && serviceId && (
-        <div className="booking-field">
-          Time
-          {closedReason && (
-            <p className="booking-closed-reason">{closedReason}</p>
-          )}
-          {!closedReason && slots.length === 0 && date && serviceId && (
-            <p className="booking-no-slots">No available slots</p>
-          )}
-          <div className="slot-buttons">
-            {slots.map((h) => {
-              const label = formatHour(h);
-              return (
-                <button
-                  key={h}
-                  type="button"
-                  className="slot-button"
-                  aria-pressed={time === label}
-                  onClick={() => setTime(label)}
-                >
-                  {label}
-                </button>
-              );
-            })}
+
+        {date && (
+          <div className="booking-field">
+            Time
+            {closedReason && <p className="booking-error">{closedReason}</p>}
+            {!closedReason && slots.length === 0 && (
+              <p className="booking-error">No free times on this day</p>
+            )}
+            <div className="slot-buttons">
+              {slots.map((h) => {
+                const label = formatHour(h);
+                return (
+                  <button
+                    key={h}
+                    type="button"
+                    className="slot-button"
+                    aria-pressed={time === label}
+                    onClick={() => setTime(label)}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
         )}
+
         <label className="booking-field">
           Additional information
           <textarea
@@ -194,14 +176,17 @@ const Booking = () => {
           />
         </label>
 
-        <button
-          type="submit"
-          disabled={serviceId === '' || date === '' || time === ''}
-        >
+        <button type="submit" disabled={date === '' || time === ''}>
           Add to cart
         </button>
 
-        {message && <p className="booking-message">{message}</p>}
+        {message && (
+          <div className="booking-added">
+            <p className="booking-message">{message}</p>
+            <Link to="/services">Go to services</Link>
+            <Link to="/cart">Go to cart</Link>
+          </div>
+        )}
       </form>
     </main>
   );

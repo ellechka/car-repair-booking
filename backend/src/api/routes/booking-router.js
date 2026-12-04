@@ -7,10 +7,7 @@ import {
   getSlots,
 } from '../controllers/booking-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
-import {
-  authenticateToken,
-  requireRole,
-} from '../../middlewares/authentication.js';
+import {authenticateToken, optionalAuth, requireRole} from '../../middlewares/authentication.js';
 import {getClosedReason} from '../models/holiday-model.js';
 
 const BOOKING_STATUSES = ['scheduled', 'in_progress', 'completed', 'cancelled'];
@@ -167,6 +164,7 @@ bookingRouter
   .route('/')
   .get(authenticateToken, requireRole('employee', 'admin'), getBookings)
   .post(
+    optionalAuth,
     body('items')
       .isArray({min: 1})
       .withMessage('Items must be an array with at least one item'),
@@ -190,15 +188,13 @@ bookingRouter
       .isEmail()
       .withMessage('must be a valid email'),
     body('guest.phone').trim().isString().isLength({min: 7, max: 20}), // according to google, shortes possible number in EU is 7 digits, longest 20
-    body('items.*.booking_time')
-      .isISO8601()
-      .custom(async (value) => {
-        const closedReason = await getClosedReason(value);
-        if (closedReason) {
-          throw new Error(`Booking time is not allowed: ${closedReason}`);
-        }
-        return true;
-      }),
+    body('items.*.booking_time').custom(async (value) => {
+      const closedReason = await getClosedReason(value);
+      if (closedReason) {
+        throw new Error(`Booking time is not allowed: ${closedReason}`);
+      }
+      return true;
+    }),
     body('items.*')
       .custom((item) => item.vehicle_id || item.vehicle_description)
       .withMessage('vehicle_id or vehicle_description required'),

@@ -230,7 +230,7 @@ const Services = () => {
                                     <td className="service-price">{formatPrice(service.price_cents)}</td>
                                     <td>
                                         {!isStaff ? (
-                                            <Link className="service-book-button" to="/booking">
+                                            <Link className="service-book-button" to="/booking" state={{ service }}>
                                                 Book
                                             </Link>
                                         ) : (

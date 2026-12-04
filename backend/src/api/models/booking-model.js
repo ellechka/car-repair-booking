@@ -49,8 +49,9 @@ const addBooking = async (bookingData) => {
   }
 };
 
-// List all bookings with their items, grouped by booking (for employees)
-const listBookings = async () => {
+// List bookings with their items, grouped by booking.
+// All bookings (for employees), or only one user's when userId is given.
+const listBookings = async (userId = null) => {
   const [rows] = await promisePool.execute(
     `SELECT b.id, b.status,
             COALESCE(u.name, b.guest_name) AS customer_name,
@@ -60,7 +61,9 @@ const listBookings = async () => {
      JOIN booking_items bi ON bi.booking_id = b.id
      JOIN services s ON s.id = bi.service_id
      LEFT JOIN users u ON u.id = b.user_id
-     ORDER BY bi.booking_time, b.id, bi.id`
+     ${userId ? 'WHERE b.user_id = ?' : ''}
+     ORDER BY bi.booking_time, b.id, bi.id`,
+    userId ? [userId] : []
   );
 
   // Group the rows by booking ID, a Map keeps the order from the query

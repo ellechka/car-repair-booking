@@ -29,12 +29,18 @@ const postBooking = async (req, res, next) => {
 
   // Add the booking to the database
   const booking_id = await addBooking({
+    user_id: res.locals.user?.id, // set when a logged-in user books
     guest_name: req.body.guest?.name,
     guest_email: req.body.guest?.email,
     guest_phone: req.body.guest?.phone,
     items,
     });
   res.status(201).json({ message: 'Booking created successfully', bookingId: booking_id });
+};
+
+// List the logged-in user's own bookings (profile view)
+const getMyBookings = async (req, res) => {
+  res.json(await listBookings(res.locals.user.id));
 };
 
 // List all bookings (employee view)
@@ -73,4 +79,4 @@ const getSlots = async (req, res, next) => {
   res.json({slots, closedReason: null});
 };
 
-export {postBooking, getBookings, patchBookingStatus, getSlots};
+export {postBooking, getBookings, getMyBookings, patchBookingStatus, getSlots};
