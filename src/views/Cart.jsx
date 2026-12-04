@@ -24,7 +24,7 @@ const Cart = () => {
         items: items.map((item) => ({
           service_id: item.serviceId,
           vehicle_description: `${item.carModel} (${item.carPlate})`,
-          booking_time: item.date,
+          booking_time: `${item.date} ${item.time}:00`,
           customer_notes: item.notes,
         })),
       });
@@ -67,7 +67,7 @@ const Cart = () => {
             <div>
               <strong>{item.serviceName}</strong>
               <p>
-                {item.carModel} ({item.carPlate}) · {item.date}
+                {item.carModel} ({item.carPlate}) · {item.date} {item.time}
               </p>
               {item.notes && <p>{item.notes}</p>}
             </div>

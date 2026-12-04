@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {useCart} from '../../CartContext';
-import {useServices, useHolidays} from '../../hooks/apiHooks';
+import {useServices, useHolidays, useSlots} from '../../hooks/apiHooks';
 import {DayPicker} from 'react-day-picker';
 import 'react-day-picker/style.css';
 import './Booking.css';
@@ -12,6 +12,8 @@ const formatDate = (d) => {
   const pad = (n) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
+
+const formatHour = (h) => `${String(h).padStart(2, '0')}:00`;
 
 const CUTOFF_HOUR = 16; // same-day bookings not allowed after this hour (local time)
 
@@ -32,6 +34,8 @@ const Booking = () => {
   const [notes, setNotes] = useState('');
   const [message, setMessage] = useState('');
   const [month, setMonth] = useState(new Date());
+  const [time, setTime] = useState('');
+  const {slots, closedReason} = useSlots(date, serviceId);
 
   const holidays = useHolidays(month.getFullYear());
 
@@ -67,6 +71,7 @@ const Booking = () => {
         carModel: carModel.trim(),
         carPlate: carPlate.trim().toUpperCase(),
         date,
+        time,
         notes: notes.trim(),
       },
     ]);
@@ -77,6 +82,7 @@ const Booking = () => {
     // Keep car and date so the user can quickly add more for the same car.
     setServiceId('');
     setNotes('');
+    setTime('');
   };
 
   return (
@@ -89,7 +95,10 @@ const Booking = () => {
           Service
           <select
             value={serviceId}
-            onChange={(e) => setServiceId(e.target.value)}
+            onChange={(e) => {
+              setServiceId(e.target.value);
+              setTime('');
+            }}
             required
           >
             <option value="" disabled>
@@ -131,7 +140,10 @@ const Booking = () => {
           <DayPicker
             mode="single"
             selected={date ? toDate(date) : undefined}
-            onSelect={(d) => setDate(d ? formatDate(d) : '')}
+            onSelect={(d) => {
+              setDate(d ? formatDate(d) : '');
+              setTime('');
+            }}
             disabled={disabledDays}
             month={month}
             onMonthChange={setMonth}
@@ -147,7 +159,33 @@ const Booking = () => {
             Today
           </button>
         </div>
-
+        {date && serviceId && (
+        <div className="booking-field">
+          Time
+          {closedReason && (
+            <p className="booking-closed-reason">{closedReason}</p>
+          )}
+          {!closedReason && slots.length === 0 && date && serviceId && (
+            <p className="booking-no-slots">No available slots</p>
+          )}
+          <div className="booking-slots">
+            {slots.map((h) => {
+              const label = formatHour(h);
+              return (
+                <button
+                  key={h}
+                  type="button"
+                  className="slot-button"
+                  aria-pressed={time === label}
+                  onClick={() => setTime(label)}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        )}
         <label className="booking-field">
           Additional information
           <textarea
@@ -158,7 +196,10 @@ const Booking = () => {
           />
         </label>
 
-        <button type="submit" disabled={serviceId === '' || date === ''}>
+        <button
+          type="submit"
+          disabled={serviceId === '' || date === '' || time === ''}
+        >
           Add to cart
         </button>
 
