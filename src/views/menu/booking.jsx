@@ -15,7 +15,6 @@ const formatDate = (d) => {
 
 const formatHour = (h) => `${String(h).padStart(2, '0')}:00`;
 
-const CUTOFF_HOUR = 16; // same-day bookings not allowed after this hour (local time)
 
 // 'YYYY-MM-DD' → Date at local midnight
 const toDate = (s) => {
@@ -41,7 +40,6 @@ const Booking = () => {
 
   const [firstBookableDay] = useState(() => {
     const d = new Date();
-    if (d.getHours() >= CUTOFF_HOUR) d.setDate(d.getDate() + 1);
     d.setHours(0, 0, 0, 0);
     return d;
   });
@@ -168,7 +166,7 @@ const Booking = () => {
           {!closedReason && slots.length === 0 && date && serviceId && (
             <p className="booking-no-slots">No available slots</p>
           )}
-          <div className="booking-slots">
+          <div className="slot-buttons">
             {slots.map((h) => {
               const label = formatHour(h);
               return (

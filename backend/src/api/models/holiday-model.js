@@ -27,6 +27,7 @@ const getHolidays = async (year) => {
 };
 
 const getClosedReason = async (date) => {
+  date = date.slice(0, 10); // Ensure date is in 'YYYY-MM-DD' format
   const sunday = new Date(date).getUTCDay() === 0;
   try {
     const year = new Date(date).getUTCFullYear();
