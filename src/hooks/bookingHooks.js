@@ -18,7 +18,12 @@ const useBookings = () => {
     });
   };
 
-  return {getBookings, updateBookingStatus};
+  // The logged-in user's own bookings (profile page)
+  const getMyBookings = async () => {
+    return await fetchData(API + '/users/me/bookings', {headers: authHeader()});
+  };
+
+  return {getBookings, updateBookingStatus, getMyBookings};
 };
 
 export {useBookings};

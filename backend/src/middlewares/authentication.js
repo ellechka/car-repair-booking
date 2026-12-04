@@ -30,4 +30,8 @@ const requireRole = (...roles) => (req, res, next) => {
   next();
 };
 
-export {authenticateToken, requireRole};
+// Like authenticateToken, but lets requests without a token through (guest)
+const optionalAuth = (req, res, next) =>
+  req.headers['authorization'] ? authenticateToken(req, res, next) : next();
+
+export {authenticateToken, optionalAuth, requireRole};

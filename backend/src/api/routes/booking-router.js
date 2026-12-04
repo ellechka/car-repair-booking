@@ -2,7 +2,7 @@ import express from 'express';
 import {body, param} from 'express-validator';
 import {getBookings, patchBookingStatus, postBooking} from '../controllers/booking-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
-import {authenticateToken, requireRole} from '../../middlewares/authentication.js';
+import {authenticateToken, optionalAuth, requireRole} from '../../middlewares/authentication.js';
 
 const BOOKING_STATUSES = ['scheduled', 'in_progress', 'completed', 'cancelled'];
 
@@ -156,6 +156,7 @@ bookingRouter
   .route('/')
   .get(authenticateToken, requireRole('employee', 'admin'), getBookings)
   .post(
+    optionalAuth,
     body('items').isArray({ min: 1 }).withMessage('Items must be an array with at least one item'),
     body('items.*.service_id').isInt({ min: 1 }).toInt(),
     body('items.*.booking_time').isISO8601({strict: true}).withMessage('Booking time must be a valid date')

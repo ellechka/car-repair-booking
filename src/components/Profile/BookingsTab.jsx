@@ -1,20 +1,35 @@
+import {useEffect, useState} from 'react';
+import {useBookings} from '../../hooks/bookingHooks';
+
 const BookingsTab = () => {
+    const {getMyBookings} = useBookings();
+    const [bookings, setBookings] = useState(null);
+    const [error, setError] = useState('');
+
+    useEffect(() => {
+        getMyBookings()
+            .then(setBookings)
+            .catch((e) => setError(e.message || 'Failed to load bookings'));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
     return (
         <section id="panel-bookings" role="tabpanel" aria-labelledby="tab-bookings">
             <h2>Bookings</h2>
-            <article>
-                <h3>Oil change</h3>
-                <p>Vehicle: Toyota Corolla (ABC-123)</p>
-                <p>Date: December 10, 2026</p>
-                <p>Status: Scheduled</p>
-            </article>
+            {error && <p>{error}</p>}
+            {!error && bookings === null && <p>Loading…</p>}
+            {bookings?.length === 0 && <p>No bookings yet.</p>}
 
-            <article>
-                <h3>Brake inspection</h3>
-                <p>Vehicle: Honda Civic (DEF-456)</p>
-                <p>Date: November 20, 2026</p>
-                <p>Status: Completed</p>
-            </article>
+            {bookings?.map((booking) =>
+                booking.items.map((item, i) => (
+                    <article key={`${booking.id}-${i}`}>
+                        <h3>{item.service_name}</h3>
+                        <p>Vehicle: {item.vehicle_description}</p>
+                        <p>Date: {new Date(item.booking_time).toLocaleDateString()}</p>
+                        <p>Status: {booking.status.replace('_', ' ')}</p>
+                    </article>
+                ))
+            )}
         </section>
     );
 };
