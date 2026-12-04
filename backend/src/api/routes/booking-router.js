@@ -15,7 +15,7 @@ import {getClosedReason} from '../models/holiday-model.js';
 
 const BOOKING_STATUSES = ['scheduled', 'in_progress', 'completed', 'cancelled'];
 
-const CUTOFF_HOUR = 16;
+const onTheHour = /^\d{4}-\d{2}-\d{2} \d{2}:00:00$/; // 'YYYY-MM-DD HH:00:00', slots start on whole hours
 
 const bookingRouter = express.Router();
 
@@ -173,32 +173,8 @@ bookingRouter
     body('items.*.service_id').isInt({min: 1}).toInt(),
     body('items.*.booking_time')
       .isISO8601({strict: true})
-      .withMessage('Booking time must be a valid date')
-      .custom((value) => {
-        const now = new Date();
-
-        // needs to be sv-SE because fi-FI uses dots as separators and DayPicker doesn't recognize that format.
-        const todayFi = now.toLocaleDateString('sv-SE', {
-          timeZone: 'Europe/Helsinki',
-        });
-        const hourFi = Number(
-          now.toLocaleTimeString('fi-FI', {
-            timeZone: 'Europe/Helsinki',
-            hour: '2-digit',
-            hour12: false,
-          })
-        );
-        const day = value.slice(0, 10);
-        if (day < todayFi) {
-          throw new Error('Booking time must be today or in the future');
-        }
-        if (day === todayFi && hourFi >= CUTOFF_HOUR) {
-          throw new Error(
-            `Same-day bookings are not allowed after ${CUTOFF_HOUR}:00`
-          );
-        }
-        return true;
-      }),
+      .matches(onTheHour)
+      .withMessage('Booking time must be on the hour, e.g. 2026-12-28 13:00:00'),
     body('items.*.vehicle_description')
       .trim()
       .isString()
