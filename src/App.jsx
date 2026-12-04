@@ -5,7 +5,6 @@ import CartProvider from './CartProvider';
 import Employee from './views/Employee';
 import Layout from './components/Layout';
 import Profile from './views/Profile';
-import Upload from './views/Upload';
 import Guest from './views/Guest';
 import LoginPage from "./views/LoginPage";
 import Booking from './views/menu/booking';
@@ -32,10 +31,6 @@ const App = () => {
              <Route
                path="/profile"
                element={isAuthenticated ? <Profile /> : <Navigate to="/login" replace />}
-             />
-             <Route
-               path="/upload"
-               element={isAuthenticated ? <Upload /> : <Navigate to="/login" replace />}
              />
              <Route
                path="/employee"
