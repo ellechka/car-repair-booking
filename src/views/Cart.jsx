@@ -12,21 +12,27 @@ const Cart = () => {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  // display only, the backend sets the real prices
-  const total = items.reduce((sum, item) => sum + item.priceCents, 0);
   const {isAuthenticated} = useAuth();
   const {getUserByToken} = useUser();
 
+  // display only, the backend sets the real prices
+  const total = items.reduce((sum, item) => sum + item.priceCents, 0);
+
   useEffect(() => {
     const token = localStorage.getItem('token');
-    if (!isAuthenticated && token) return;
+    if (!isAuthenticated || token) return;
 
     getUserByToken(token)
       .then((user) => {
-        setGuest((current) => // add user info to guest form, but don't overwrite any fields the user has already filled in
-                ({name: current.name || user.name,
-                  email: current.email || user.email,
-                  phone: current.user || user.phone || ''}));
+        setGuest(
+          (
+            current // add user info to guest form, but don't overwrite any fields the user has already filled in
+          ) => ({
+            name: current.name || user.name,
+            email: current.email || user.email,
+            phone: current.phone || user.phone || '',
+          })
+        );
       })
       .catch(() => {
         // token invalid or expired, ignore and let the user fill in the guest info
