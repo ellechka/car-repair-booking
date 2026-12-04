@@ -1,6 +1,7 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useCart} from '../CartContext';
-import {useBooking} from '../hooks/apiHooks';
+import {useAuth} from '../AuthContext';
+import {useBooking, useUser} from '../hooks/apiHooks';
 
 const formatPrice = (cents) => `${(cents / 100).toFixed(2)} €`;
 
@@ -13,6 +14,24 @@ const Cart = () => {
   const [submitting, setSubmitting] = useState(false);
   // display only, the backend sets the real prices
   const total = items.reduce((sum, item) => sum + item.priceCents, 0);
+  const {isAuthenticated} = useAuth();
+  const {getUserByToken} = useUser();
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!isAuthenticated && token) return;
+
+    getUserByToken(token)
+      .then((user) => {
+        setGuest((current) => // add user info to guest form, but don't overwrite any fields the user has already filled in
+                ({name: current.name || user.name,
+                  email: current.email || user.email,
+                  phone: current.user || user.phone || ''}));
+      })
+      .catch(() => {
+        // token invalid or expired, ignore and let the user fill in the guest info
+      });
+  }, [isAuthenticated, getUserByToken]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
