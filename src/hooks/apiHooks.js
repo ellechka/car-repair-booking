@@ -190,9 +190,14 @@ const useVehicles = () => {
 
 const useBooking = () => {
   const postBooking = async (inputs) => {
+    // Logged-in users send their token so the booking is linked to their account
+    const token = localStorage.getItem('token');
     const fetchOptions = {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token && {Authorization: 'Bearer ' + token}),
+      },
       body: JSON.stringify(inputs),
     };
     return await fetchData(AUTH_API + '/bookings', fetchOptions);

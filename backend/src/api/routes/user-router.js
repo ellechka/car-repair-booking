@@ -3,6 +3,7 @@ import {body} from 'express-validator';
 import {postUser, patchUser, patchPassword} from '../controllers/user-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
 import {authenticateToken} from "../../middlewares/authentication.js";
+import {getMyBookings} from '../controllers/booking-controller.js';
 
 const userRouter = express.Router();
 
@@ -167,5 +168,33 @@ userRouter
     validationErrors,
     patchPassword
   );
+
+/**
+ * @api {get} /users/me/bookings Get current user's bookings
+ * @apiName GetMyBookings
+ * @apiGroup Users
+ * @apiVersion 1.0.0
+ * @apiDescription Lists the bookings of the authenticated user with their items,
+ *   ordered by booking time. The user ID is taken from the authentication token.
+ *   The response has the same shape as <code>GET /bookings</code>.
+ *
+ * @apiUse TokenHeader
+ *
+ * @apiSuccess {Object[]} bookings List of bookings.
+ * @apiSuccess {Number} bookings.id Booking ID.
+ * @apiSuccess {String="scheduled","in_progress","completed","cancelled"} bookings.status Booking status.
+ * @apiSuccess {Object} bookings.customer Customer contact details.
+ * @apiSuccess {String} bookings.customer.name Customer name.
+ * @apiSuccess {String} bookings.customer.phone Customer phone number, or <code>null</code>.
+ * @apiSuccess {Object[]} bookings.items Booked services.
+ * @apiSuccess {String} bookings.items.service_name Service name.
+ * @apiSuccess {String} bookings.items.vehicle_description Vehicle description.
+ * @apiSuccess {String} bookings.items.booking_time Booking date and time.
+ * @apiSuccess {String} bookings.items.customer_notes Customer notes, or <code>null</code>.
+ *
+ * @apiUse UnauthorizedError
+ */
+
+userRouter.route('/me/bookings').get(authenticateToken, getMyBookings);
 
 export default userRouter;
