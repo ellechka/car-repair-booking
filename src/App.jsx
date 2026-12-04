@@ -34,10 +34,6 @@ const App = () => {
                element={isAuthenticated ? <Profile /> : <Navigate to="/login" replace />}
              />
              <Route
-               path="/upload"
-               element={isAuthenticated ? <Upload /> : <Navigate to="/login" replace />}
-             />
-             <Route
                path="/employee"
                element={isAuthenticated && ['employee', 'admin'].includes(userRole)
                  ? <Employee />
