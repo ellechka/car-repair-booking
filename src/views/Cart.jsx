@@ -20,7 +20,7 @@ const Cart = () => {
 
   useEffect(() => {
     const token = localStorage.getItem('token');
-    if (!isAuthenticated || token) return;
+    if (!isAuthenticated || !token) return;
 
     getUserByToken(token)
       .then((user) => {
