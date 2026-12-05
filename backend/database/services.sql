@@ -12,10 +12,12 @@ CREATE TABLE services (
 
 CREATE TABLE inquiries (
   id                  BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                                                   
+  type                ENUM('contact','repair') NOT NULL DEFAULT 'contact',                                          -- contact = Contact us page, repair = repair inquiry
   user_id             BIGINT UNSIGNED NULL,                                                                         -- NULL for guests
   guest_name          VARCHAR(120),                                                                                 -- customer name if no saved user
   guest_email         VARCHAR(255),                                                                                 -- customer email if no saved user
   guest_phone         VARCHAR(40),                                                                                  -- customer phone if no saved user                                               
+  subject             VARCHAR(150),                                                                                 -- short topic of the message, optional
   vehicle_id          BIGINT UNSIGNED NULL,                                                                         -- NULL if no saved vehicle 
   vehicle_description VARCHAR(200),                                                                                 -- free text if no saved vehicle
   description         TEXT NOT NULL,                                                                                -- customer description of the issue, cant be empty                            

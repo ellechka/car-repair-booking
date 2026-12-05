@@ -1,0 +1,23 @@
+
+.form-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccd3df;
+    border-radius: 4px;
+    font: inherit;
+    resize: vertical;
+}
+
+.form-field textarea:focus {
+    border-color: #356eb3;
+    outline: 2px solid rgb(53 110 179 / 20%);
+}
+
+.form-field textarea[aria-invalid="true"] {
+    border-color: #c62828;
+}
+
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
