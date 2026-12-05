@@ -206,5 +206,62 @@ const useBooking = () => {
   return {postBooking};
 };
 
+const useHolidays = (year) => {
+  const [holidays, setHolidays] = useState([]);
 
-export {useAuthentication, useUser, useServices, useServiceAdmin, useBooking, useVehicles};
+  useEffect(() => {
+    const fetchHolidays = async () => {
+      try {
+        const data = await fetchData(AUTH_API + `/holidays?year=${year}`);
+        setHolidays(data);
+      } catch (error) {
+        setHolidays([]);
+        console.error('Error fetching holidays:', error);
+      }
+    };
+
+    fetchHolidays();
+  }, [year]);
+
+  return holidays;
+};
+
+const useSlots = (date, serviceId) => {
+  const [slots, setSlots] = useState([]);
+  const [closedReason, setClosedReason] = useState(null);
+
+  useEffect(() => {
+    if (!date || !serviceId) {
+      return;
+    }
+
+    let ignore = false; // set when date/service changes before the answer arrives, let because needs to be changed in the cleanup function
+
+    const fetchSlots = async () => {
+      try {
+        const data = await fetchData(
+          AUTH_API + `/bookings/slots?date=${date}&service_id=${serviceId}`
+        );
+        if (!ignore) {
+          setSlots(data.slots);
+          setClosedReason(data.closedReason);
+        }
+      } catch (error) {
+        if (!ignore) {
+          setSlots([]);
+          setClosedReason('Could not load free times, please try again');
+        }
+        console.error('Error fetching slots:', error);
+      }
+    };
+
+    fetchSlots();
+    return () => {
+      ignore = true;
+    };
+  }, [date, serviceId]);
+  if (!date || !serviceId) return {slots: [], closedReason: null};
+  return {slots, closedReason};
+};
+
+export {useAuthentication, useUser, useServices, useServiceAdmin, useBooking, useVehicles, useHolidays, useSlots};

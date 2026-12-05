@@ -63,7 +63,7 @@ a {
 
 .guest-hero {
   background: linear-gradient(rgb(23 32 51 / 70%), rgb(53 110 179 / 55%)),
-    url("../assets/guest_garage.jpg") center / cover;  
+    url("../assets/guest_garage.webp") center / cover;
   color: #fff;
   padding: 96px 16px;
   text-align: center;

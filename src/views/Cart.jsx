@@ -1,6 +1,7 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useCart} from '../CartContext';
-import {useBooking} from '../hooks/apiHooks';
+import {useAuth} from '../AuthContext';
+import {useBooking, useUser} from '../hooks/apiHooks';
 
 const formatPrice = (cents) => `${(cents / 100).toFixed(2)} €`;
 
@@ -11,8 +12,32 @@ const Cart = () => {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const {isAuthenticated} = useAuth();
+  const {getUserByToken} = useUser();
+
   // display only, the backend sets the real prices
   const total = items.reduce((sum, item) => sum + item.priceCents, 0);
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!isAuthenticated || !token) return;
+
+    getUserByToken(token)
+      .then((user) => {
+        setGuest(
+          (
+            current // add user info to guest form, but don't overwrite any fields the user has already filled in
+          ) => ({
+            name: current.name || user.name,
+            email: current.email || user.email,
+            phone: current.phone || user.phone || '',
+          })
+        );
+      })
+      .catch(() => {
+        // token invalid or expired, ignore and let the user fill in the guest info
+      });
+  }, [isAuthenticated, getUserByToken]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,7 +49,7 @@ const Cart = () => {
         items: items.map((item) => ({
           service_id: item.serviceId,
           vehicle_description: `${item.carModel} (${item.carPlate})`,
-          booking_time: item.date,
+          booking_time: `${item.date} ${item.time}:00`,
           customer_notes: item.notes,
         })),
       });
@@ -67,7 +92,7 @@ const Cart = () => {
             <div>
               <strong>{item.serviceName}</strong>
               <p>
-                {item.carModel} ({item.carPlate}) · {item.date}
+                {item.carModel} ({item.carPlate}) · {item.date} {item.time}
               </p>
               {item.notes && <p>{item.notes}</p>}
             </div>

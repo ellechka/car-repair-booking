@@ -1,10 +1,18 @@
 import express from 'express';
-import {body, param} from 'express-validator';
-import {getBookings, patchBookingStatus, postBooking} from '../controllers/booking-controller.js';
+import {body, param, query} from 'express-validator';
+import {
+  getBookings,
+  patchBookingStatus,
+  postBooking,
+  getSlots,
+} from '../controllers/booking-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
 import {authenticateToken, optionalAuth, requireRole} from '../../middlewares/authentication.js';
+import {getClosedReason} from '../models/holiday-model.js';
 
 const BOOKING_STATUSES = ['scheduled', 'in_progress', 'completed', 'cancelled'];
+
+const onTheHour = /^\d{4}-\d{2}-\d{2} \d{2}:00:00$/; // 'YYYY-MM-DD HH:00:00', slots start on whole hours
 
 const bookingRouter = express.Router();
 
@@ -141,36 +149,103 @@ const bookingRouter = express.Router();
  *     }
  */
 
-bookingRouter
-  .route('/:id/status')
-  .patch(
-    authenticateToken,
-    requireRole('employee', 'admin'),
-    param('id').isInt({min: 1}).toInt(),
-    body('status').isIn(BOOKING_STATUSES).withMessage(`must be one of ${BOOKING_STATUSES.join(', ')}`),
-    validationErrors,
-    patchBookingStatus
-  );
+bookingRouter.route('/:id/status').patch(
+  authenticateToken,
+  requireRole('employee', 'admin'),
+  param('id').isInt({min: 1}).toInt(),
+  body('status')
+    .isIn(BOOKING_STATUSES)
+    .withMessage(`must be one of ${BOOKING_STATUSES.join(', ')}`),
+  validationErrors,
+  patchBookingStatus
+);
 
 bookingRouter
   .route('/')
   .get(authenticateToken, requireRole('employee', 'admin'), getBookings)
   .post(
     optionalAuth,
-    body('items').isArray({ min: 1 }).withMessage('Items must be an array with at least one item'),
-    body('items.*.service_id').isInt({ min: 1 }).toInt(),
-    body('items.*.booking_time').isISO8601({strict: true}).withMessage('Booking time must be a valid date')
-    .custom((value) => new Date(value) > new Date()).withMessage('Booking time must be in the future'), // ISO 8601 = YYYY-MM-DDT HH:mm:ss so date and time. strict rejects dates like feb 30th
-    body('items.*.vehicle_description').trim().isString().isLength({ min: 1, max: 200 }),
-    body('items.*.customer_notes') .isString().isLength({ max: 500 }).optional({ nullable: true }),
-    body('guest.name').trim().isString().isLength({ min: 1, max: 100 }),
-    body('guest.email').trim().customSanitizer((value) => value.toLowerCase()).isEmail().withMessage('must be a valid email'),
-    body('guest.phone').trim().isString().isLength({min: 7, max: 20 }), // according to google, shortes possible number in EU is 7 digits, longest 20
+    body('items')
+      .isArray({min: 1})
+      .withMessage('Items must be an array with at least one item'),
+    body('items.*.service_id').isInt({min: 1}).toInt(),
+    body('items.*.booking_time')
+      .isISO8601({strict: true})
+      .matches(onTheHour)
+      .withMessage('Booking time must be on the hour, e.g. 2026-12-28 13:00:00'),
+    body('items.*.vehicle_description')
+      .trim()
+      .isString()
+      .isLength({min: 1, max: 200}),
+    body('items.*.customer_notes')
+      .isString()
+      .isLength({max: 500})
+      .optional({nullable: true}),
+    body('guest.name').trim().isString().isLength({min: 1, max: 100}),
+    body('guest.email')
+      .trim()
+      .customSanitizer((value) => value.toLowerCase())
+      .isEmail()
+      .withMessage('must be a valid email'),
+    body('guest.phone').trim().isString().isLength({min: 7, max: 20}), // according to google, shortes possible number in EU is 7 digits, longest 20
+    body('items.*.booking_time').custom(async (value) => {
+      const closedReason = await getClosedReason(value);
+      if (closedReason) {
+        throw new Error(`Booking time is not allowed: ${closedReason}`);
+      }
+      return true;
+    }),
     body('items.*')
-    .custom((item) => item.vehicle_id || item.vehicle_description)
-    .withMessage('vehicle_id or vehicle_description required'),
+      .custom((item) => item.vehicle_id || item.vehicle_description)
+      .withMessage('vehicle_id or vehicle_description required'),
     validationErrors,
     postBooking
   );
 
-  export default bookingRouter;
+/**
+ * @api {get} /bookings/slots?date=:date&service_id=:service_id List free start times
+ * @apiName GetBookingSlots
+ * @apiGroup Bookings
+ * @apiVersion 1.0.0
+ * @apiDescription Lists the hours a service can start on a day. The shop is open
+ *   Mon–Sat 8–20 with two bays, so an hour is full when two cars are booked in it.
+ *   A service takes its duration rounded up to whole hours and must end by 20:00.
+ *   Same-day bookings must start at least 2 hours from now (Helsinki time).
+ *   Sundays and Finnish public holidays return an empty list and the reason.
+ *   Public, no login needed.
+ *
+ * @apiQuery {String} date Day as <code>YYYY-MM-DD</code>.
+ * @apiQuery {Number} service_id ID of an active service.
+ *
+ * @apiSuccess {Number[]} slots Free start hours, e.g. <code>13</code> means 13:00.
+ * @apiSuccess {String} closedReason Why the shop is closed that day, or <code>null</code>.
+ * @apiSuccessExample {json} 200 OK, open day:
+ *     {
+ *       "slots": [8, 9, 10, 11, 12, 14, 15, 16, 17],
+ *       "closedReason": null
+ *     }
+ * @apiSuccessExample {json} 200 OK, closed day:
+ *     {
+ *       "slots": [],
+ *       "closedReason": "We are closed on Jouluaatto"
+ *     }
+ *
+ * @apiUse ValidationError
+ * @apiError (404 Not Found) ServiceNotFound No active service with this ID.
+ * @apiErrorExample {json} 404 Not Found:
+ *     {
+ *       "error": {
+ *         "message": "Service with ID 999 not found or is not active",
+ *         "status": 404
+ *       }
+ *     }
+ */
+bookingRouter.get(
+  '/slots',
+  query('date').isDate({format: 'YYYY-MM-DD', strict: true}),
+  query('service_id').isInt({min: 1}).toInt(),
+  validationErrors,
+  getSlots
+);
+
+export default bookingRouter;

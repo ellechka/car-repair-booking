@@ -1,5 +1,7 @@
-import {addBooking, listBookings, updateBookingStatus} from '../models/booking-model.js';
-import {listServices} from '../models/service-model.js';
+import {addBooking, listBookings, updateBookingStatus, fetchDailyBookings} from '../models/booking-model.js';
+import {listServices, findServiceById} from '../models/service-model.js';
+import {getClosedReason} from '../models/holiday-model.js';
+import {freeStarts, earliestStart} from '../../utils/slots.js';
 
 const postBooking = async (req, res, next) => {
   const services = await listServices();
@@ -20,7 +22,8 @@ const postBooking = async (req, res, next) => {
       //vehicle_id: item.vehicle_id, "disabled" because we don't have a vehicle_id check for logged in users yet.
       vehicle_description: item.vehicle_description,
       booking_time: item.booking_time,
-      customer_notes: item.customer_notes
+      customer_notes: item.customer_notes,
+      hours: Math.ceil(service.duration_minutes / 60) // Calculate the duration in hours based on the service's duration in minutes
     });
   }
 
@@ -58,4 +61,22 @@ const patchBookingStatus = async (req, res, next) => {
   res.json({message: 'Booking status updated', bookingId: id, status});
 };
 
-export { postBooking, getBookings, getMyBookings, patchBookingStatus };
+const getSlots = async (req, res, next) => {
+  const {date, service_id} = req.query;
+  const closedReason = await getClosedReason(date);
+  if (closedReason) {
+    return res.json({slots: [], closedReason});
+  }
+  const service = await findServiceById(service_id);
+  if (!service || !service.is_active) {
+    const error = new Error(`Service with ID ${service_id} not found or is not active`);
+    error.status = 404;
+    return next(error);
+  }
+  const hours = Math.ceil(service.duration_minutes / 60);
+  const bookings = await fetchDailyBookings(date);
+  const slots = freeStarts(bookings, hours, earliestStart(date));
+  res.json({slots, closedReason: null});
+};
+
+export {postBooking, getBookings, getMyBookings, patchBookingStatus, getSlots};

@@ -1,4 +1,5 @@
 import promisePool from '../../utils/database.js';
+import {freeStarts, earliestStart} from '../../utils/slots.js';
 
 
 // Add a new booking with its items using a transaction to ensure data integrity
@@ -22,6 +23,17 @@ const addBooking = async (bookingData) => {
 
     // Insert each booking item into the booking_items table
     for (const item of bookingData.items) {
+      const date = item.booking_time.slice(0, 10); // Extract the date part from the booking_time
+      const startHour = Number(item.booking_time.slice(11, 13)); // Extract the hour part from the booking_time
+
+      const dayBookings = await fetchDailyBookings(date, conn, true); // Fetch bookings for the day with a lock to prevent race conditions
+
+      const free = freeStarts(dayBookings, item.hours, earliestStart(date)); // Get free start hours for the service duration
+      if (!free.includes(startHour)) {
+        const error = new Error(`Booking time ${item.booking_time} is not available`);
+        error.status = 409; // Conflict status code
+        throw error;
+      }
       await conn.execute(
         'INSERT INTO booking_items (booking_id, service_id, price_cents, vehicle_id, vehicle_description, booking_time, customer_notes) VALUES (?, ?, ?, ?, ?, ?, ?)',
         [bookingId, item.service_id, item.price_cents, item.vehicle_id ?? null, item.vehicle_description ?? null, item.booking_time, item.customer_notes ?? null]
@@ -32,7 +44,7 @@ const addBooking = async (bookingData) => {
   } catch (error) {
     await conn.rollback();
     throw error;
-  } finally { // Ensure the connection is released back to the pool 
+  } finally { // Ensure the connection is released back to the pool
     conn.release();
   }
 };
@@ -84,4 +96,20 @@ const updateBookingStatus = async (id, status) => {
   return result.affectedRows > 0;
 };
 
-export { addBooking, listBookings, updateBookingStatus };
+// Active bookings on one day, as {start, hours} for freeStarts
+const fetchDailyBookings = async (date, conn = promisePool, lock = false) => {
+  const [rows] = await conn.execute( // SQL query to get active bookings for a specific date with start hour and duration in hours.
+    `SELECT HOUR(bi.booking_time) AS start,
+    (s.duration_minutes + 59) DIV 60 AS hours
+    FROM booking_items bi
+    JOIN services s ON s.id = bi.service_id
+    JOIN bookings b ON b.id = bi.booking_id
+    WHERE b.status <> 'cancelled'
+    AND bi.booking_time >= ?
+    AND bi.booking_time <  ? + INTERVAL 1 DAY` + (lock ? ' FOR UPDATE' : ''), // lock the rows if requested, to prevent race conditions when checking availability and creating a booking
+    [date, date]
+  );
+  return rows;
+};
+
+export { addBooking, listBookings, updateBookingStatus,fetchDailyBookings };

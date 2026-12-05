@@ -49,7 +49,8 @@ export default function Layout() {
             <span>Address, Phone, email@example.com</span>
           </div>
           <div>
-            <span>Opening hours: Mon–Fri 8–20</span>
+            <span>Opening hours: Mon–Sat 8–20</span>
+            <span>Closed on holidays and Sundays</span>
             <span>© 2026 Autokorjaamo</span>
           </div>
         </footer>
