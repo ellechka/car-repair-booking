@@ -5,6 +5,8 @@ import serviceRouter from './routes/service-router.js';
 import bookingRouter from './routes/booking-router.js';
 import holidayRouter from './routes/holiday-router.js';
 import vehicleRouter from './routes/vehicle-router.js';
+import contactRouter from './routes/contact-router.js';
+
 
 const router = express.Router();
 
@@ -14,5 +16,7 @@ router.use('/services', serviceRouter);
 router.use('/bookings', bookingRouter);
 router.use('/holidays', holidayRouter);
 router.use('/users/me/vehicles', vehicleRouter);
+router.use('/contact', contactRouter);
+
 
 export default router;
