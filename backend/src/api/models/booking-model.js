@@ -51,19 +51,30 @@ const addBooking = async (bookingData) => {
 
 // List bookings with their items, grouped by booking.
 // All bookings (for employees), or only one user's when userId is given.
-const listBookings = async (userId = null) => {
+const listBookings = async ({userId, date} = {}) => {
+  const where = [];
+  const params = [];
+  if (userId) {
+    where.push('b.user_id = ?');
+    params.push(userId);
+  }
+  if (date) {
+    where.push('bi.booking_time >= ? AND bi.booking_time < ? + INTERVAL 1 DAY');
+    params.push(date, date);
+  }
   const [rows] = await promisePool.execute(
-    `SELECT b.id, b.status,
+    `SELECT b.id,
             COALESCE(u.name, b.guest_name) AS customer_name,
             COALESCE(u.phone, b.guest_phone) AS customer_phone,
+            bi.id AS item_id, bi.status, bi.bay, (s.duration_minutes + 59) DIV 60 AS hours,
             s.name AS service_name, bi.vehicle_description, bi.booking_time, bi.customer_notes
      FROM bookings b
      JOIN booking_items bi ON bi.booking_id = b.id
      JOIN services s ON s.id = bi.service_id
      LEFT JOIN users u ON u.id = b.user_id
-     ${userId ? 'WHERE b.user_id = ?' : ''}
-     ORDER BY bi.booking_time, b.id, bi.id`,
-    userId ? [userId] : []
+      ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
+      ORDER BY bi.booking_time, b.id, bi.id`,
+      params // Pass the parameters for the WHERE clause to prevent SQL injection
   );
 
   // Group the rows by booking ID, a Map keeps the order from the query
@@ -103,7 +114,6 @@ const fetchDailyBookings = async (date, conn = promisePool, lock = false) => {
     (s.duration_minutes + 59) DIV 60 AS hours
     FROM booking_items bi
     JOIN services s ON s.id = bi.service_id
-    JOIN bookings b ON b.id = bi.booking_id
     WHERE b.status <> 'cancelled'
     AND bi.booking_time >= ?
     AND bi.booking_time <  ? + INTERVAL 1 DAY` + (lock ? ' FOR UPDATE' : ''), // lock the rows if requested, to prevent race conditions when checking availability and creating a booking
