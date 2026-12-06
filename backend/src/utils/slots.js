@@ -20,7 +20,7 @@ export const freeStarts = (bookings, hours, minStart = OPEN) => {
   }
 
   const result = [];
-  const first = Math.max(OPEN, minStart); // first possible start hour for a service 
+  const first = Math.max(OPEN, minStart); // first possible start hour for a service
   const last = CLOSE - hours; // last possible start hour for a service of `hours` length
 
   for (let start = first; start <= last; start++) {
@@ -35,6 +35,17 @@ export const freeStarts = (bookings, hours, minStart = OPEN) => {
   }
   return result;
 };
+
+/**
+ * True if two jobs share at least one hour.
+ * @param {number} aStart - start hour of job A, e.g. 9
+ * @param {number} aHours - length of job A in hours
+ * @param {number} bStart - start hour of job B
+ * @param {number} bHours - length of job B in hours
+ * @returns {boolean}
+ */
+export const overlaps = (aStart, aHours, bStart, bHours) =>
+  aStart < bStart + bHours && bStart < aStart + aHours;
 
 /**
  * Earliest start hour allowed for a booking on `date` (the 2-hour rule).

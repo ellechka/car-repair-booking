@@ -2,13 +2,18 @@ import express from 'express';
 import {body, param, query} from 'express-validator';
 import {
   getBookings,
-  patchBookingStatus,
   postBooking,
   getSlots,
+  patchBookingItem,
 } from '../controllers/booking-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
-import {authenticateToken, optionalAuth, requireRole} from '../../middlewares/authentication.js';
+import {
+  authenticateToken,
+  optionalAuth,
+  requireRole,
+} from '../../middlewares/authentication.js';
 import {getClosedReason} from '../models/holiday-model.js';
+import {BAYS} from '../../utils/slots.js';
 
 const BOOKING_STATUSES = ['scheduled', 'in_progress', 'completed', 'cancelled'];
 
@@ -74,19 +79,24 @@ const bookingRouter = express.Router();
  * @apiName GetBookings
  * @apiGroup Bookings
  * @apiVersion 1.0.0
- * @apiDescription Lists all bookings with their items, ordered by booking time.
- *   Only for users with role <code>employee</code> or <code>admin</code>.
+ * @apiDescription Lists bookings with their items, ordered by booking time.
+ *   With <code>date</code>, only the items on that day are returned (the employee
+ *   day grid). Only for users with role <code>employee</code> or <code>admin</code>.
  *   The customer is the registered user, or the guest details for guest bookings.
  *
  * @apiUse TokenHeader
+ * @apiQuery {String} [date] Only items on this day, as <code>YYYY-MM-DD</code>.
  *
  * @apiSuccess {Object[]} bookings List of bookings.
  * @apiSuccess {Number} bookings.id Booking ID.
- * @apiSuccess {String="scheduled","in_progress","completed","cancelled"} bookings.status Booking status.
  * @apiSuccess {Object} bookings.customer Customer contact details.
  * @apiSuccess {String} bookings.customer.name Customer name.
  * @apiSuccess {String} bookings.customer.phone Customer phone number, or <code>null</code>.
- * @apiSuccess {Object[]} bookings.items Booked services.
+ * @apiSuccess {Object[]} bookings.items Booked services, one job each.
+ * @apiSuccess {Number} bookings.items.id Booking item ID, used by <code>PATCH /bookings/items/:id</code>.
+ * @apiSuccess {String="scheduled","in_progress","completed","cancelled"} bookings.items.status Job status.
+ * @apiSuccess {Number} bookings.items.bay Bay the job is assigned to, or <code>null</code> if not assigned yet.
+ * @apiSuccess {Number} bookings.items.hours Job length in whole hours.
  * @apiSuccess {String} bookings.items.service_name Service name.
  * @apiSuccess {String} bookings.items.vehicle_description Vehicle description.
  * @apiSuccess {String} bookings.items.booking_time Booking date and time.
@@ -95,10 +105,13 @@ const bookingRouter = express.Router();
  *     [
  *       {
  *         "id": 1,
- *         "status": "scheduled",
  *         "customer": {"name": "John Doe", "phone": "123456789"},
  *         "items": [
  *           {
+ *             "id": 11,
+ *             "status": "in_progress",
+ *             "bay": 1,
+ *             "hours": 1,
  *             "service_name": "Oil change",
  *             "vehicle_description": "Toyota Camry",
  *             "booking_time": "2026-12-03T07:00:00.000Z",
@@ -108,61 +121,100 @@ const bookingRouter = express.Router();
  *       }
  *     ]
  *
+ * @apiUse ValidationError
  * @apiUse UnauthorizedError
  * @apiUse ForbiddenError
  */
 
 /**
- * @api {patch} /bookings/:id/status Update booking status
- * @apiName PatchBookingStatus
+ * @api {patch} /bookings/items/:id Update a booking item
+ * @apiName PatchBookingItem
  * @apiGroup Bookings
  * @apiVersion 1.0.0
- * @apiDescription Changes the status of a booking.
- *   Only for users with role <code>employee</code> or <code>admin</code>.
+ * @apiDescription Changes the status and/or the bay of one job (booking item).
+ *   Send only the fields to change. Only for users with role
+ *   <code>employee</code> or <code>admin</code>. Rules:
+ *   a job can be <code>in_progress</code> only when it has a bay, and a bay holds
+ *   one active (not cancelled) job at a time.
  *
  * @apiUse TokenHeader
- * @apiParam {Number} id Booking ID.
- * @apiBody {String="scheduled","in_progress","completed","cancelled"} status New status.
+ * @apiParam {Number} id Booking item ID.
+ * @apiBody {String="scheduled","in_progress","completed","cancelled"} [status] New status.
+ * @apiBody {Number} [bay] Bay number 1–2, or <code>null</code> to unassign.
  *
  * @apiParamExample {json} Request-Example:
  *     {
+ *       "bay": 1,
  *       "status": "in_progress"
  *     }
  *
+ * @apiSuccess {String} message Confirmation message.
+ * @apiSuccess {Number} bookingItemId ID of the updated item.
+ * @apiSuccess {String} [status] The status sent, if any.
+ * @apiSuccess {Number} [bay] The bay sent, if any.
  * @apiSuccessExample {json} 200 OK:
  *     {
- *       "message": "Booking status updated",
- *       "bookingId": 1,
- *       "status": "in_progress"
+ *       "message": "Booking item updated",
+ *       "bookingItemId": 11,
+ *       "status": "in_progress",
+ *       "bay": 1
  *     }
  *
  * @apiUse ValidationError
  * @apiUse UnauthorizedError
  * @apiUse ForbiddenError
- * @apiError (404 Not Found) BookingNotFound No booking with this ID.
+ * @apiError (404 Not Found) BookingItemNotFound No booking item with this ID.
  * @apiErrorExample {json} 404 Not Found:
  *     {
  *       "error": {
- *         "message": "Booking with ID 999 not found",
+ *         "message": "Booking item with ID 999 not found",
  *         "status": 404
+ *       }
+ *     }
+ * @apiError (409 Conflict) NoBay The job would be <code>in_progress</code> without a bay.
+ * @apiErrorExample {json} 409 Conflict, no bay:
+ *     {
+ *       "error": {
+ *         "message": "Assign a bay before starting the job",
+ *         "status": 409
+ *       }
+ *     }
+ * @apiError (409 Conflict) BayTaken Another active job uses the bay at an overlapping time.
+ * @apiErrorExample {json} 409 Conflict, bay taken:
+ *     {
+ *       "error": {
+ *         "message": "Bay 1 is already booked at 10:00",
+ *         "status": 409
  *       }
  *     }
  */
 
-bookingRouter.route('/:id/status').patch(
+bookingRouter.route('/items/:id').patch(
   authenticateToken,
   requireRole('employee', 'admin'),
   param('id').isInt({min: 1}).toInt(),
   body('status')
+    .optional()
     .isIn(BOOKING_STATUSES)
-    .withMessage(`must be one of ${BOOKING_STATUSES.join(', ')}`),
+    .withMessage(`Status must be one of: ${BOOKING_STATUSES.join(', ')}`),
+  body('bay')
+    .optional({values: 'null'})
+    .isInt({min: 1, max: BAYS})
+    .withMessage(`must be a bay number 1-${BAYS}, or null`)
+    .toInt(),
   validationErrors,
-  patchBookingStatus
+  patchBookingItem
 );
 
 bookingRouter
   .route('/')
-  .get(authenticateToken, requireRole('employee', 'admin'), getBookings)
+  .get(
+    authenticateToken,
+    requireRole('employee', 'admin'),
+    query('date').optional().isDate({format: 'YYYY-MM-DD', strict: true}),
+    validationErrors,
+    getBookings
+  )
   .post(
     optionalAuth,
     body('items')
@@ -172,7 +224,9 @@ bookingRouter
     body('items.*.booking_time')
       .isISO8601({strict: true})
       .matches(onTheHour)
-      .withMessage('Booking time must be on the hour, e.g. 2026-12-28 13:00:00'),
+      .withMessage(
+        'Booking time must be on the hour, e.g. 2026-12-28 13:00:00'
+      ),
     body('items.*.vehicle_description')
       .trim()
       .isString()

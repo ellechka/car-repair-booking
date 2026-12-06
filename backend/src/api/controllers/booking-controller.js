@@ -1,4 +1,9 @@
-import {addBooking, listBookings, updateBookingStatus, fetchDailyBookings} from '../models/booking-model.js';
+import {
+  addBooking,
+  listBookings,
+  updateBookingItem,
+  fetchDailyBookings,
+} from '../models/booking-model.js';
 import {listServices, findServiceById} from '../models/service-model.js';
 import {getClosedReason} from '../models/holiday-model.js';
 import {freeStarts, earliestStart} from '../../utils/slots.js';
@@ -6,9 +11,9 @@ import {freeStarts, earliestStart} from '../../utils/slots.js';
 const postBooking = async (req, res, next) => {
   const services = await listServices();
 
-  const items = []
+  const items = [];
   for (const item of req.body.items) {
-    const service = services.find(s => s.id === item.service_id); // Find the service by ID from the list of services, price comes from the DB not from clien.
+    const service = services.find((s) => s.id === item.service_id); // Find the service by ID from the list of services, price comes from the DB not from clien.
     if (!service) {
       const error = new Error(`Service with ID ${item.service_id} not found`);
       error.status = 400;
@@ -23,7 +28,7 @@ const postBooking = async (req, res, next) => {
       vehicle_description: item.vehicle_description,
       booking_time: item.booking_time,
       customer_notes: item.customer_notes,
-      hours: Math.ceil(service.duration_minutes / 60) // Calculate the duration in hours based on the service's duration in minutes
+      hours: Math.ceil(service.duration_minutes / 60), // Calculate the duration in hours based on the service's duration in minutes
     });
   }
 
@@ -34,31 +39,20 @@ const postBooking = async (req, res, next) => {
     guest_email: req.body.guest?.email,
     guest_phone: req.body.guest?.phone,
     items,
-    });
-  res.status(201).json({ message: 'Booking created successfully', bookingId: booking_id });
+  });
+  res
+    .status(201)
+    .json({message: 'Booking created successfully', bookingId: booking_id});
 };
 
 // List the logged-in user's own bookings (profile view)
 const getMyBookings = async (req, res) => {
-  res.json(await listBookings(res.locals.user.id));
+  res.json(await listBookings({userId: res.locals.user.id}));
 };
 
-// List all bookings (employee view)
+// List all bookings by date (employee view)
 const getBookings = async (req, res) => {
-  res.json(await listBookings());
-};
-
-// Change the status of a booking
-const patchBookingStatus = async (req, res, next) => {
-  const {id} = req.params;
-  const {status} = req.body;
-  const updated = await updateBookingStatus(id, status);
-  if (!updated) {
-    const error = new Error(`Booking with ID ${id} not found`);
-    error.status = 404;
-    return next(error);
-  }
-  res.json({message: 'Booking status updated', bookingId: id, status});
+  res.json(await listBookings({date: req.query.date}));
 };
 
 const getSlots = async (req, res, next) => {
@@ -69,7 +63,9 @@ const getSlots = async (req, res, next) => {
   }
   const service = await findServiceById(service_id);
   if (!service || !service.is_active) {
-    const error = new Error(`Service with ID ${service_id} not found or is not active`);
+    const error = new Error(
+      `Service with ID ${service_id} not found or is not active`
+    );
     error.status = 404;
     return next(error);
   }
@@ -79,4 +75,22 @@ const getSlots = async (req, res, next) => {
   res.json({slots, closedReason: null});
 };
 
-export {postBooking, getBookings, getMyBookings, patchBookingStatus, getSlots};
+const patchBookingItem = async (req, res, next) => {
+  const {id} = req.params;
+  const {status, bay} = req.body;
+  const updated = await updateBookingItem(id, {status, bay});
+  if (!updated) {
+    const error = new Error(`Booking item with ID ${id} not found`);
+    error.status = 404;
+    return next(error);
+  }
+  res.json({message: 'Booking item updated', bookingItemId: id, status, bay});
+};
+
+export {
+  postBooking,
+  getBookings,
+  getMyBookings,
+  getSlots,
+  patchBookingItem,
+};

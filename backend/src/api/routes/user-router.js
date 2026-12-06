@@ -182,11 +182,14 @@ userRouter
  *
  * @apiSuccess {Object[]} bookings List of bookings.
  * @apiSuccess {Number} bookings.id Booking ID.
- * @apiSuccess {String="scheduled","in_progress","completed","cancelled"} bookings.status Booking status.
  * @apiSuccess {Object} bookings.customer Customer contact details.
  * @apiSuccess {String} bookings.customer.name Customer name.
  * @apiSuccess {String} bookings.customer.phone Customer phone number, or <code>null</code>.
- * @apiSuccess {Object[]} bookings.items Booked services.
+ * @apiSuccess {Object[]} bookings.items Booked services, one job each.
+ * @apiSuccess {Number} bookings.items.id Booking item ID.
+ * @apiSuccess {String="scheduled","in_progress","completed","cancelled"} bookings.items.status Job status.
+ * @apiSuccess {Number} bookings.items.bay Bay the job is assigned to, or <code>null</code>.
+ * @apiSuccess {Number} bookings.items.hours Job length in whole hours.
  * @apiSuccess {String} bookings.items.service_name Service name.
  * @apiSuccess {String} bookings.items.vehicle_description Vehicle description.
  * @apiSuccess {String} bookings.items.booking_time Booking date and time.
