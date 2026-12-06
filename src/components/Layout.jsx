@@ -1,7 +1,8 @@
 import { Link, Outlet, useLocation, useNavigate } from "react-router";
-import MenuDrawer from "./MenuDrawer/MenuDrawer.jsx";
 import { useAuth } from "../AuthContext";
 import {useCart} from "../CartContext";
+import logo from "../assets/autokorjaamo_logo_header_120px.png";
+import cartIcon from "../assets/svg_icons/cart-large-minimalistic-svgrepo-com.svg";
 import "./Layout.css";
 
 export default function Layout() {
@@ -21,23 +22,32 @@ export default function Layout() {
   return (
     <div className={`site-layout${isEmployeePage ? " employee-layout" : ""}`}>
       <header className="site-nav">
-        <Link className="site-brand" to="/">Autokorjaamo</Link>
+        <Link className="site-brand" to="/" aria-label="Autokorjaamo home">
+          <img src={logo} alt="Autokorjaamo" />
+        </Link>
         {!isEmployeePage && (
           <nav className="site-page-nav" aria-label="Main navigation">
             <Link to="/">Home</Link>
+            <Link to="/services">Services</Link>
+            <Link to="/faq">FAQ</Link>
+            <Link to="/contact">Contact</Link>
             {isAuthenticated && ["employee", "admin"].includes(userRole) && <Link to="/employee">Employee page</Link>}
             {isAuthenticated && <Link to="/profile">Profile</Link>}
-            <Link to="/cart">Cart ({items.length})</Link>
           </nav>
         )}
-        <nav className="site-account-nav" aria-label="Account navigation">
-          {isAuthenticated ? (
-            <button type="button" onClick={handleLogout}>Log out</button>
-          ) : (
-            <Link to="/login">Log in/Register</Link>
-          )}
-        </nav>
-        {!isEmployeePage && <MenuDrawer />}
+        <div className="site-right-nav">
+          <Link className="site-cart-link" to="/cart" aria-label={`Cart (${items.length})`}>
+            <img src={cartIcon} alt="" />
+            <span>{items.length}</span>
+          </Link>
+          <nav className="site-account-nav" aria-label="Account navigation">
+            {isAuthenticated ? (
+              <button type="button" onClick={handleLogout}>Log out</button>
+            ) : (
+              <Link className="site-login-link" to="/login">Log in/Register</Link>
+            )}
+          </nav>
+        </div>
       </header>
       <div className={`site-content${isEmployeePage ? " employee-content" : ""}`}>
         <Outlet />
