@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { AuthContext } from './AuthContext';
 import CartProvider from './CartProvider';
 import Employee from './views/Employee';
+import Admin from './views/Admin';
 import Layout from './components/Layout';
 import Profile from './views/Profile';
 import Guest from './views/Guest';
@@ -36,6 +37,12 @@ const App = () => {
                path="/employee"
                element={isAuthenticated && ['employee', 'admin'].includes(userRole)
                  ? <Employee />
+                 : <Navigate to="/login" replace />}
+             />
+             <Route
+               path="/admin"
+               element={isAuthenticated && userRole === 'admin'
+                 ? <Admin />
                  : <Navigate to="/login" replace />}
              />
              <Route path="/login" element={<LoginPage />} />
