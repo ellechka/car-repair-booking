@@ -189,8 +189,10 @@ const Booking = () => {
         {message && (
           <div className="booking-added">
             <p className="booking-message">{message}</p>
-            <Link to="/services">Go to services</Link>
-            <Link to="/cart">Go to cart</Link>
+            <div className="booking-added-links">
+              <Link to="/services"><span aria-hidden="true">←</span> Back to services</Link>
+              <Link to="/cart">Go to cart <span aria-hidden="true">→</span></Link>
+            </div>
           </div>
         )}
       </form>

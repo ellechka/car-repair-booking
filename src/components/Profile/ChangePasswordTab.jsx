@@ -54,10 +54,15 @@ const ChangePasswordTab = () => {
     }
 
     return (
-        <section id="panel-changePassword" role="tabpanel" aria-labelledby="tab-changePassword">
-            <h2>Change password</h2>
+        <section className="profile-tab-panel" id="panel-changePassword" role="tabpanel" aria-labelledby="tab-changePassword">
+            <h2>Change your password</h2>
+            <p className="profile-tab-description">
+                Update your password to keep your account secure and protect your personal information.
+            </p>
 
-            <form onSubmit={handlePasswordSubmit}>
+            {passwordMessage && <p role="status">{passwordMessage}</p>}
+
+            <form className="profile-password-form" onSubmit={handlePasswordSubmit}>
                 <label htmlFor="current-password">Current password</label>
                 <input
                     id="current-password"
@@ -94,9 +99,19 @@ const ChangePasswordTab = () => {
                 />
 
                 {passwordError && <p role="alert">{passwordError}</p>}
-                {passwordMessage && <p role="status">{passwordMessage}</p>}
-                <button type="submit" disabled={passwordSaving}>
-                    {passwordSaving ? 'Updating...' : 'Update password'}
+                <button className="profile-save-button" type="submit" disabled={passwordSaving}>
+                    {passwordSaving ? 'Saving...' : 'Save changes'}
+                </button>
+                <button
+                    className="profile-cancel-button"
+                    type="button"
+                    onClick={() => {
+                        setPasswords(EMPTY_PASSWORDS);
+                        setPasswordError('');
+                        setPasswordMessage('');
+                    }}
+                >
+                    Cancel
                 </button>
             </form>
         </section>

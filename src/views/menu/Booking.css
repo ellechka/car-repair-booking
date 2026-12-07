@@ -178,10 +178,32 @@
 }
 
 .booking-added {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 12px;
+}
+
+.booking-added-links {
+  display: flex;
+  justify-content: space-between;
+}
+
+.booking-added-links a {
+  align-items: center;
+  color: #356eb3;
+  display: inline-flex;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.booking-added-links a:last-child {
+  color: #174b38;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.booking-added-links a:hover,
+.booking-added-links a:focus-visible {
+  text-decoration: underline;
 }
 
 .booking-error {

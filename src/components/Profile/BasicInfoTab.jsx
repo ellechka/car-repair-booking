@@ -8,7 +8,7 @@ const BasicInfoTab = ({ profile, onProfileChange }) => {
     const { patchProfile } = useUser();
 
     const [draft, setDraft] = useState(trimFields(profile, PROFILE_FIELDS));
-    const [editing, setEditing] = useState(false);
+    const [editing, setEditing] = useState(true);
     const [saving, setSaving] = useState(false);
     const [saveError, setSaveError] = useState('');
     const [message, setMessage] = useState('');
@@ -75,13 +75,16 @@ const BasicInfoTab = ({ profile, onProfileChange }) => {
     }
 
     return (
-        <section id="panel-basicInfo" role="tabpanel" aria-labelledby="tab-basicInfo">
+        <section className="profile-tab-panel" id="panel-basicInfo" role="tabpanel" aria-labelledby="tab-basicInfo">
             <h2>Basic info</h2>
+            <p className="profile-tab-description">
+                In this section, you can update your personal information, including your name, email address and phone number.
+            </p>
 
             {message && <p role="status">{message}</p>}
 
             {editing ? (
-                <form onSubmit={handleSubmit}>
+                <form className="profile-basic-form" onSubmit={handleSubmit}>
                     <label htmlFor="profile-name">Name</label>
                     <input id="profile-name" name="name" value={draft.name} onChange={handleChange} required />
 
@@ -92,8 +95,8 @@ const BasicInfoTab = ({ profile, onProfileChange }) => {
                     <input id="profile-phone" name="phone" type="tel" value={draft.phone} onChange={handleChange} />
 
                     {saveError && <p role="alert">{saveError}</p>}
-                    <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save changes'}</button>
-                    <button type="button" onClick={cancelEditing}>Cancel</button>
+                    <button className="profile-save-button" type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save changes'}</button>
+                    <button className="profile-cancel-button" type="button" onClick={cancelEditing}>Cancel</button>
                 </form>
             ) : (
                 <>

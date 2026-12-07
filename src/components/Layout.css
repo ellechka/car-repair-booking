@@ -87,6 +87,26 @@
   width: 28px;
 }
 
+.site-profile-link {
+  align-items: center;
+  display: flex;
+  background-color: #fff;
+  border-radius: 50%;
+  padding: 3px;
+  transition: opacity 0.2s ease;
+}
+
+.site-profile-link img {
+  display: block;
+  height: 26px;
+  width: 26px;
+}
+
+.site-profile-link:hover,
+.site-profile-link:focus-visible {
+  opacity: 0.7;
+}
+
 .site-page-nav {
   gap: 81px;
   justify-content: center;

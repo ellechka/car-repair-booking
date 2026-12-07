@@ -1,6 +1,6 @@
-import { useUser, useVehicles } from "../hooks/apiHooks.js";
+import { useUser } from "../hooks/apiHooks.js";
 import {useEffect, useState} from "react";
-import {useNavigate} from "react-router";
+import {Link, useNavigate} from "react-router";
 import "./Profile.css";
 import BasicInfoTab from "../components/Profile/BasicInfoTab.jsx";
 import ChangePasswordTab from "../components/Profile/ChangePasswordTab.jsx";
@@ -11,8 +11,8 @@ import BookingsTab from "../components/Profile/BookingsTab.jsx";
 const TABS = [
     { id: 'basicInfo', label: 'Basic info' },
     { id: 'changePassword', label: 'Change password' },
-    { id: 'vehicles', label: 'Vehicles' },
-    { id: 'bookings', label: 'Bookings' },
+    { id: 'vehicles', label: 'My vehicles' },
+    { id: 'bookings', label: 'My bookings' },
 ];
 
 /* The profile page allows the user to change their personal data and vehicle data,
@@ -71,32 +71,33 @@ const Profile = () => {
     }
 
     return (
-        <main className="profile">
+        <main className="profile profile-page">
+            <Link className="profile-back-link" to="/">← Back to home</Link>
             <h1>Profile</h1>
 
-            {/* Container for the profile tab buttons, announced as a tab list. */}
-            <div role="tablist" aria-label="Profile sections">
-                {/* Render one tab button for each entry in the TABS array. */}
-                {TABS.map((tab) => (
-                    <button key={tab.id}
-                            id={`tab-${tab.id}`}
-                            type="button"
-                            role="tab"
-                            aria-selected={activeTab === tab.id}
-                            aria-controls={`panel-${tab.id}`}
-                            onClick={() => setActiveTab(tab.id)}
-                    >
-                        {tab.label}
-                    </button>
-                ))}
-            </div>
+            <div className="profile-surface">
+                <div role="tablist" aria-label="Profile sections">
+                    {TABS.map((tab) => (
+                        <button key={tab.id}
+                                id={`tab-${tab.id}`}
+                                type="button"
+                                role="tab"
+                                aria-selected={activeTab === tab.id}
+                                aria-controls={`panel-${tab.id}`}
+                                onClick={() => setActiveTab(tab.id)}
+                        >
+                            {tab.label}
+                        </button>
+                    ))}
+                </div>
 
-            {activeTab === 'basicInfo' && (
-                <BasicInfoTab profile={profile} onProfileChange={setProfile} />
-            )}
-            {activeTab === 'changePassword' && <ChangePasswordTab />}
-            {activeTab === 'vehicles' && <VehiclesTab />}
-            {activeTab === 'bookings' && <BookingsTab />}
+                {activeTab === 'basicInfo' && (
+                    <BasicInfoTab profile={profile} onProfileChange={setProfile} />
+                )}
+                {activeTab === 'changePassword' && <ChangePasswordTab />}
+                {activeTab === 'vehicles' && <VehiclesTab />}
+                {activeTab === 'bookings' && <BookingsTab />}
+            </div>
         </main>
     );
 }
