@@ -18,6 +18,14 @@
   flex: 1;
 }
 
+.site-content > main:not([class]) {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 1400px;
+  padding-inline: 40px;
+  width: 100%;
+}
+
 .employee-content {
   display: flex;
   min-height: 0;
@@ -241,6 +249,10 @@
 }
 
 @media (max-width: 650px) {
+  .site-content > main:not([class]) {
+    padding-inline: 16px;
+  }
+
   .site-nav {
     grid-template-columns: 1fr;
     gap: 12px 16px;

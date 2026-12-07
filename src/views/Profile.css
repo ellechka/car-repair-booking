@@ -2,7 +2,7 @@
   box-sizing: border-box;
   margin: 0 auto;
   max-width: 1400px;
-  padding: 32px 20px;
+  padding: 32px 40px;
   width: 100%;
 }
 
@@ -129,7 +129,7 @@
 
 @media (max-width: 600px) {
   .profile {
-    padding: 24px 14px;
+    padding: 24px 16px;
   }
 
   .profile [role="tabpanel"] {
