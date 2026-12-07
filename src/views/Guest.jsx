@@ -63,7 +63,7 @@ const Guest = () => {
                     <p>{formatPrice(service.price_cents)}</p>
                     <small>approx. {service.duration_minutes} min</small>
                   </div>
-                  <Link className="repair-card-button" onClick={scrollToPageTop} to="/services">Book now</Link>
+                  <Link className="repair-card-button" onClick={scrollToPageTop} to="/booking" state={{ service }}>Book now</Link>
                 </article>
               ))}
             </div>
