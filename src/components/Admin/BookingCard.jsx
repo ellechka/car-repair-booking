@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { formatPrice } from '../../views/menu/booking.jsx';
+import formatPrice from '../../utils/formatPrice';
 import { BOOKING_STATUSES, toDbDateTime } from './AddBookingForm.jsx';
 
 // Convert the booking items to a draft format for editing

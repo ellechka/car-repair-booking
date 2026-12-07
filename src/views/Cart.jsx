@@ -2,9 +2,8 @@ import {useEffect, useState} from 'react';
 import {useCart} from '../CartContext';
 import {useAuth} from '../AuthContext';
 import {useBooking, useUser} from '../hooks/apiHooks';
+import formatPrice from '../utils/formatPrice';
 import './Login.css';
-
-const formatPrice = (cents) => `${(cents / 100).toFixed(2)} €`;
 
 const regexEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 

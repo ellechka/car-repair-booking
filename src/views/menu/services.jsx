@@ -1,9 +1,9 @@
-import {formatPrice} from './booking.jsx';
 import './Services.css';
 import { Link } from "react-router";
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../AuthContext';
 import { useServiceAdmin, useServices } from '../../hooks/apiHooks';
+import formatPrice from '../../utils/formatPrice';
 import searchIcon from '../../assets/svg_icons/search-svgrepo-com.svg';
 
 /*

@@ -7,7 +7,7 @@ import certificateIcon from '../assets/svg_icons/certificate-svgrepo-com(1).svg'
 import priceIcon from '../assets/svg_icons/price-tag-svgrepo-com(1).svg';
 import GarageMap from '../components/GarageMap';
 import { useServices } from '../hooks/apiHooks';
-import { formatPrice } from './menu/booking.jsx';
+import formatPrice from '../utils/formatPrice';
 import './Guest.css';
 
 const address = 'Mannerheimintie 1, 00101 Helsinki, Finland';
