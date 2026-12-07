@@ -1,4 +1,12 @@
 
+.contact-details p {
+    margin: 0 0 16px;
+}
+
+.contact-details p:last-child {
+    margin-bottom: 0;
+}
+
 .form-field textarea {
     width: 100%;
     padding: 10px 12px;
@@ -20,4 +28,12 @@
 .submit-button:disabled {
     opacity: 0.6;
     cursor: default;
+}
+
+.opening-hours {
+  color: green;
+}
+
+.closed-hours {
+  color: #AC6A00;
 }
