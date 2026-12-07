@@ -4,6 +4,7 @@ import {useCart} from "../CartContext";
 import { useBackToTop } from "../hooks/apiHooks";
 import logo from "../assets/autokorjaamo_logo_header.webp";
 import cartIcon from "../assets/svg_icons/cart-large-minimalistic-svgrepo-com.svg";
+import userIcon from "../assets/svg_icons/user-svgrepo-com.svg";
 import arrowUpIcon from "../assets/svg_icons/arrow-up-square-svgrepo-com.svg";
 import linkedinIcon from "../assets/svg_icons/linkedin-svgrepo-com.svg";
 import instagramIcon from "../assets/svg_icons/instagram-svgrepo-com.svg";
@@ -38,7 +39,6 @@ export default function Layout() {
             <Link to="/contact">Contact</Link>
             {isAuthenticated && ["employee", "admin"].includes(userRole) && <Link to="/employee">Employee page</Link>}
             {isAuthenticated && userRole === 'admin' && (<Link to="/admin">Admin</Link>)}
-            {isAuthenticated && <Link to="/profile">Profile</Link>}
           </nav>
         )}
         <div className="site-right-nav">
@@ -46,6 +46,11 @@ export default function Layout() {
             <img src={cartIcon} alt="" />
             <span>{items.length}</span>
           </Link>
+          {isAuthenticated && (
+            <Link className="site-profile-link" to="/profile" aria-label="Profile">
+              <img src={userIcon} alt="" />
+            </Link>
+          )}
           <nav className="site-account-nav" aria-label="Account navigation">
             {isAuthenticated ? (
               <button type="button" onClick={handleLogout}>Log out</button>
