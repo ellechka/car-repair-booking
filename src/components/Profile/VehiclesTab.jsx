@@ -57,8 +57,11 @@ const VehiclesTab = () => {
     }
 
     return (
-        <section id="panel-vehicles" role="tabpanel" aria-labelledby="tab-vehicles">
-            <h2>Vehicles</h2>
+        <section className="profile-tab-panel profile-vehicles-panel" id="panel-vehicles" role="tabpanel" aria-labelledby="tab-vehicles">
+            <h2>My vehicles</h2>
+            <p className="profile-tab-description">
+                Add new vehicles, update their details or remove vehicles from your account whenever you need.
+            </p>
 
             {error && <p role="alert">{error}</p>}
             {message && <p role="status">{message}</p>}
@@ -66,15 +69,15 @@ const VehiclesTab = () => {
             {adding ? (
                 <AddVehicleForm onAdd={handleAdd} onCancel={() => setAdding(false)} />
             ) : (
-                <button type="button" onClick={() => { setMessage(''); setAdding(true); }}>
-                    Add new vehicle
+                <button className="profile-add-vehicle-button" type="button" onClick={() => { setMessage(''); setAdding(true); }}>
+                    <span aria-hidden="true">+</span> Add new vehicle
                 </button>
             )}
 
             {vehicles === null && !error && <p>Loading...</p>}
             {vehicles?.length === 0 && <p>No vehicles yet.</p>}
 
-            <ul className="vehicle-list">
+            <ul className="vehicle-list profile-vehicle-list">
                 {vehicles?.map((v) => (
                     <VehicleCard key={v.id} vehicle={v} onSave={handleSave} onDelete={handleDelete} />
                 ))}
