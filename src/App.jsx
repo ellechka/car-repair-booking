@@ -1,6 +1,7 @@
 import {BrowserRouter, Navigate, Route, Routes} from 'react-router';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { AuthContext } from './AuthContext';
+import { useUser } from './hooks/apiHooks';
 import CartProvider from './CartProvider';
 import Employee from './views/Employee';
 import Admin from './views/Admin';
@@ -18,6 +19,25 @@ import Cart from './views/Cart';
 const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userRole, setUserRole] = useState(null);
+  // Nothing to check if there is no saved token
+  const [authChecked, setAuthChecked] = useState(!localStorage.getItem('token'));
+  const { getUserByToken } = useUser();
+
+  // Restore the login from the saved token after a page refresh
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    getUserByToken(token)
+      .then((user) => {
+        setIsAuthenticated(true);
+        setUserRole(user.role);
+      })
+      .catch(() => localStorage.removeItem('token'))
+      .finally(() => setAuthChecked(true));
+  }, [getUserByToken]);
+
+  // Wait for the check so protected routes don't redirect to /login too early
+  if (!authChecked) return null;
 
   return (
      <BrowserRouter>
