@@ -15,6 +15,9 @@ This includes planned services such as oil or tire change, and services related 
 - See the auto repair shop location on the map
 - See the list of available services
 - Book any service for any given date and time (except the Finnish bank holidays)
+- Book several services at once using the cart
+- See only the free time slots when choosing a time
+- Book without an account, as a guest
 - See the status of their booking (awaiting processing/in process/done)
 - Store information about multiple different vehicles for easier checkout
 - Send questions and inquires
