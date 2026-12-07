@@ -2,111 +2,203 @@
   box-sizing: border-box;
   margin: 0 auto;
   max-width: 1400px;
-  padding: 8px 40px 24px;
+  padding: 16px 40px 48px;
+  width: 100%;
 }
 
-.booking-page h1 {
-  font-size: 1.67rem;
-  margin: 0 0 12px;
+.booking-back-link {
+  align-items: center;
+  color: #777;
+  display: inline-flex;
+  font-size: 1.25rem;
+  gap: 8px;
+  margin-bottom: 14px;
+  text-decoration: none;
+}
+
+.booking-back-link span {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.booking-back-link:hover,
+.booking-back-link:focus-visible {
+  color: #356eb3;
+}
+
+.booking-intro {
+  margin-bottom: 16px;
+}
+
+.booking-intro h1 {
+  color: #000;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.booking-intro p {
+  color: #777;
+  font-size: 1rem;
+  margin: 0;
 }
 
 .booking-form {
+  background: #c9d9e4;
+  border-radius: 8px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
+  margin: 0 auto;
+  max-width: 758px;
+  padding: 20px;
+}
+
+.booking-service-summary h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.booking-service-summary p {
+  margin: 0;
 }
 
 .booking-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  font-weight: 500;
+  gap: 6px;
 }
 
 .booking-field input,
 .booking-field select,
 .booking-field textarea {
-  font: inherit;
-  padding: 8px;
-  border: 1px solid #ccc;
+  background: #fff;
+  border: 0;
   border-radius: 6px;
-}
-
-.booking-form > button {
-  align-self: flex-start;
+  box-sizing: border-box;
   font: inherit;
-  padding: 8px 20px;
-  border-radius: 6px;
-  cursor: pointer;
+  font-weight: 400;
+  padding: 9px 12px;
+  width: 100%;
 }
 
-.booking-form > button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
+.booking-field input:focus,
+.booking-field select:focus,
+.booking-field textarea:focus {
+  outline: 2px solid rgb(53 110 179 / 35%);
 }
 
-.booking-message {
-  margin: 0;
-  color: #2e7d32;
+.booking-field textarea {
+  resize: vertical;
 }
-.booking-added {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-.booking-error {
-  margin: 0;
-  color: #b00020;
-}
-/*react-day-picker = rpd*/
+
 .booking-page .rdp-root {
-  --rdp-accent-color: #2f6fb5;
-  --rdp-today-color: #2f6fb5;
+  --rdp-accent-color: #356eb3;
+  --rdp-today-color: #356eb3;
+  background: #fff;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin: 8px auto 0;
+  padding: 8px;
+  width: fit-content;
 }
+
 .booking-page .rdp-caption {
-  font-size: 2rem;
+  font-size: 1rem;
 }
+
 .booking-page .rdp-disabled {
   color: #999;
   text-decoration: line-through;
 }
-.today-button {
-  align-self: flex-start;
-  font: inherit;
-  padding: 3px 6px;
-  border-radius: 6px;
-  cursor: pointer;
-  background-color: #2f6fb5;
-  color: white;
-}
+
 .booking-page .rdp-today {
-  font-weight: bold;
+  font-weight: 600;
   text-decoration: underline;
 }
+
+.today-button {
+  align-self: flex-start;
+  background: transparent;
+  border: 0;
+  color: #356eb3;
+  cursor: pointer;
+  font: inherit;
+  padding: 4px 0;
+}
+
 .slot-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .slot-button {
-  font: inherit;
-  padding: 6px 20px;
-  border: 1px solid #2f6fb5;
+  background: #fff;
+  border: 1px solid #356eb3;
   border-radius: 6px;
-  background: white;
-  color: #2f6fb5;
+  color: #356eb3;
   cursor: pointer;
-  margin: 2px 0;
+  font: inherit;
+  padding: 6px 16px;
 }
 
 .slot-button[aria-pressed='true'] {
-  background: #2f6fb5;
-  color: white;
+  background: #356eb3;
+  color: #fff;
+}
+
+.booking-submit-button {
+  background: #356eb3;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.25rem;
+  padding: 12px 20px;
+  width: 100%;
+}
+
+.booking-submit-button:hover:not(:disabled) {
+  background: #28578f;
+}
+
+.booking-submit-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.booking-message {
+  color: #26734d;
+  margin: 0;
+}
+
+.booking-added {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.booking-error {
+  color: #c62828;
+  margin: 0;
 }
 
 @media (max-width: 650px) {
   .booking-page {
-    padding-inline: 16px;
+    padding: 16px 16px 32px;
+  }
+
+  .booking-form {
+    padding: 16px;
+  }
+
+  .booking-intro p {
+    line-height: 1.4;
   }
 }
