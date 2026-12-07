@@ -1,0 +1,78 @@
+
+.admin-page {
+  max-width: 1000px;
+}
+
+.admin-list {
+  list-style: none;
+  padding: 0;
+}
+
+.admin-card {
+  background: #fff;
+  border: 1px solid #dfe7f1;
+  border-radius: 6px;
+  margin: 12px 0;
+  padding: 16px;
+}
+
+.admin-card h3 {
+  margin-top: 0;
+}
+
+.admin-card label {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.admin-page select,
+.admin-page textarea {
+  border: 1px solid #ccd3df;
+  border-radius: 4px;
+  font: inherit;
+  padding: 8px 10px;
+}
+
+.admin-page .admin-checkbox {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.admin-page .admin-checkbox input {
+  width: auto;
+}
+
+.admin-page button.admin-delete {
+  background: #b42318;
+}
+
+.admin-page button.admin-delete:hover {
+  background: #8c1b12;
+}
+
+.admin-page button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.admin-badge {
+  background: #e6ebf2;
+  border-radius: 10px;
+  color: #43536a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-left: 8px;
+  padding: 2px 8px;
+  vertical-align: middle;
+}
+
+.admin-badge.status-scheduled { background: #e3edf9; color: #28578f; }
+.admin-badge.status-in_progress { background: #fff4d6; color: #7a5a00; }
+.admin-badge.status-completed { background: #e3f4ea; color: #26734d; }
+.admin-badge.status-cancelled { background: #f9e3e1; color: #b42318; }
+
+.admin-message-text {
+  white-space: pre-wrap;
+}
