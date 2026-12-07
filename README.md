@@ -35,8 +35,9 @@ Frontend is using React and backend via Express.js. MariaDB is used as a SQL dat
 #### Backend
 1. Go to the `./backend` directory
 2. Start MariaDB instance and run the initialization SQL scripts (can be found in the `./backend/database` directory)
-3. Install the dependencies by running `npm install`
-4. Run the backend using the `npm run dev` command
+3. Copy `.env.example` to `.env` and fill in the database credentials and `JWT_SECRET`
+4. Install the dependencies by running `npm install`
+5. Run the backend using the `npm run dev` command
 
 #### Frontend
 
@@ -51,6 +52,8 @@ The `compose.yml` contains all the necessary Docker Compose configuration to run
 
 1. Copy `.env.example` to `.env` and update variables if necessary
 2. Run `docker compose up --build --detach` to start the project in the background
+3. Run the initialization SQL scripts (can be found in the `./backend/database` directory) inside the `mariadb` container, e.g.
+   `docker compose exec -T mariadb mariadb -u root -p<DB_ROOT_PASSWORD> <DB_NAME> < backend/database/<script>.sql`
 
 ## Links
 - [UI mockups]()
