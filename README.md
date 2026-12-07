@@ -57,7 +57,3 @@ The `compose.yml` contains all the necessary Docker Compose configuration to run
 
 ## Links
 - [UI mockups]()
-
-## Credits
-
-- Frontpage garage picture: Photo by <a href="https://unsplash.com/@dextarstudio?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Dextar Studio</a> on <a href="https://unsplash.com/photos/mechanic-working-on-a-car-engine-in-a-workshop-XP8o9_Arwqg?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
