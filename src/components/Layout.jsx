@@ -2,7 +2,7 @@ import { Link, Outlet, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../AuthContext";
 import {useCart} from "../CartContext";
 import { useBackToTop } from "../hooks/apiHooks";
-import logo from "../assets/autokorjaamo_logo_header_120px.png";
+import logo from "../assets/autokorjaamo_logo_header.webp";
 import cartIcon from "../assets/svg_icons/cart-large-minimalistic-svgrepo-com.svg";
 import arrowUpIcon from "../assets/svg_icons/arrow-up-square-svgrepo-com.svg";
 import linkedinIcon from "../assets/svg_icons/linkedin-svgrepo-com.svg";
