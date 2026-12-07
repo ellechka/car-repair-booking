@@ -235,13 +235,22 @@ bookingRouter
       .isString()
       .isLength({max: 500})
       .optional({nullable: true}),
-    body('guest.name').trim().isString().isLength({min: 1, max: 100}),
+    body('guest.name')
+      .if((value, {req}) => !req.headers['authorization'])
+      .trim()
+      .isString()
+      .isLength({min: 1, max: 100}),
     body('guest.email')
+      .if((value, {req}) => !req.headers['authorization'])
       .trim()
       .customSanitizer((value) => value.toLowerCase())
       .isEmail()
       .withMessage('must be a valid email'),
-    body('guest.phone').trim().isString().isLength({min: 7, max: 20}), // according to google, shortes possible number in EU is 7 digits, longest 20
+    body('guest.phone')
+      .if((value, {req}) => !req.headers['authorization'])
+      .trim()
+      .isString()
+      .isLength({min: 7, max: 20}), // according to google, shortes possible number in EU is 7 digits, longest 20
     body('items.*.booking_time').custom(async (value) => {
       const closedReason = await getClosedReason(value);
       if (closedReason) {
