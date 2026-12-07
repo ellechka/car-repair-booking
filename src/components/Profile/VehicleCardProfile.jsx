@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { trimFields, isUnchanged } from '../../utils/formHelpers.js';
+import carIcon from '../../assets/svg_icons/car-svgrepo-com.svg';
 
 const VEHICLE_FIELDS = ['make', 'model', 'year', 'plate', 'vin'];
 const FIELD_LABELS = { make: 'Make', model: 'Model', year: 'Year', plate: 'Plate', vin: 'VIN' };
 
-const VehicleCard = ({ vehicle, onSave, onDelete }) => {
+const VehicleCardProfile = ({ vehicle, onSave, onDelete }) => {
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState(trimFields(vehicle, VEHICLE_FIELDS));
     const [saving, setSaving] = useState(false);
@@ -59,17 +60,24 @@ const VehicleCard = ({ vehicle, onSave, onDelete }) => {
     if (!editing) {
         return (
             <li className="vehicle-card">
-                <h3>{vehicle.make} {vehicle.model} {vehicle.year}</h3>
-                <p>Plate: {vehicle.plate}</p>
-                <p>VIN: {vehicle.vin}</p>
-                <button type="button" onClick={startEditing}>Edit</button>
-                <button type="button" onClick={() => onDelete(vehicle.id)}>Delete</button>
+                <div className="vehicle-card-heading">
+                    <img src={carIcon} alt="" aria-hidden="true" />
+                    <h3>{vehicle.make} {vehicle.model} {vehicle.year}</h3>
+                </div>
+                <div className="vehicle-card-details">
+                    <p>Plate: {vehicle.plate}</p>
+                    <p>VIN-number: {vehicle.vin || 'Not provided'}</p>
+                </div>
+                <div className="vehicle-card-actions">
+                    <button type="button" onClick={startEditing}>Edit</button>
+                    <button type="button" onClick={() => onDelete(vehicle.id)}>Delete</button>
+                </div>
             </li>
         );
     }
 
     return (
-        <li className="vehicle-card">
+        <li className="vehicle-card vehicle-card-editing">
             <form onSubmit={handleSubmit}>
                 {VEHICLE_FIELDS.map((field) => (
                     <label key={field}>
@@ -91,4 +99,4 @@ const VehicleCard = ({ vehicle, onSave, onDelete }) => {
     );
 };
 
-export default VehicleCard;
+export default VehicleCardProfile;
