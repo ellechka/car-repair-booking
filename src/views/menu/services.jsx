@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../AuthContext';
 import { useServiceAdmin, useServices } from '../../hooks/apiHooks';
+import searchIcon from '../../assets/svg_icons/search-svgrepo-com.svg';
 
 /*
 This is a services page. The page shows all available services, which can be filttered by search.
@@ -171,24 +172,26 @@ const Services = () => {
 
     return (
     <main className="services-page">
+        <header className="services-intro">
+            <h1>Services</h1>
+            <p>Choose the service your car needs. See the price and estimated duration below.</p>
+        </header>
+
         <section className="services-section" aria-labelledby="services-heading">
             <div className="services-section-heading">
-                <div>
-                    <h1 className="services-eyebrow">Our services</h1>
-                    <p>Choose the service your car needs. See the price and estimated duration below.</p>
-                    <h2 className="services-heading">Available services</h2>
-                    <label className="services-search">
-                        {/* Lets the user filter services by name or description */}
-                        <input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search by name or description" />
-                    </label>
-                </div>
-
-                <div className="services-heading-side">
-                    {/* Shows how many services match the current search */}
+                <div className="services-section-title">
+                    <h2 id="services-heading">Available services</h2>
                     <span className="services-count">
                         {filteredServices.length}{' '}
                         {filteredServices.length === 1 ? 'service' : 'services'}
                     </span>
+                </div>
+                <div className="services-search-row">
+                    <label className="services-search">
+                        {/* Lets the user filter services by name or description */}
+                        <input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search by name or description" />
+                        <img src={searchIcon} alt="" aria-hidden="true" />
+                    </label>
                     {isStaff && (
                         <button type="button" className="service-book-button" onClick={startAdd} disabled={editingId !== null}>
                             Add service
