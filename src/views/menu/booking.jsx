@@ -3,10 +3,9 @@ import {Link, Navigate, useLocation} from 'react-router';
 import {useCart} from '../../CartContext';
 import {useHolidays, useSlots} from '../../hooks/apiHooks';
 import {DayPicker} from 'react-day-picker';
+import formatPrice from '../../utils/formatPrice';
 import 'react-day-picker/style.css';
 import './Booking.css';
-
-export const formatPrice = (cents) => `${(cents / 100).toFixed(2)} €`;
 
 // 'YYYY-MM-DD' in local time — don't use toISOString(), it converts to UTC and can shift the day
 const formatDate = (d) => {
@@ -85,13 +84,20 @@ const Booking = () => {
 
   return (
     <main className="booking-page">
-      <h1>Booking</h1>
+      <Link className="booking-back-link" to="/services">
+        <span aria-hidden="true">←</span> Back to services
+      </Link>
+      <header className="booking-intro">
+        <h1>Booking</h1>
+        <p>Choose the service your car needs, enter your vehicle details, and select an available date and time for your appointment.</p>
+      </header>
 
       <form className="booking-form" onSubmit={handleSubmit}>
-        <p>
-          {service.name} — {formatPrice(service.price_cents)} ·{' '}
-          {service.duration_minutes} min
-        </p>
+        <div className="booking-service-summary">
+          <h2>Selected service: {service.name}</h2>
+          <p>Duration: {service.duration_minutes} min</p>
+          <p>Price: {formatPrice(service.price_cents)}</p>
+        </div>
 
         <label className="booking-field">
           Car model
@@ -136,7 +142,7 @@ const Booking = () => {
             className="today-button"
             onClick={() => setMonth(new Date())}
           >
-            Today
+            Current month
           </button>
         </div>
 
@@ -171,12 +177,12 @@ const Booking = () => {
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            rows={4}
+            rows={6}
             placeholder="Anything we should know?"
           />
         </label>
 
-        <button type="submit" disabled={date === '' || time === ''}>
+        <button className="booking-submit-button" type="submit" disabled={date === '' || time === ''}>
           Add to cart
         </button>
 
