@@ -264,4 +264,22 @@ const useSlots = (date, serviceId) => {
   return {slots, closedReason};
 };
 
-export {useAuthentication, useUser, useServices, useServiceAdmin, useBooking, useVehicles, useHolidays, useSlots};
+const useBackToTop = (threshold = 300) => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => setIsVisible(window.scrollY > threshold);
+
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, {passive: true});
+    return () => window.removeEventListener('scroll', updateVisibility);
+  }, [threshold]);
+
+  const scrollToTop = useCallback(() => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }, []);
+
+  return {isVisible, scrollToTop};
+};
+
+export {useAuthentication, useUser, useServices, useServiceAdmin, useBooking, useVehicles, useHolidays, useSlots, useBackToTop};
