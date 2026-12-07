@@ -187,6 +187,7 @@ a {
 
 .repair-carousel-content {
   flex: 1;
+  min-height: 440px;
   min-width: 0;
 }
 
