@@ -44,7 +44,13 @@ const LoginPage = () => {
         const loginResult = await postLogin({ email, password });
         setIsAuthenticated(true);
         setUserRole(loginResult.user.role);
-        navigate(["employee", "admin"].includes(loginResult.user.role) ? "/employee" : "/profile");
+        if (loginResult.user.role === "admin") {
+            navigate("/admin");
+        } else if (loginResult.user.role === "employee") {
+            navigate("/employee");
+        } else {
+            navigate("/profile");
+        }
     }
 
     async function handleLoginSubmit(event) {
