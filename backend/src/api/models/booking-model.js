@@ -176,6 +176,14 @@ const updateBookingItem = async (id, changes) => {
   }
 };
 
+const updateBookingStatus = async (bookingId, status) => {
+  const [result] = await promisePool.execute(
+    'UPDATE booking_items SET status = ? WHERE booking_id = ?',
+    [status, bookingId]
+  );
+  return result.affectedRows > 0;
+}
+
 // Active bookings on one day, as {start, hours} for freeStarts
 const fetchDailyBookings = async (date, conn = promisePool, lock = false) => {
   const [rows] = await conn.execute(
@@ -192,4 +200,4 @@ const fetchDailyBookings = async (date, conn = promisePool, lock = false) => {
   return rows;
 };
 
-export {addBooking, listBookings, updateBookingItem, fetchDailyBookings};
+export {addBooking, listBookings, updateBookingItem, fetchDailyBookings, updateBookingStatus};

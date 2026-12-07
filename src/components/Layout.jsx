@@ -22,15 +22,13 @@ export default function Layout() {
     <div className={`site-layout${isEmployeePage ? " employee-layout" : ""}`}>
       <header className="site-nav">
         <Link className="site-brand" to="/">Autokorjaamo</Link>
-        {!isEmployeePage && (
           <nav className="site-page-nav" aria-label="Main navigation">
-            <Link to="/">Home</Link>
-            {isAuthenticated && ["employee", "admin"].includes(userRole) && <Link to="/employee">Employee page</Link>}
-            {isAuthenticated && userRole === "admin" && <Link to="/admin">Admin</Link>}
-            {isAuthenticated && <Link to="/profile">Profile</Link>}
-            <Link to="/cart">Cart ({items.length})</Link>
-          </nav>
-        )}
+          <Link to="/">Home</Link>
+          {isAuthenticated && ["employee", "admin"].includes(userRole) && <Link to="/employee">Employee page</Link>}
+          {isAuthenticated && userRole === "admin" && <Link to="/admin">Admin</Link>}
+          {isAuthenticated && <Link to="/profile">Profile</Link>}
+          <Link to="/cart">Cart ({items.length})</Link>
+        </nav>
         <nav className="site-account-nav" aria-label="Account navigation">
           {isAuthenticated ? (
             <button type="button" onClick={handleLogout}>Log out</button>
