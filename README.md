@@ -56,4 +56,4 @@ The `compose.yml` contains all the necessary Docker Compose configuration to run
    `docker compose exec -T mariadb mariadb -u root -p<DB_ROOT_PASSWORD> <DB_NAME> < backend/database/<script>.sql`
 
 ## Links
-- [UI mockups]()
+- [UI mockups](https://www.figma.com/design/Gt9FwIPth7OJsMIxGMu5iz/Autokorjaamo?node-id=0-1&t=NB6JBvL4e3GB7WpJ-1)
