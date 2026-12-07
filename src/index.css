@@ -1,9 +1,9 @@
 :root {
-  font-family: "SeoulNamsan", sans-serif;
+  font-family: "Jost", sans-serif;
   line-height: 1.5;
   font-weight: 400;
   color: #172033;
-  background-color: #f7f9fc;
+  background-color: #F2EFE7;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -13,4 +13,6 @@
 
 #root {
   min-height: 100vh;
+  overflow-x: clip;
+  width: 100%;
 }
