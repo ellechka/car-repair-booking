@@ -22,11 +22,11 @@ const BookingsTab = () => {
 
             {bookings?.map((booking) =>
                 booking.items.map((item, i) => (
-                    <article key={`${booking.id}-${i}`}>
+                    <article key={`${item.id}-${i}`}>
                         <h3>{item.service_name}</h3>
                         <p>Vehicle: {item.vehicle_description}</p>
                         <p>Date: {new Date(item.booking_time).toLocaleDateString()}</p>
-                        <p>Status: {booking.status.replace('_', ' ')}</p>
+                        <p>Status: {item.status.replace('_', ' ')}</p>
                     </article>
                 ))
             )}

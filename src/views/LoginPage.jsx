@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../AuthContext";
-/* import { employeeAccount } from "./Employee"; */
 import { useAuthentication, useUser } from "../hooks/apiHooks";
 import "./Login.css";
 
@@ -128,10 +127,6 @@ const LoginPage = () => {
                     <section className="login-card" aria-labelledby="login-title">
                         <h1 id="login-title">Log in</h1>
                         <h2>Customers and employees log in here.</h2>
-                        {/* <p>
-                            Employee demo: {employeeAccount.email} / {employeeAccount.password}
-                        </p> */}
-
                         <form onSubmit={handleLoginSubmit} noValidate>
                             <div className="form-field">
                                 <label htmlFor="login-email">Email</label>
