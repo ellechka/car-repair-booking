@@ -140,3 +140,425 @@
     padding: 9px 11px;
   }
 }
+
+.profile.profile-page {
+  padding: 16px 40px 56px;
+}
+
+.profile-back-link {
+  color: #777;
+  display: inline-block;
+  font-size: 1.125rem;
+  margin-bottom: 8px;
+  text-decoration: none;
+}
+
+.profile-back-link:hover,
+.profile-back-link:focus-visible {
+  color: #356eb3;
+}
+
+.profile.profile-page > h1 {
+  color: #000;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+
+.profile-surface {
+  background: #c9d9e4;
+  border-radius: 6px;
+  min-height: 548px;
+  overflow: hidden;
+}
+
+.profile.profile-page .profile-surface [role="tablist"] {
+  background: transparent;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+}
+
+.profile.profile-page .profile-surface [role="tab"] {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid #536474;
+  border-radius: 0;
+  color: #000;
+  cursor: pointer;
+  font: inherit;
+  margin: 0;
+  min-height: 60px;
+  padding: 12px 16px;
+}
+
+.profile.profile-page .profile-surface [role="tab"]:last-child {
+  border-right: 0;
+}
+
+.profile.profile-page .profile-surface [role="tab"][aria-selected="true"] {
+  background: #5b91c3;
+  color: #fff;
+}
+
+.profile.profile-page .profile-surface [role="tabpanel"] {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 32px 24px 72px;
+}
+
+.profile.profile-page .profile-tab-panel h2 {
+  color: #000;
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.profile-tab-description {
+  margin: 2px 0 20px;
+}
+
+.profile.profile-page .profile-basic-form,
+.profile.profile-page .profile-password-form {
+  gap: 0;
+  margin: 0 auto;
+  max-width: 420px;
+  width: 100%;
+}
+
+.profile.profile-page .profile-basic-form label,
+.profile.profile-page .profile-password-form label {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.profile.profile-page .profile-basic-form input,
+.profile.profile-page .profile-password-form input {
+  background: #fff;
+  border: 0;
+  border-radius: 6px;
+  font-size: 1rem;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+}
+
+.profile.profile-page .profile-basic-form button,
+.profile.profile-page .profile-password-form button {
+  box-sizing: border-box;
+  font-size: 1.25rem;
+  margin: 8px 0 0;
+  padding: 8px 16px;
+  width: 100%;
+}
+
+.profile.profile-page .profile-basic-form .profile-cancel-button {
+  background: #666b70;
+  margin-top: 10px;
+}
+
+.profile.profile-page .profile-password-form .profile-cancel-button {
+  background: #666b70;
+  margin-top: 10px;
+}
+
+.profile.profile-page .profile-basic-form .profile-cancel-button:hover {
+  background: #50555a;
+}
+
+.profile.profile-page .profile-password-form .profile-cancel-button:hover {
+  background: #50555a;
+}
+
+.profile.profile-page .profile-basic-form [role="alert"] {
+  margin: 4px 0;
+}
+
+.profile-vehicles-panel .profile-add-vehicle-button {
+  background: #217765;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin: 0 0 12px;
+  padding: 10px 24px;
+}
+
+.profile-vehicles-panel .profile-add-vehicle-button:hover {
+  background: #195e50;
+}
+
+.profile-vehicles-panel .profile-add-vehicle-button span {
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.profile.profile-page .profile-vehicle-list {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 336px), 336px));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.profile.profile-page .profile-vehicle-list .vehicle-card {
+  background: #f7f7f7;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 18px 20px;
+}
+
+.vehicle-card-heading {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.vehicle-card-heading img {
+  height: 28px;
+  object-fit: contain;
+  width: 28px;
+}
+
+.profile.profile-page .vehicle-card-heading h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.vehicle-card-details {
+  margin: 4px 0 10px 40px;
+}
+
+.vehicle-card-details p {
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.vehicle-card-actions {
+  display: flex;
+  gap: 12px;
+  margin-left: 40px;
+}
+
+.profile.profile-page .vehicle-card-actions button {
+  flex: 1;
+  font-size: 0.9rem;
+  margin: 0;
+  padding: 8px 12px;
+}
+
+.profile.profile-page .vehicle-card-editing {
+  grid-column: 1 / -1;
+  max-width: 420px;
+  width: 100%;
+}
+
+.profile.profile-page .vehicle-card-editing form {
+  gap: 0;
+}
+
+.profile.profile-page .vehicle-card-editing label {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.profile.profile-page .vehicle-card-editing input {
+  background: #fff;
+  border: 0;
+  border-radius: 6px;
+  font-size: 1rem;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+}
+
+.profile.profile-page .vehicle-card-editing button {
+  box-sizing: border-box;
+  margin: 8px 0 0;
+  width: 100%;
+}
+
+.vehicle-dialog {
+  background: #c9d9e4;
+  border: 0;
+  border-radius: 40px;
+  box-sizing: border-box;
+  color: #172033;
+  max-width: 532px;
+  overflow: visible;
+  padding: 52px 102px 56px;
+  position: relative;
+  width: calc(100% - 32px);
+}
+
+.vehicle-dialog::backdrop {
+  background: rgb(23 32 51 / 45%);
+}
+
+.vehicle-dialog h2 {
+  color: #000;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+.profile.profile-page .vehicle-dialog-form {
+  gap: 0;
+  max-width: none;
+  width: 100%;
+}
+
+.profile.profile-page .vehicle-dialog-form label {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.profile.profile-page .vehicle-dialog-form input {
+  background: #fff;
+  border: 0;
+  border-radius: 6px;
+  font-size: 1rem;
+  margin: 6px 0 8px;
+  padding: 12px 14px;
+}
+
+.profile.profile-page .vehicle-dialog-form button {
+  box-sizing: border-box;
+  font-size: 1.25rem;
+  margin: 8px 0 0;
+  padding: 8px 16px;
+  width: 100%;
+}
+
+.profile.profile-page .vehicle-dialog-form .vehicle-dialog-cancel {
+  background: #666b70;
+  margin-top: 8px;
+}
+
+.profile.profile-page .vehicle-dialog-form .vehicle-dialog-cancel:hover {
+  background: #50555a;
+}
+
+.vehicle-dialog-close {
+  background: transparent !important;
+  color: #000 !important;
+  font-size: 2rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: absolute;
+  right: 20px;
+  top: 18px;
+  width: auto !important;
+}
+
+.profile-bookings-heading {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.profile-bookings-heading .profile-tab-description {
+  margin: 2px 0 0;
+}
+
+.profile-bookings-heading > a {
+  background: #356eb3;
+  border-radius: 6px;
+  color: #fff;
+  flex: 0 0 auto;
+  padding: 10px 24px;
+  text-decoration: none;
+}
+
+.profile-bookings-heading > a:hover,
+.profile-bookings-heading > a:focus-visible {
+  background: #28578f;
+}
+
+.profile.profile-page .profile-bookings-panel .profile-booking-card {
+  align-items: start;
+  background: #f7f7f7;
+  border: 0;
+  border-radius: 0;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(150px, 1.1fr) minmax(100px, 0.8fr) minmax(100px, 0.8fr) minmax(170px, 1fr);
+  margin: 0 0 20px;
+  padding: 16px;
+}
+
+.profile-booking-column h3 {
+  color: #000;
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.profile-booking-column p {
+  font-size: 1.125rem;
+  margin: 0 0 8px;
+}
+
+.profile-booking-vehicle {
+  justify-self: end;
+  text-align: right;
+}
+
+.profile.profile-page .profile-booking-vehicle button {
+  background: #5b91c3;
+  font-size: 0.9rem;
+  margin: 0;
+  padding: 10px 16px;
+}
+
+.profile-booking-vehicle p {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+  .profile.profile-page {
+    padding: 16px 16px 40px;
+  }
+
+  .profile.profile-page .profile-surface [role="tablist"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile.profile-page .profile-surface [role="tab"] {
+    border-bottom: 1px solid #536474;
+  }
+
+  .profile.profile-page .profile-surface [role="tabpanel"] {
+    padding: 24px 16px 40px;
+  }
+
+  .profile-bookings-heading {
+    flex-direction: column;
+  }
+
+  .profile.profile-page .profile-bookings-panel .profile-booking-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .profile-booking-vehicle {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    text-align: left;
+  }
+
+  .vehicle-dialog {
+    border-radius: 28px;
+    padding: 52px 24px 32px;
+  }
+}
