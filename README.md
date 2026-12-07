@@ -60,3 +60,4 @@ The `compose.yml` contains all the necessary Docker Compose configuration to run
 
 ## Links
 - [UI mockups](https://www.figma.com/design/Gt9FwIPth7OJsMIxGMu5iz/Autokorjaamo?node-id=0-1&t=NB6JBvL4e3GB7WpJ-1)
+- [PowerPoint presentation](https://metropoliafi-my.sharepoint.com/:p:/g/personal/egortu_metropolia_fi/IQA1GlQxS3dNSJxH0ARLsgaIAWBHzeVlmCO0KO9WQ8s1SY4?e=ZF8kzS) (Only for Metropolia UAS accounts)
