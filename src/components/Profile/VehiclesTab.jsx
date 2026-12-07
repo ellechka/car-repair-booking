@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useVehicles } from '../../hooks/apiHooks.js';
-import VehicleCard from './VehicleCard.jsx';
+import VehicleCardProfile from './VehicleCardProfile.jsx';
 import AddVehicleForm from './AddVehicleForm.jsx';
 
 const VehiclesTab = () => {
@@ -79,7 +79,7 @@ const VehiclesTab = () => {
 
             <ul className="vehicle-list profile-vehicle-list">
                 {vehicles?.map((v) => (
-                    <VehicleCard key={v.id} vehicle={v} onSave={handleSave} onDelete={handleDelete} />
+                    <VehicleCardProfile key={v.id} vehicle={v} onSave={handleSave} onDelete={handleDelete} />
                 ))}
             </ul>
         </section>
