@@ -3,7 +3,7 @@ import promisePool from '../../utils/database.js';
 // List all bookings, with their items and customer details (if the booking was made by a registered user)
 const listAllBookings = async () => {
   const [rows] = await promisePool.execute(
-    `SELECT b.id, b.status, b.user_id,
+    `SELECT b.id, bi.status, b.user_id,
             COALESCE(u.name, b.guest_name) AS customer_name,
             COALESCE(u.email, b.guest_email) AS customer_email,
             COALESCE(u.phone, b.guest_phone) AS customer_phone,

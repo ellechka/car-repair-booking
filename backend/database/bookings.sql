@@ -6,7 +6,6 @@ CREATE TABLE bookings (
     guest_name          VARCHAR(120),                                         -- customer name if no saved user
     guest_email         VARCHAR(255),                                         -- customer email if no saved user
     guest_phone         VARCHAR(40),                                          -- customer phone if no saved user
-    status              ENUM('scheduled','in_progress','completed','cancelled') NOT NULL DEFAULT 'scheduled', -- booking status
     created_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,        -- timestamp when booking was created
     updated_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- timestamp when booking was last updated
 
@@ -25,6 +24,8 @@ CREATE TABLE booking_items (
     vehicle_description VARCHAR(200),                                        -- free text if no saved vehicle
     booking_time        DATETIME NOT NULL,                                   -- scheduled time for the booking, cant be empty
     customer_notes      TEXT,                                                -- customer notes for the booking, optional
+    status              ENUM('scheduled','in_progress', 'completed','cancelled') NOT NULL DEFAULT 'scheduled', -- status of the booking item, default is scheduled
+    bay              TINYINT UNSIGNED NULL,                                  -- bay number for the booking item. Null if not assigned yet.
 
     FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE,      -- foreign key referencing the booking, cascade delete if booking is deleted
     FOREIGN KEY (service_id) REFERENCES services(id),                        -- foreign key referencing the service being booked
