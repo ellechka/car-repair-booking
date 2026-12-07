@@ -31,16 +31,14 @@ export default function Layout() {
         <Link className="site-brand" to="/" aria-label="Autokorjaamo home">
           <img src={logo} alt="Autokorjaamo" />
         </Link>
-        {!isEmployeePage && (
-          <nav className="site-page-nav" aria-label="Main navigation">
-            <Link to="/">Home</Link>
-            <Link to="/services">Services</Link>
-            <Link to="/faq">FAQ</Link>
-            <Link to="/contact">Contact</Link>
-            {isAuthenticated && ["employee", "admin"].includes(userRole) && <Link to="/employee">Employee page</Link>}
-            {isAuthenticated && userRole === 'admin' && (<Link to="/admin">Admin</Link>)}
-          </nav>
-        )}
+        <nav className="site-page-nav" aria-label="Main navigation">
+          <Link to="/">Home</Link>
+          <Link to="/services">Services</Link>
+          <Link to="/faq">FAQ</Link>
+          <Link to="/contact">Contact</Link>
+          {isAuthenticated && ["employee", "admin"].includes(userRole) && <Link to="/employee">Employee page</Link>}
+          {isAuthenticated && userRole === 'admin' && (<Link to="/admin">Admin</Link>)}
+        </nav>
         <div className="site-right-nav">
           <Link className="site-cart-link" to="/cart" aria-label={`Cart (${items.length})`}>
             <img src={cartIcon} alt="" />
