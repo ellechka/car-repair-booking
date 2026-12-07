@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../AuthContext";
-/* import { employeeAccount } from "./Employee"; */
 import { useAuthentication, useUser } from "../hooks/apiHooks";
 import "./Login.css";
 
@@ -44,7 +43,13 @@ const LoginPage = () => {
         const loginResult = await postLogin({ email, password });
         setIsAuthenticated(true);
         setUserRole(loginResult.user.role);
-        navigate(["employee", "admin"].includes(loginResult.user.role) ? "/employee" : "/profile");
+        if (loginResult.user.role === "admin") {
+            navigate("/admin");
+        } else if (loginResult.user.role === "employee") {
+            navigate("/employee");
+        } else {
+            navigate("/profile");
+        }
     }
 
     async function handleLoginSubmit(event) {
@@ -128,10 +133,6 @@ const LoginPage = () => {
                     <section className="login-card" aria-labelledby="login-title">
                         <h1 id="login-title">Log in</h1>
                         <h2>Customers and employees log in here.</h2>
-                        {/* <p>
-                            Employee demo: {employeeAccount.email} / {employeeAccount.password}
-                        </p> */}
-
                         <form onSubmit={handleLoginSubmit} noValidate>
                             <div className="form-field">
                                 <label htmlFor="login-email">Email</label>

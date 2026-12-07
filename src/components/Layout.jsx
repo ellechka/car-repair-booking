@@ -10,7 +10,7 @@ import instagramIcon from "../assets/svg_icons/instagram-svgrepo-com.svg";
 import "./Layout.css";
 
 export default function Layout() {
-  const { pathname } = useLocation();
+  const {pathname} = useLocation();
   const navigate = useNavigate();
   const { isAuthenticated, setIsAuthenticated, userRole, setUserRole } = useAuth();
   const { items } = useCart();
@@ -18,14 +18,14 @@ export default function Layout() {
   const { isVisible: showBackToTop, scrollToTop } = useBackToTop();
 
   function handleLogout() {
-    localStorage.removeItem("token");
+    localStorage.removeItem('token');
     setIsAuthenticated(false);
     setUserRole(null);
-    navigate("/");
+    navigate('/');
   }
 
   return (
-    <div className={`site-layout${isEmployeePage ? " employee-layout" : ""}`}>
+    <div className={`site-layout${isEmployeePage ? ' employee-layout' : ''}`}>
       <header className="site-nav">
         <Link className="site-brand" to="/" aria-label="Autokorjaamo home">
           <img src={logo} alt="Autokorjaamo" />
@@ -37,6 +37,7 @@ export default function Layout() {
             <Link to="/faq">FAQ</Link>
             <Link to="/contact">Contact</Link>
             {isAuthenticated && ["employee", "admin"].includes(userRole) && <Link to="/employee">Employee page</Link>}
+            {isAuthenticated && userRole === 'admin' && (<Link to="/admin">Admin</Link>)}
             {isAuthenticated && <Link to="/profile">Profile</Link>}
           </nav>
         )}
@@ -54,7 +55,9 @@ export default function Layout() {
           </nav>
         </div>
       </header>
-      <div className={`site-content${isEmployeePage ? " employee-content" : ""}`}>
+      <div
+        className={`site-content${isEmployeePage ? ' employee-content' : ''}`}
+      >
         <Outlet />
       </div>
       {!isEmployeePage && (

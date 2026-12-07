@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {freeStarts} from './slots.js';
 import {earliestStart} from './slots.js';
+import {overlaps} from './slots.js';
 
 test('empty day, 1 hour service', () => {
   assert.deepEqual(
@@ -91,4 +92,19 @@ test('earliestStart: today 15:30 -> 17', () => {
 test('earliestStart: today 15:00 -> 17', () => {
   const now = new Date('2026-12-14T15:00:00+02:00');
   assert.equal(earliestStart('2026-12-14', now), 17);
+});
+test('overlaps: back-to-back jobs do not clash', () => {
+  assert.equal(overlaps(8, 2, 10, 1), false); // 8–10 then 10–11
+});
+
+test('overlaps: partial overlap clashes', () => {
+  assert.equal(overlaps(9, 2, 10, 2), true); // 9–11 and 10–12 share 10:00
+});
+
+test('overlaps: job inside a longer job clashes', () => {
+  assert.equal(overlaps(8, 4, 9, 1), true); // 8–12 contains 9–10
+});
+
+test('overlaps: separate jobs do not clash', () => {
+  assert.equal(overlaps(8, 1, 15, 2), false);
 });
