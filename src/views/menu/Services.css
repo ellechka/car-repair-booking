@@ -2,7 +2,7 @@
   box-sizing: border-box;
   margin: 0 auto;
   max-width: 1400px;
-  padding: 40px 24px 56px;
+  padding: 40px 40px 56px;
   width: 100%;
 }
 
@@ -305,6 +305,12 @@
 .delete-dialog h2 {
   color: #172033;
   margin: 0 0 12px;
+}
+
+@media (max-width: 650px) {
+  .services-page {
+    padding-inline: 16px;
+  }
 }
 
 .delete-dialog .service-actions {

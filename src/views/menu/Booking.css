@@ -1,7 +1,8 @@
 .booking-page {
+  box-sizing: border-box;
   margin: 0 auto;
   max-width: 1400px;
-  padding: 8px 16px 24px;
+  padding: 8px 40px 24px;
 }
 
 .booking-page h1 {
@@ -102,4 +103,10 @@
 .slot-button[aria-pressed='true'] {
   background: #2f6fb5;
   color: white;
+}
+
+@media (max-width: 650px) {
+  .booking-page {
+    padding-inline: 16px;
+  }
 }

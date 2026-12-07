@@ -18,7 +18,8 @@ a {
 .guest-page main {
   margin: auto;
   max-width: 1400px;
-  width: calc(100% - 32px);
+  padding-inline: 40px;
+  width: 100%;
 }
 
 .guest-nav,
@@ -545,6 +546,11 @@ a {
 }
 
 @media (max-width: 650px) {
+  .guest-nav,
+  .guest-page main {
+    padding-inline: 16px;
+  }
+
   .account-callout {
     align-items: flex-start;
     flex-direction: column;
