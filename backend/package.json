@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "nodemon src/app.js",
+    "test": "node --test src/",
     "start": "node src/app.js",
     "production": "pm2 start src/app.js --name car-repair-app",
     "docs": "apidoc -c apidoc.json -i src -o docs"
