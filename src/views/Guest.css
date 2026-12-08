@@ -588,30 +588,35 @@ a {
     margin: 0;
     max-width: 650px;
     position: absolute;
-    top: 90px;
+    top: 24px;
     transform: translateX(-50%);
     z-index: 1;
     text-align: center;
     width: min(90%, 650px);
   }
 
-  .guest-hero-copy > p {
-    position: relative;
-    width: 101px;
-    top: 40px;
-    left: 63%;
-    text-align: justify;
-  }
+ .guest-hero-copy > p {
+  margin: 12px auto 0;
+  max-width: 300px;
+  text-align: center;
+}
 
   .guest-hero .button {
     position: relative;
-    top: 60px;
+    top: 200px;
     width: 100%;
   }
 
 
   .guest-hero h1 {
     font-size: clamp(1.5rem, 6vw, 2.5rem);
+  }
+
+  .guest-hero-copy {
+    background: rgb(255 255 255 / 0.55);
+    backdrop-filter: blur(6px);
+    border-radius: 12px;
+    padding: 16px;
   }
 
   .steps-grid {
@@ -772,10 +777,6 @@ a {
 
   .repair-carousel {
     gap: 1px;
-  }
-
-  .repair-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .repair-carousel-arrow {

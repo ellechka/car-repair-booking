@@ -14,7 +14,7 @@ import faqIcon from '../assets/svg_icons/faq-icon.svg';
 import contactIcon from '../assets/svg_icons/phone-icon.svg';
 import employeeIcon from '../assets/svg_icons/employee-icon.svg';
 import adminIcon from '../assets/svg_icons/admin-icon.svg';
-import MenuDrawer from './MenuDrawer/MenuDrawer'
+import MenuDrawer from './MenuDrawer/MenuDrawer';
 import './Layout.css';
 
 export default function Layout() {
