@@ -290,56 +290,92 @@
   }
 
   .site-nav {
-    grid-template-columns: 1fr;
-    gap: 12px 16px;
-    padding: 12px 0;
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    min-height: 56px;
+    padding: 8px 12px;
+    position: relative;
   }
 
-  @media (min-width: 651px) and (max-width: 1000px) {
-    .site-nav {
-      grid-template-columns: minmax(0, 1fr) auto;
-    }
-
-    .site-page-nav {
-      gap: clamp(16px, 3vw, 32px);
-      grid-column: 1 / -1;
-      grid-row: 2;
-      justify-content: center;
-    }
-
-    .site-footer {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .site-brand {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    margin: 0;
   }
 
-  .site-right-nav {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    justify-self: end;
-  }
-
-  .site-account-nav {
-    gap: 4px;
+  .site-brand img {
+    width: 82px;
   }
 
   .site-page-nav {
-    flex-wrap: wrap;
-    gap: 8px 16px;
-    justify-content: center;
+    display: none;
   }
 
-  .site-account-nav a,
-  .site-account-nav button {
-    font-size: 0.875rem;
+  .site-right-nav {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 8px;
+    justify-self: end;
   }
 
-  .site-page-nav a {
-    font-size: 1rem;
+  .site-cart-link img {
+    height: 24px;
+    width: 24px;
+  }
+
+  .site-account-nav .site-login-link {
+    font-size: 0.75rem;
+    padding: 6px 8px;
+  }
+
+  .site-nav .site-right-nav .site-mobile-menu {
+    display: block;
+  }
+
+  .site-mobile-menu .menu-toggle {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 60;
+    background: #24558a;
+    padding: 0 12px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .site-mobile-menu .menu-drawer,
+  .site-mobile-menu .menu-backdrop {
+    top: 0;
+  }
+
+  .site-mobile-menu .menu-backdrop {
+    inset: 0;
+  }
+
+  .site-mobile-menu .menu-drawer {
+    width: min(70vw, 260px);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
   }
 
   .site-footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    column-gap: 0;
+    row-gap: 16px;
+  }
+
+  .footer-brand,
+  .footer-links {
+    grid-column: 1 / -1;
+  }
+
+  .footer-social {
+    grid-column: 1;
+  }
+
+  .footer-terms {
+    grid-column: 2;
   }
 
   .footer-brand img {
@@ -348,5 +384,77 @@
 
   .footer-links > div {
     gap: 0 8px;
+  }
+}
+
+@media (min-width: 651px) and (max-width: 1000px) {
+  .site-nav {
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    min-height: 64px;
+    padding: 8px 24px;
+    position: relative;
+  }
+
+  .site-brand {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .site-brand img {
+    width: 130px;
+  }
+
+  .site-page-nav {
+    display: none;
+  }
+
+  .site-right-nav {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 12px;
+    justify-self: end;
+  }
+
+  .site-nav .site-right-nav .site-mobile-menu {
+    display: block;
+  }
+
+  .site-mobile-menu .menu-toggle {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 60;
+    background: #24558a;
+    padding: 0 12px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .site-mobile-menu .menu-drawer,
+  .site-mobile-menu .menu-backdrop {
+    top: 0;
+  }
+
+  .site-mobile-menu .menu-backdrop {
+    inset: 0;
+  }
+
+  .site-mobile-menu .menu-drawer {
+    width: min(45vw, 320px);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+  }
+
+  .site-page-nav {
+    gap: clamp(16px, 3vw, 32px);
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+  }
+
+  .site-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

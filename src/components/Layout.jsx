@@ -8,6 +8,7 @@ import userIcon from "../assets/svg_icons/user-svgrepo-com.svg";
 import arrowUpIcon from "../assets/svg_icons/arrow-up-square-svgrepo-com.svg";
 import linkedinIcon from "../assets/svg_icons/linkedin-svgrepo-com.svg";
 import instagramIcon from "../assets/svg_icons/instagram-svgrepo-com.svg";
+import MenuDrawer from "./MenuDrawer/MenuDrawer";
 import "./Layout.css";
 
 export default function Layout() {
@@ -57,6 +58,9 @@ export default function Layout() {
               <Link className="site-login-link" to="/login">Log in/Register</Link>
             )}
           </nav>
+          <div className="site-mobile-menu">
+            <MenuDrawer isAuthenticated={isAuthenticated} userRole={userRole} />
+          </div>
         </div>
       </header>
       <div
