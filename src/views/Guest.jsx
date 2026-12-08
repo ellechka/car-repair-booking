@@ -9,6 +9,7 @@ import GarageMap from '../components/GarageMap';
 import { useServices } from '../hooks/apiHooks';
 import formatPrice from '../utils/formatPrice';
 import './Guest.css';
+const UPLOADS_URL = import.meta.env.VITE_AUTH_API.replace('/v1', '/uploads');
 
 const address = 'Mannerheimintie 1, 00101 Helsinki, Finland';
 const scrollToPageTop = () => window.scrollTo(0, 0);
@@ -29,6 +30,11 @@ const Guest = () => {
   return (
   <div className="guest-page">
     <section className="guest-hero">
+        <img className="guest-hero__bg"
+             src="/src/assets/guest-hero-blue-sedan.webp"
+             alt=""
+             fetchPriority="high"
+             decoding="async"/>
         <div className="guest-hero-copy">
           <h1>Quality Car Service - Just a Click Away</h1>
           <p>Pick a repair, choose a time and bring your car in. Prices shown upfront.</p>
@@ -38,7 +44,7 @@ const Guest = () => {
     <main>
     <section className="repair-section" id="repairs" aria-labelledby="repairs-title">
         <div className="section-heading">
-          <p className="eyebrow">Our services</p>
+          <h2 className="eyebrow">Our services</h2>
           <p className="repair-section-subtitle">Explore our services and choose your one</p>
         </div>
         <div className="repair-carousel">
@@ -57,7 +63,11 @@ const Guest = () => {
             <div className="repair-grid">
               {visibleServices.map((service) => (
                 <article className="repair-card" key={service.id}>
-                  <div className="repair-card-image" aria-hidden="true" />
+                  {service.image ? (
+                    <img className="repair-card-image" src={`${UPLOADS_URL}/${service.image}`} alt={service.name} />
+                  ) : (
+                    <div className="repair-card-image" aria-hidden="true" />
+                  )}
                   <h3>{service.name}</h3>
                   <div className="repair-card-details">
                     <p>{formatPrice(service.price_cents)}</p>

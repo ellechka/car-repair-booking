@@ -5,6 +5,7 @@ import {
   listServices,
   removeService,
   updateService,
+  updateServiceImage,
 } from '../models/service-model.js';
 
 // is_active is stored as TINYINT(1), send it to the client as a boolean
@@ -83,4 +84,20 @@ const deleteService = async (req, res, next) => {
   res.json({message: 'Service deleted', serviceId: id});
 };
 
-export { getServices, getService, postService, patchService, deleteService };
+// Save a new image for the service (admin only)
+const putServiceImage = async (req, res, next) => {
+  const {id} = req.params;
+  // check if file is rejected by multer or missing
+  if (!req.file) {
+    const error = new Error('Invalid or missing image file');
+    error.status = 400;
+    return next(error);
+  }
+  const updated = await updateServiceImage(id, req.file.filename);
+  if (!updated) {
+    return next(notFoundError(id));
+  }
+  res.json({message: 'Service image updated', serviceId: id, image: req.file.filename});
+};
+
+export { getServices, getService, postService, patchService, deleteService, putServiceImage };

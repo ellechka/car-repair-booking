@@ -116,7 +116,21 @@ const useServiceAdmin = () => {
   const updateService = (id, fields) => request('PATCH', `/services/${id}`, fields);
   const deleteService = (id) => request('DELETE', `/services/${id}`);
 
-  return {createService, updateService, deleteService};
+  // Upload a new image for the service (admin only)
+  const uploadServiceImage = (id, file) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    const fetchOptions = {
+      method: 'PUT',
+      headers: {
+        Authorization: 'Bearer ' + localStorage.getItem('token'),
+      },
+      body: formData,
+    };
+    return fetchData(AUTH_API + `/services/${id}/image`, fetchOptions);
+  };
+
+  return {createService, updateService, deleteService, uploadServiceImage};
 };
 /* Hook for the vehicle API requests of the logged-in user.
 Every function takes the token as the last argument and throws if it is missing;

@@ -6,9 +6,11 @@ import {
   getServices,
   patchService,
   postService,
+  putServiceImage,
 } from '../controllers/service-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
-import {authenticateToken, requireRole} from '../../middlewares/authentication.js';
+import {authenticateToken, requireRole} from '../../middlewares/authentication.js'
+import {upload} from '../../middlewares/upload.js';;
 
 const serviceRouter = express.Router();
 
@@ -207,5 +209,33 @@ serviceRouter
   .get(...staffOnly, validateId, validationErrors, getService)
   .patch(...staffOnly, validateId, ...serviceFieldRules(true), validationErrors, patchService)
   .delete(...staffOnly, validateId, validationErrors, deleteService);
+
+/**
+ * @api {put} /services/:id/image Upload or replace a service image
+ * @apiName PutServiceImage
+ * @apiGroup Services
+ * @apiVersion 1.0.0
+ * @apiDescription Only for users with role <code>admin</code>.
+ *   Send the image as <code>multipart/form-data</code> in the field <code>image</code>, max 10 MB.
+ *   The image is saved to the uploads folder and shown at <code>/api/uploads/&lt;image&gt;</code>.
+ *
+ * @apiUse TokenHeader
+ *
+ * @apiParam {Number} id Service ID.
+ * @apiBody {File} image The image file.
+ *
+ * @apiSuccess (200 OK) {String} message Confirmation message.
+ * @apiSuccess (200 OK) {Number} serviceId Service ID.
+ * @apiSuccess (200 OK) {String} image Filename of the saved image.
+ *
+ * @apiUse UnauthorizedError
+ * @apiUse ForbiddenError
+ * @apiUse ServiceNotFoundError
+ * @apiError (400 Bad Request) InvalidFile The file is missing or is not an image.
+ */
+
+serviceRouter
+  .route('/:id/image')
+  .put(authenticateToken, requireRole('admin'), validateId, validationErrors, upload.single('image'), putServiceImage);  
 
 export default serviceRouter;

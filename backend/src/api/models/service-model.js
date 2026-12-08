@@ -5,14 +5,14 @@ const UPDATABLE_COLUMNS = ['name', 'description', 'price_cents', 'duration_minut
 
 // List all active services from the database Is_active = 1 means the service is active and available for booking
 const listServices = async () => {
-  const [rows] = await promisePool.execute(`SELECT id, name, description, price_cents, duration_minutes FROM services WHERE is_active = 1`);
+  const [rows] = await promisePool.execute(`SELECT id, name, description, price_cents, duration_minutes, image FROM services WHERE is_active = 1`);
   return rows;
 };
 
 // Find one service by ID, active or not, returns null if it does not exist
 const findServiceById = async (id) => {
   const [rows] = await promisePool.execute(
-    'SELECT id, name, description, price_cents, duration_minutes, is_active FROM services WHERE id = ?',
+    'SELECT id, name, description, price_cents, duration_minutes, is_active, image FROM services WHERE id = ?',
     [id]
   );
   return rows[0] ?? null;
@@ -52,4 +52,13 @@ const removeService = async (id) => {
   return result.affectedRows > 0;
 };
 
-export { UPDATABLE_COLUMNS, listServices, findServiceById, addService, updateService, removeService };
+// Update the image of a service
+const updateServiceImage = async (id, filename) => {
+  const [result] = await promisePool.execute(
+    'UPDATE services SET image = ? WHERE id = ?',
+    [filename, id]
+  );
+  return result.affectedRows > 0;
+};
+
+export { UPDATABLE_COLUMNS, listServices, findServiceById, addService, updateService, removeService, updateServiceImage };
