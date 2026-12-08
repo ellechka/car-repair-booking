@@ -1,22 +1,23 @@
-import { Link, Outlet, useLocation, useNavigate } from "react-router";
-import { useAuth } from "../AuthContext";
-import {useCart} from "../CartContext";
-import { useBackToTop } from "../hooks/apiHooks";
-import logo from "../assets/autokorjaamo_logo_header.webp";
-import cartIcon from "../assets/svg_icons/cart-large-minimalistic-svgrepo-com.svg";
-import userIcon from "../assets/svg_icons/user-svgrepo-com.svg";
-import arrowUpIcon from "../assets/svg_icons/arrow-up-square-svgrepo-com.svg";
-import linkedinIcon from "../assets/svg_icons/linkedin-svgrepo-com.svg";
-import instagramIcon from "../assets/svg_icons/instagram-svgrepo-com.svg";
-import "./Layout.css";
+import {Link, Outlet, useLocation, useNavigate} from 'react-router';
+import {useAuth} from '../AuthContext';
+import {useCart} from '../CartContext';
+import {useBackToTop} from '../hooks/apiHooks';
+import logo from '../assets/autokorjaamo_logo_header.webp';
+import cartIcon from '../assets/svg_icons/cart-large-minimalistic-svgrepo-com.svg';
+import userIcon from '../assets/svg_icons/user-svgrepo-com.svg';
+import arrowUpIcon from '../assets/svg_icons/arrow-up-square-svgrepo-com.svg';
+import linkedinIcon from '../assets/svg_icons/linkedin-svgrepo-com.svg';
+import instagramIcon from '../assets/svg_icons/instagram-svgrepo-com.svg';
+import './Layout.css';
 
 export default function Layout() {
   const {pathname} = useLocation();
   const navigate = useNavigate();
-  const { isAuthenticated, setIsAuthenticated, userRole, setUserRole } = useAuth();
-  const { items } = useCart();
-  const isEmployeePage = pathname === "/employee";
-  const { isVisible: showBackToTop, scrollToTop } = useBackToTop();
+  const {isAuthenticated, setIsAuthenticated, userRole, setUserRole} =
+    useAuth();
+  const {items} = useCart();
+  const isEmployeePage = pathname === '/employee';
+  const {isVisible: showBackToTop, scrollToTop} = useBackToTop();
 
   function handleLogout() {
     localStorage.removeItem('token');
@@ -37,24 +38,40 @@ export default function Layout() {
           <Link to="/services">Services</Link>
           <Link to="/faq">FAQ</Link>
           <Link to="/contact">Contact</Link>
-          {isAuthenticated && ["employee", "admin"].includes(userRole) && <Link to="/employee">Employee page</Link>}
-          {isAuthenticated && userRole === 'admin' && (<Link to="/admin">Admin</Link>)}
+          {isAuthenticated && ['employee', 'admin'].includes(userRole) && (
+            <Link to="/employee">Employee page</Link>
+          )}
+          {isAuthenticated && userRole === 'admin' && (
+            <Link to="/admin">Admin</Link>
+          )}
         </nav>
         <div className="site-right-nav">
-          <Link className="site-cart-link" to="/cart" aria-label={`Cart (${items.length})`}>
+          <Link
+            className="site-cart-link"
+            to="/cart"
+            aria-label={`Cart (${items.length})`}
+          >
             <img src={cartIcon} alt="" />
             <span>{items.length}</span>
           </Link>
           {isAuthenticated && (
-            <Link className="site-profile-link" to="/profile" aria-label="Profile">
+            <Link
+              className="site-profile-link"
+              to="/profile"
+              aria-label="Profile"
+            >
               <img src={userIcon} alt="" />
             </Link>
           )}
           <nav className="site-account-nav" aria-label="Account navigation">
             {isAuthenticated ? (
-              <button type="button" onClick={handleLogout}>Log out</button>
+              <button type="button" onClick={handleLogout}>
+                Log out
+              </button>
             ) : (
-              <Link className="site-login-link" to="/login">Log in/Register</Link>
+              <Link className="site-login-link" to="/login">
+                Log in/Register
+              </Link>
             )}
           </nav>
         </div>
@@ -94,6 +111,9 @@ export default function Layout() {
                 <Link to="/contact">Contact us</Link>
                 <Link to="/cart">Cart</Link>
               </nav>
+              <Link to={isAuthenticated ? '/profile' : '/login'}>
+                {isAuthenticated ? 'My account' : 'Login/Create account'}
+              </Link>
             </div>
           </div>
         </footer>

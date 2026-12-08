@@ -1,3 +1,5 @@
+import {findClosedDay} from './closed-day-model.js';
+
 const HOLIDAY_URL = 'https://date.nager.at/api/v3/PublicHolidays';
 const cache = new Map();
 
@@ -28,6 +30,10 @@ const getHolidays = async (year) => {
 
 const getClosedReason = async (date) => {
   date = date.slice(0, 10); // Ensure date is in 'YYYY-MM-DD' format
+  const closedDay = await findClosedDay(date);
+  if (closedDay) {
+    return closedDay.reason;
+  }
   const sunday = new Date(date).getUTCDay() === 0;
   try {
     const year = new Date(date).getUTCFullYear();

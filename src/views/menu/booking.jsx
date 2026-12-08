@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {Link, Navigate, useLocation} from 'react-router';
 import {useCart} from '../../CartContext';
-import {useHolidays, useSlots} from '../../hooks/apiHooks';
+import {useHolidays, useSlots, useClosedDays} from '../../hooks/apiHooks';
 import {DayPicker} from 'react-day-picker';
 import formatPrice from '../../utils/formatPrice';
 import 'react-day-picker/style.css';
@@ -43,6 +43,7 @@ const Booking = () => {
 
   // All hooks must run before the early return below
   const holidays = useHolidays(month.getFullYear());
+  const closedDays = useClosedDays();
   const {slots, closedReason} = useSlots(date, service?.id);
 
   // No service chosen (e.g. page refreshed or opened directly)
@@ -51,11 +52,12 @@ const Booking = () => {
   const lastBookableDay = new Date(firstBookableDay);
   lastBookableDay.setMonth(lastBookableDay.getMonth() + 12); // limit to 12 months in the future
 
-  // Disable past days, Sundays and public holidays
+  // Disable past days, Sundays and public holidays and closed days)
   const disabledDays = [
-    {before: firstBookableDay},
-    {dayOfWeek: [0]},
-    ...holidays.map((h) => toDate(h.date)),
+    {before: firstBookableDay}, // past days are disabled
+    {dayOfWeek: [0]}, // Sundays
+    ...holidays.map((h) => toDate(h.date)), // public holidays
+    ...closedDays.map((d) => toDate(d.date)), // closed days set by the admin
   ];
 
   const handleSubmit = (e) => {
@@ -89,7 +91,10 @@ const Booking = () => {
       </Link>
       <header className="booking-intro">
         <h1>Booking</h1>
-        <p>Choose the service your car needs, enter your vehicle details, and select an available date and time for your appointment.</p>
+        <p>
+          Choose the service your car needs, enter your vehicle details, and
+          select an available date and time for your appointment.
+        </p>
       </header>
 
       <form className="booking-form" onSubmit={handleSubmit}>
@@ -182,7 +187,11 @@ const Booking = () => {
           />
         </label>
 
-        <button className="booking-submit-button" type="submit" disabled={date === '' || time === ''}>
+        <button
+          className="booking-submit-button"
+          type="submit"
+          disabled={date === '' || time === ''}
+        >
           Add to cart
         </button>
 
@@ -190,8 +199,12 @@ const Booking = () => {
           <div className="booking-added">
             <p className="booking-message">{message}</p>
             <div className="booking-added-links">
-              <Link to="/services"><span aria-hidden="true">←</span> Back to services</Link>
-              <Link to="/cart">Go to cart <span aria-hidden="true">→</span></Link>
+              <Link to="/services">
+                <span aria-hidden="true">←</span> Back to services
+              </Link>
+              <Link to="/cart">
+                Go to cart <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         )}
