@@ -760,10 +760,10 @@ a {
   }
 }
 
-@media (min-width: 651px) and (max-width: 1000px) {
+@media (min-width: 651px) and (max-width: 1376px) {
   .account-callout {
     height: 500px;
-    padding-left: 20px;
+    padding-left: 10px;
   }
 
   .account-callout-content {

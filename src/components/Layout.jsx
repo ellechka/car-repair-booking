@@ -64,7 +64,10 @@ export default function Layout() {
               <img src={userIcon} alt="" />
             </Link>
           )}
-          <nav className="site-account-nav" aria-label="Account navigation">
+          <nav
+            className={`site-account-nav${isAuthenticated ? ' is-authenticated' : ''}`}
+            aria-label="Account navigation"
+          >
             {isAuthenticated ? (
               <button type="button" onClick={handleLogout}>
                 Log out
@@ -76,7 +79,11 @@ export default function Layout() {
             )}
           </nav>
           <div className="site-mobile-menu">
-            <MenuDrawer isAuthenticated={isAuthenticated} userRole={userRole} />
+            <MenuDrawer
+              isAuthenticated={isAuthenticated}
+              userRole={userRole}
+              onLogout={handleLogout}
+            />
           </div>
         </div>
       </header>
