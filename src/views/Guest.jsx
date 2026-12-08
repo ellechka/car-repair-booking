@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import mechanicImage from '../assets/autokorjaamo-car-mechanic-employee.webp';
 import carIcon from '../assets/svg_icons/car-svgrepo-com.svg';
@@ -23,9 +23,25 @@ const steps = [
 const Guest = () => {
   const { services } = useServices();
   const [servicePage, setServicePage] = useState(0);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 650px)').matches);
+  const servicesPerPage = isMobile ? 1 : 3;
   const featuredServices = services.slice(0, 6);
-  const servicePageCount = Math.ceil(featuredServices.length / 3);
-  const visibleServices = featuredServices.slice(servicePage * 3, servicePage * 3 + 3);
+  const servicePageCount = Math.ceil(featuredServices.length / servicesPerPage);
+  const visibleServices = featuredServices.slice(
+    servicePage * servicesPerPage,
+    servicePage * servicesPerPage + servicesPerPage
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 650px)');
+    const updateIsMobile = (event) => {
+      setIsMobile(event.matches);
+      setServicePage(0);
+    };
+
+    mediaQuery.addEventListener('change', updateIsMobile);
+    return () => mediaQuery.removeEventListener('change', updateIsMobile);
+  }, []);
 
   return (
   <div className="guest-page">
@@ -38,12 +54,12 @@ const Guest = () => {
         <div className="guest-hero-copy">
           <h1>Quality Car Service - Just a Click Away</h1>
           <p>Pick a repair, choose a time and bring your car in. Prices shown upfront.</p>
-          <Link className="button button-primary" onClick={scrollToPageTop} to="/services">See all services</Link>
+          <Link className="button" onClick={scrollToPageTop} to="/services">See all services</Link>
         </div>
       </section>
     <main>
     <section className="repair-section" id="repairs" aria-labelledby="repairs-title">
-        <div className="section-heading">
+        <div>
           <h2 className="eyebrow">Our services</h2>
           <p className="repair-section-subtitle">Explore our services and choose your one</p>
         </div>
@@ -79,7 +95,7 @@ const Guest = () => {
               ))}
               </div>
             </div>
-            <Link className="button button-primary see-all-services" onClick={scrollToPageTop} to="/services">
+            <Link className="button see-all-services" onClick={scrollToPageTop} to="/services">
               See all services <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -124,7 +140,7 @@ const Guest = () => {
             <li>See your previous repairs</li>
             <li>Book faster next time</li>
           </ul>
-          <Link className="button button-primary account-callout-button" onClick={scrollToPageTop} to="/login">Create account</Link>
+          <Link className="button account-callout-button" onClick={scrollToPageTop} to="/login">Create account</Link>
         </div>
         <img className="account-callout-image" src={mechanicImage} alt="Mechanic working on a car" />
       </section>

@@ -14,6 +14,7 @@ import faqIcon from '../assets/svg_icons/faq-icon.svg';
 import contactIcon from '../assets/svg_icons/phone-icon.svg';
 import employeeIcon from '../assets/svg_icons/employee-icon.svg';
 import adminIcon from '../assets/svg_icons/admin-icon.svg';
+import MenuDrawer from './MenuDrawer/MenuDrawer'
 import './Layout.css';
 
 export default function Layout() {
@@ -84,7 +85,10 @@ export default function Layout() {
               <img src={userIcon} alt="" />
             </Link>
           )}
-          <nav className="site-account-nav" aria-label="Account navigation">
+          <nav
+            className={`site-account-nav${isAuthenticated ? ' is-authenticated' : ''}`}
+            aria-label="Account navigation"
+          >
             {isAuthenticated ? (
               <button type="button" onClick={handleLogout}>
                 Log out
@@ -95,6 +99,13 @@ export default function Layout() {
               </Link>
             )}
           </nav>
+          <div className="site-mobile-menu">
+            <MenuDrawer
+              isAuthenticated={isAuthenticated}
+              userRole={userRole}
+              onLogout={handleLogout}
+            />
+          </div>
         </div>
       </header>
       <div

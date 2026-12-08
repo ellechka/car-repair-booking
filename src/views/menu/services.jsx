@@ -70,6 +70,67 @@ const ServiceEditorRow = ({ draft, setDraft, onSave, onCancel, saving }) => {
     );
 };
 
+const ServiceEditDialog = ({ draft, setDraft, error, onSave, onCancel, saving }) => {
+    const dialogRef = useRef(null);
+
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        dialog.showModal();
+        return () => {
+            if (dialog.open) dialog.close();
+        };
+    }, []);
+
+    const change = (event) => {
+        const { name, value } = event.target;
+        setDraft((current) => ({ ...current, [name]: value }));
+    };
+
+    const submit = (event) => {
+        event.preventDefault();
+        onSave();
+    };
+
+    return (
+        <dialog
+            ref={dialogRef}
+            className="service-edit-dialog"
+            aria-labelledby="edit-service-title"
+            onCancel={onCancel}
+        >
+            <button className="service-edit-dialog-close" type="button" onClick={onCancel} aria-label="Close">
+                ×
+            </button>
+            <h2 id="edit-service-title">Edit service</h2>
+            <form onSubmit={submit} className="service-edit-dialog-form">
+                <label>
+                    Name
+                    <input className="service-input" name="name" value={draft.name} onChange={change} required />
+                </label>
+                <label>
+                    Description (optional)
+                    <textarea className="service-input" name="description" value={draft.description} onChange={change} rows="3" />
+                </label>
+                <label>
+                    Duration in minutes
+                    <input className="service-input" name="duration" type="number" min="1" value={draft.duration} onChange={change} required />
+                </label>
+                <label>
+                    Price in euros
+                    <input className="service-input" name="price" type="number" min="0" step="0.01" value={draft.price} onChange={change} required />
+                </label>
+                {error && <p className="services-admin-error" role="alert">{error}</p>}
+                <button className="service-book-button" type="submit" disabled={saving}>
+                    {saving ? 'Saving...' : 'Save'}
+                </button>
+                <button className="service-edit-dialog-cancel" type="button" onClick={onCancel} disabled={saving}>
+                    Cancel
+                </button>
+            </form>
+        </dialog>
+    );
+};
+
 // Modal that asks staff to confirm deleting a service, Escape closes it like Cancel
 const DeleteDialog = ({ service, error, onConfirm, onCancel }) => {
     const ref = useRef(null);
@@ -103,6 +164,7 @@ const Services = () => {
     // Staff editing state: which row is edited ('new' for the add row), its values, and delete confirmation
     const [editingId, setEditingId] = useState(null);
     const [draft, setDraft] = useState(EMPTY_DRAFT);
+    const [editDialogOpen, setEditDialogOpen] = useState(false);
     const [deleteTarget, setDeleteTarget] = useState(null);
     const [adminError, setAdminError] = useState('');
     const [saving, setSaving] = useState(false);
@@ -122,11 +184,13 @@ const Services = () => {
     const startEdit = (service) => {
         setEditingId(service.id);
         setDraft(toDraft(service));
+        setEditDialogOpen(window.matchMedia('(max-width: 1376px)').matches);
         setAdminError('');
     };
 
     const cancelEdit = () => {
         setEditingId(null);
+        setEditDialogOpen(false);
         setAdminError('');
     };
 
@@ -149,6 +213,7 @@ const Services = () => {
             }
             await reload();
             setEditingId(null);
+            setEditDialogOpen(false);
         } catch (err) {
             setAdminError(friendlyError(err.message));
         } finally {
@@ -241,7 +306,7 @@ const Services = () => {
                     {/* If there are matching services, show each one as a row in the table */}
                     {filteredServices.length > 0 ? (
                         filteredServices.map((service) =>
-                            isStaff && editingId === service.id ? (
+                            isStaff && editingId === service.id && !editDialogOpen ? (
                                 <ServiceEditorRow key={service.id} {...editorProps} />
                             ) : (
                                 <tr key={service.id}>
@@ -255,6 +320,9 @@ const Services = () => {
                                     <td>{service.duration_minutes} min</td>
                                     <td className="service-price">{formatPrice(service.price_cents)}</td>
                                     <td>
+                                        <button type="button" className="service-details-button">
+                                            See details
+                                        </button>
                                         {!isStaff ? (
                                             <Link className="service-book-button" to="/booking" state={{ service }}>
                                                 Book
@@ -297,6 +365,16 @@ const Services = () => {
 
         {deleteTarget && (
             <DeleteDialog service={deleteTarget} error={adminError} onConfirm={remove} onCancel={cancelDelete} />
+        )}
+        {editDialogOpen && (
+            <ServiceEditDialog
+                draft={draft}
+                setDraft={setDraft}
+                error={adminError}
+                onSave={save}
+                onCancel={cancelEdit}
+                saving={saving}
+            />
         )}
     </main>
     );

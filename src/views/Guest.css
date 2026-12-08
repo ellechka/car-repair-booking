@@ -131,20 +131,13 @@ a {
   margin-top: 12px;
 }
 
-.repair-section,
-.how-section,
-.trust-section,
-.find-section {
-  padding: 48px 0;
-}
-
 .repair-section {
-  margin-top: 74px;
+  margin-top: 40px;
   padding-top: 0;
 }
 
 .how-section {
-  margin-top: 26px;
+  margin-top: 40px;
   padding-top: 0;
 }
 
@@ -322,7 +315,7 @@ a {
 
 .trust-section {
   border-bottom: 1px solid #777;
-  margin-top: 74px;
+  margin-top: 40px;
   padding-bottom: 36px;
 }
 
@@ -488,7 +481,7 @@ a {
   height: clamp(360px, 44.8vw, 572px);
   justify-content: space-between;
   left: 50%;
-  margin-top: 74px;
+  margin-top: 40px;
   padding: 24px;
   position: relative;
   transform: translateX(-50%);
@@ -579,37 +572,63 @@ a {
     padding-inline: 16px;
   }
 
-  .account-callout {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 16px;
-    height: clamp(360px, 44.8vw, 572px);
-  }
-
-  .account-callout-content {
-    flex: 0 1 auto;
-  }
-
-  .account-callout-image {
-    align-self: center;
-    height: auto;
-    max-height: 45%;
-    max-width: 100%;
-    object-fit: contain;
-    position: static;
-    width: auto;
-  }
 
   .guest-hero {
+    background-color: #4ab6e8;
     height: 440px;
   }
 
-  .guest-hero-copy {
-    width: 58%;
+  .guest-hero__bg {
+    object-fit: cover;
+    z-index: 0;
   }
+
+  .guest-hero-copy {
+    left: 50%;
+    margin: 0;
+    max-width: 650px;
+    position: absolute;
+    top: 90px;
+    transform: translateX(-50%);
+    z-index: 1;
+    text-align: center;
+    width: min(90%, 650px);
+  }
+
+  .guest-hero-copy > p {
+    position: relative;
+    width: 101px;
+    top: 40px;
+    left: 63%;
+    text-align: justify;
+  }
+
+  .guest-hero .button {
+    position: relative;
+    top: 60px;
+    width: 100%;
+  }
+
 
   .guest-hero h1 {
     font-size: clamp(1.5rem, 6vw, 2.5rem);
+  }
+
+  .steps-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .step-number {
+    font-size: 30px;
+    height: 60px;
+    width: 60px;
+    border: 3px solid #356eb3;
+  }
+
+  .step h3 {
+    font-size: 20px;
   }
 
   .garage-map {
@@ -630,9 +649,106 @@ a {
     margin-top: 24px;
   }
 
-  .steps-grid,
+  .trust-section {
+    border-bottom: 0;
+    margin-top: 40px;
+    padding-bottom: 0;
+  }
+
+  .trust-section h2 {
+    font-size: 32px;
+  }
+
+  .trust-subtitle {
+    font-size: 18px;
+    margin: 8px 0 0;
+  }
+
   .trust-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .trust-item {
+    padding: 0;
+    text-align: center;
+  }
+
+  .trust-item img {
+    height: 72px;
+    margin-bottom: 8px;
+    width: 72px;
+  }
+
+  .trust-item strong {
+    font-size: 22px;
+  }
+
+  .trust-item span {
+    font-size: 18px;
+  }
+
+  .account-callout-label {
+    font-size: 16px;
+    margin-right: 70px;
+    padding: 0;
+  }
+
+  .account-callout-label span {
+    font-size: 16px;
+    padding: 5px 18px;
+  }
+
+  .account-callout-benefits {
+    font-size: 18px;
+  }
+
+  .account-callout-benefits li {
+    margin-bottom: 8px;
+  }
+
+  .account-callout-button {
+    font-size: 23px;
+  }
+
+  .account-callout {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    height: 640px;
+    padding: 20px;
+  }
+
+  .account-callout-content h2 {
+    font-size: 24px;
+  }
+
+  .account-callout-subtitle {
+    font-size: 20px;
+  }
+
+  .account-callout-content {
+    margin-left: 0;
+  }
+
+  .account-callout-content {
+    flex: 0 1 auto;
+  }
+
+  .account-callout-image {
+    align-self: center;
+    height: auto;
+    max-height: 35%;
+    max-width: 80%;
+    object-fit: contain;
+    position: static;
+    width: auto;
+    border-radius: 50%;
+  }
+
+  .account-callout-label img{
+    width: 30px;
   }
 
   .repair-carousel-arrow {
@@ -655,7 +771,11 @@ a {
   }
 
   .repair-carousel {
-    gap: 8px;
+    gap: 1px;
+  }
+
+  .repair-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .repair-carousel-arrow {
@@ -667,6 +787,62 @@ a {
   .help-links {
     gap: 16px;
     grid-template-columns: 1fr;
+  }
+
+  .help-section h2 span {
+    display: block;
+  }
+}
+
+@media (min-width: 651px) and (max-width: 1376px) {
+  .account-callout {
+    height: 500px;
+    padding-left: 10px;
+  }
+
+  .account-callout-content {
+    margin-left: 0;
+  }
+
+  .account-callout-content h2 {
+    font-size: 24px;
+  }
+
+  .account-callout-label span {
+    font-size: 16px;
+    padding: 6px 24px;
+  }
+
+  .account-callout-subtitle,
+  .account-callout-benefits {
+    font-size: 16px;
+  }
+
+  .account-callout-benefits li {
+    margin-bottom: 12px;
+  }
+
+  .account-callout-button {
+    font-size: 20px;
+  }
+
+  .guest-hero-copy h1 {
+    margin-left: 50px;
+  }
+
+  .guest-hero-copy .button {
+    position: relative;
+    top: 24px;
+    left: 30px;
+    width: 300px;
+  }
+
+  .guest-hero-copy > p {
+    position: relative;
+    width: 300px;
+    top: 20px;
+    left: 20%;
+    text-align: justify;
   }
 }
 
