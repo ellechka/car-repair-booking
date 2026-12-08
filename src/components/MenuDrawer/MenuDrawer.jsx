@@ -16,7 +16,7 @@ const ITEMS = [
   { label: 'Contact', icon: contactUsIcon, to: '/contact' },
 ];
 
-const MenuDrawer = ({ isAuthenticated, userRole }) => {
+const MenuDrawer = ({ isAuthenticated, userRole, onLogout }) => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -84,6 +84,22 @@ const MenuDrawer = ({ isAuthenticated, userRole }) => {
               </button>
             </li>
           ))}
+          {isAuthenticated && (
+            <li>
+              <button
+                type="button"
+                className="menu-link"
+                tabIndex={open ? 0 : -1}
+                onClick={() => {
+                  setOpen(false);
+                  onLogout();
+                }}
+              >
+                <img className="menu-item-icon" src={userIcon} alt="" />
+                <span>Log out</span>
+              </button>
+            </li>
+          )}
         </ul>
       </nav>
     </>

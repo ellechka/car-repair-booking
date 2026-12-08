@@ -333,9 +333,17 @@
     width: 20px;
   }
 
+  .site-profile-link {
+    margin-inline: 15px;
+  }
+
   .site-account-nav .site-login-link {
-    font-size: 0.7rem;
-    padding: 5px 6px;
+    font-size: 0.75rem;
+    padding: 6px 8px;
+  }
+
+  .site-account-nav.is-authenticated {
+    display: none;
   }
 
   .site-nav .site-right-nav .site-mobile-menu {
@@ -427,6 +435,14 @@
     gap: 8px;
     min-width: 0;
     justify-self: end;
+  }
+
+  .site-profile-link {
+    margin-inline: 15px;
+  }
+
+  .site-account-nav.is-authenticated {
+    display: none;
   }
 
   .site-nav .site-right-nav .site-mobile-menu {
