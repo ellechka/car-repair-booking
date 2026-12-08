@@ -588,14 +588,14 @@ a {
     margin: 0;
     max-width: 650px;
     position: absolute;
-    top: 24px;
+    top: 30px;
     transform: translateX(-50%);
     z-index: 1;
     text-align: center;
     width: min(90%, 650px);
   }
 
- .guest-hero-copy > p {
+.guest-hero-copy > p {
   margin: 12px auto 0;
   max-width: 300px;
   text-align: center;
@@ -605,6 +605,8 @@ a {
     position: relative;
     top: 200px;
     width: 100%;
+    top: calc(100% + 120px);
+
   }
 
 
@@ -613,7 +615,7 @@ a {
   }
 
   .guest-hero-copy {
-    background: rgb(255 255 255 / 0.55);
+    background: rgb(255 255 255 / 0.35);
     backdrop-filter: blur(6px);
     border-radius: 12px;
     padding: 16px;
