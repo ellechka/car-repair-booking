@@ -16,7 +16,7 @@ const scrollToPageTop = () => window.scrollTo(0, 0);
 const steps = [
   ['1', 'Choose a repair', 'Browse the repairs and services, then pick what your car needs.'],
   ['2', 'Pick a time', 'Choose a free slot that suits you and confirm the booking.'],
-  ['3', 'Bring your car', 'Drop off your car. We can follow the repair status online.'],
+  ['3', 'Bring your car', 'Drop off your car. You can follow the repair status online.'],
 ];
 
 const Guest = () => {
