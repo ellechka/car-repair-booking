@@ -230,8 +230,10 @@ a {
 
 .repair-card-image {
   background: #f1f4f8;
+  display: block;
   height: 170px;
   margin: -16px -16px 16px;
+  object-fit: cover;
   width: calc(100% + 32px);
 }
 

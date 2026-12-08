@@ -9,6 +9,7 @@ import GarageMap from '../components/GarageMap';
 import { useServices } from '../hooks/apiHooks';
 import formatPrice from '../utils/formatPrice';
 import './Guest.css';
+const UPLOADS_URL = import.meta.env.VITE_AUTH_API.replace('/v1', '/uploads');
 
 const address = 'Mannerheimintie 1, 00101 Helsinki, Finland';
 const scrollToPageTop = () => window.scrollTo(0, 0);
@@ -57,7 +58,11 @@ const Guest = () => {
             <div className="repair-grid">
               {visibleServices.map((service) => (
                 <article className="repair-card" key={service.id}>
-                  <div className="repair-card-image" aria-hidden="true" />
+                  {service.image ? (
+                    <img className="repair-card-image" src={`${UPLOADS_URL}/${service.image}`} alt={service.name} />
+                  ) : (
+                    <div className="repair-card-image" aria-hidden="true" />
+                  )}
                   <h3>{service.name}</h3>
                   <div className="repair-card-details">
                     <p>{formatPrice(service.price_cents)}</p>

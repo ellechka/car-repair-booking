@@ -16,5 +16,6 @@ RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev
 COPY src ./src
 COPY --from=docs /app/docs ./docs
 USER node
+RUN mkdir -p uploads && chown node:node uploads
 EXPOSE 3000
 CMD ["node", "src/app.js"]
