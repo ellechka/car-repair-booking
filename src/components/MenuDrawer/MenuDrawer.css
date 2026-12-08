@@ -23,17 +23,20 @@
   cursor: pointer;
 }
 
-.menu-toggle span {
-  display: block;
-  height: 3px;
-  border-radius: 2px;
-  background: #fff;
-  transition: transform 0.2s, opacity 0.2s;
+.site-mobile-menu {
+  display: none;
 }
 
-.menu-toggle[aria-expanded='true'] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-.menu-toggle[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
-.menu-toggle[aria-expanded='true'] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.menu-toggle img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1);
+}
+
+.menu-toggle.is-open {
+  visibility: hidden;
+}
 
 .menu-toggle:focus-visible {
   outline: 3px solid var(--menu-active);
@@ -59,11 +62,11 @@
   position: fixed;
   top: var(--header-h);
   bottom: 0;
-  left: 0;
+  right: 0;
   width: var(--menu-w);
   background: #f7f9fc;
-  border-right: 1px solid #d5dde8;
-  transform: translateX(-100%);
+  border-left: 1px solid #d5dde8;
+  transform: translateX(100%);
   transition: transform 0.25s ease;
   z-index: 50;
   overflow-y: auto;
@@ -79,8 +82,27 @@
   padding: 0;
 }
 
+.menu-close {
+  display: block;
+  margin-left: auto;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: #1a1a1a;
+  font: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menu-close:focus-visible {
+  outline: 3px solid var(--menu-blue);
+  outline-offset: -3px;
+}
+
 .menu-drawer li {
-  display: flex;
+  display: block;
 }
 
 .menu-link {
@@ -103,8 +125,15 @@
   transition: background 0.15s, color 0.15s;
 }
 
-.menu-link span:not(.material-icons-round) {
+.menu-link > span {
   flex: 1;
+}
+
+.menu-item-icon {
+  display: block;
+  flex: 0 0 28px;
+  height: 28px;
+  width: 28px;
 }
 
 .menu-link:hover,
@@ -127,15 +156,6 @@
 .menu-link:focus-visible {
   outline: 3px solid var(--menu-blue);
   outline-offset: -3px;
-}
-
-.material-icons-round {
-  position: relative; 
-  top: 2px;
-  flex: 0 0 28px;
-  font-size: 28px;
-  line-height: 1;
-  color: var(--menu-blue);
 }
 
 @media (max-width: 480px) {

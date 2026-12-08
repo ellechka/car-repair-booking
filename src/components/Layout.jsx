@@ -1,14 +1,15 @@
-import {Link, Outlet, useLocation, useNavigate} from 'react-router';
-import {useAuth} from '../AuthContext';
-import {useCart} from '../CartContext';
-import {useBackToTop} from '../hooks/apiHooks';
-import logo from '../assets/autokorjaamo_logo_header.webp';
-import cartIcon from '../assets/svg_icons/cart-large-minimalistic-svgrepo-com.svg';
-import userIcon from '../assets/svg_icons/user-svgrepo-com.svg';
-import arrowUpIcon from '../assets/svg_icons/arrow-up-square-svgrepo-com.svg';
-import linkedinIcon from '../assets/svg_icons/linkedin-svgrepo-com.svg';
-import instagramIcon from '../assets/svg_icons/instagram-svgrepo-com.svg';
-import './Layout.css';
+import { Link, Outlet, useLocation, useNavigate } from "react-router";
+import { useAuth } from "../AuthContext";
+import {useCart} from "../CartContext";
+import { useBackToTop } from "../hooks/apiHooks";
+import logo from "../assets/autokorjaamo_logo_header.webp";
+import cartIcon from "../assets/svg_icons/cart-large-minimalistic-svgrepo-com.svg";
+import userIcon from "../assets/svg_icons/user-svgrepo-com.svg";
+import arrowUpIcon from "../assets/svg_icons/arrow-up-square-svgrepo-com.svg";
+import linkedinIcon from "../assets/svg_icons/linkedin-svgrepo-com.svg";
+import instagramIcon from "../assets/svg_icons/instagram-svgrepo-com.svg";
+import MenuDrawer from "./MenuDrawer/MenuDrawer";
+import "./Layout.css";
 
 export default function Layout() {
   const {pathname} = useLocation();
@@ -74,6 +75,9 @@ export default function Layout() {
               </Link>
             )}
           </nav>
+          <div className="site-mobile-menu">
+            <MenuDrawer isAuthenticated={isAuthenticated} userRole={userRole} />
+          </div>
         </div>
       </header>
       <div

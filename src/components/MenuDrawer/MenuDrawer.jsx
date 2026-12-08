@@ -1,17 +1,22 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
+import menuIcon from '../../assets/svg_icons/menu-svgrepo-com.svg';
+import homeIcon from '../../assets/svg_icons/home-svgrepo-com.svg';
+import carIcon from '../../assets/svg_icons/car-svgrepo-com.svg';
+import faqIcon from '../../assets/svg_icons/faq-svgrepo-com.svg';
+import contactUsIcon from '../../assets/svg_icons/contact-svgrepo-com.svg';
+import userIcon from '../../assets/svg_icons/user-svgrepo-com.svg';
 
 import './MenuDrawer.css';
 
-// Menu entries. add routing later
 const ITEMS = [
-  { label: 'Services', icon: 'car_repair', to: '/services' },
-  { label: 'Shop', icon: 'shopping_cart', to: '/shop' },
-  { label: 'FAQ', icon: 'help_outline', to: '/faq' },
-  { label: 'Contact', icon: 'quick_contacts_dialer', to: '/contact' },
+  { label: 'Home', icon: homeIcon, to: '/' },
+  { label: 'Services', icon: carIcon, to: '/services' },
+  { label: 'FAQ', icon: faqIcon, to: '/faq' },
+  { label: 'Contact', icon: contactUsIcon, to: '/contact' },
 ];
 
-const MenuDrawer = () => {
+const MenuDrawer = ({ isAuthenticated, userRole }) => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -26,15 +31,14 @@ const MenuDrawer = () => {
     <>
       <button
         type="button"
-        className="menu-toggle"
-        aria-label={open ? 'Close menu' : 'Open menu'}
+        className={`menu-toggle${open ? ' is-open' : ''}`}
+        aria-label="Open menu"
         aria-expanded={open}
         aria-controls="site-menu"
-        onClick={() => setOpen((o) => !o)}
+        tabIndex={open ? -1 : 0}
+        onClick={() => setOpen(true)}
       >
-        <span />
-        <span />
-        <span />
+        <img src={menuIcon} alt="" />
       </button>
 
       <div
@@ -47,8 +51,24 @@ const MenuDrawer = () => {
         className={`menu-drawer${open ? ' is-open' : ''}`}
         aria-hidden={!open}
       >
+        <button
+          type="button"
+          className="menu-close"
+          aria-label="Close menu"
+          tabIndex={open ? 0 : -1}
+          onClick={() => setOpen(false)}
+        >
+          ×
+        </button>
         <ul>
-          {ITEMS.map(({ label, icon, to }) => (
+          {[...ITEMS,
+            ...(isAuthenticated && ["employee", "admin"].includes(userRole)
+              ? [{ label: 'Employee page', icon: carIcon, to: '/employee' }]
+              : []),
+            ...(isAuthenticated && userRole === 'admin'
+              ? [{ label: 'Admin', icon: userIcon, to: '/admin' }]
+              : []),
+          ].map(({ label, icon, to }) => (
             <li key={label}>
               <button
                 type="button"
@@ -59,9 +79,7 @@ const MenuDrawer = () => {
                   setOpen(false);
                 }}
               >
-                <span className="material-icons-round" aria-hidden="true">
-                  {icon}
-                </span>
+                <img className="menu-item-icon" src={icon} alt="" />
                 <span>{label}</span>
               </button>
             </li>
