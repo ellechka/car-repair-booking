@@ -14,6 +14,9 @@ Employees and admins can also add, edit and delete services here.
 
 const EMPTY_DRAFT = { name: '', description: '', price: '', duration: '' };
 
+// Images are served at /api/uploads
+const UPLOADS_URL = import.meta.env.VITE_AUTH_API.replace('/v1', '/uploads');
+
 // Turns a service from the API into form values (price in euros as text)
 const toDraft = (service) => ({
     name: service.name,
@@ -90,8 +93,9 @@ const DeleteDialog = ({ service, error, onConfirm, onCancel }) => {
 const Services = () => {
     const { isAuthenticated, userRole } = useAuth();
     const isStaff = isAuthenticated && ['employee', 'admin'].includes(userRole);
+    const isAdmin = isAuthenticated && userRole === 'admin';
     const { services, error, reload } = useServices();
-    const { createService, updateService, deleteService } = useServiceAdmin();
+    const { createService, updateService, deleteService, uploadServiceImage } = useServiceAdmin();
 
     // Stores the search query entered by user
     const [searchQuery, setSearchQuery] = useState('');
@@ -163,6 +167,20 @@ const Services = () => {
         }
     };
 
+    //upload the chosen file as the service's new image
+    const changeImage = async (service, event) => {
+        const file = event.target.files[0];
+        event.target.value = ''; 
+        if (!file) return;
+        setAdminError('');
+        try {
+            await uploadServiceImage(service.id, file);
+            await reload(); 
+        } catch (err) {
+            setAdminError(err.message);
+        }
+    };
+
     const cancelDelete = () => {
         setDeleteTarget(null);
         setAdminError('');
@@ -227,7 +245,12 @@ const Services = () => {
                                 <ServiceEditorRow key={service.id} {...editorProps} />
                             ) : (
                                 <tr key={service.id}>
-                                    <th scope="row" className="service-name">{service.name}</th>
+                                    <th scope="row" className="service-name">
+                                        {service.image && (
+                                            <img className="service-image" src={`${UPLOADS_URL}/${service.image}`} alt={service.name} />
+                                        )}
+                                        {service.name}
+                                    </th>
                                     <td className="service-description">{service.description || "Details available on request"}</td>
                                     <td>{service.duration_minutes} min</td>
                                     <td className="service-price">{formatPrice(service.price_cents)}</td>
@@ -240,6 +263,12 @@ const Services = () => {
                                             <div className="service-actions">
                                                 <button type="button" className="service-secondary-button" onClick={() => startEdit(service)} disabled={editingId !== null || saving}>Edit</button>
                                                 <button type="button" className="service-danger-button" onClick={() => { setDeleteTarget(service); setAdminError(''); }} disabled={editingId !== null || saving}>Delete</button>
+                                                 {isAdmin && (
+                                                    <label className="service-secondary-button service-image-button">
+                                                        Change image
+                                                        <input type="file" accept="image/*" onChange={(event) => changeImage(service, event)} />
+                                                    </label>
+                                                )}
                                             </div>
                                         )}
                                     </td>

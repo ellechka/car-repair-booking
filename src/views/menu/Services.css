@@ -358,3 +358,20 @@
     padding: 12px;
   }
 }
+
+.service-image {
+  border-radius: 6px;
+  display: block;
+  height: 120px;
+  margin-bottom: 6px;
+  object-fit: cover;
+  width: 160px;
+}
+
+.service-image-button {
+  cursor: pointer;
+}
+
+.service-image-button input {
+  display: none;
+}

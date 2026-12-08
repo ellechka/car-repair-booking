@@ -7,6 +7,7 @@ CREATE TABLE services (
   price_cents      INT UNSIGNED NOT NULL,                               -- price in cents, cant be negative
   duration_minutes SMALLINT UNSIGNED NOT NULL,                          -- duration in minutes, cant be zero or negative
   is_active        TINYINT(1) NOT NULL DEFAULT 1,                       -- service availability status, 1 for active, 0 for inactive
+  image            VARCHAR(255) NULL,                                 -- filename of the service image in backend/uploads
   CONSTRAINT chk_services_duration CHECK (duration_minutes > 0)         -- ensure duration is positive
 ) ENGINE=InnoDB;
 
