@@ -16,3 +16,22 @@
   overflow-x: clip;
   width: 100%;
 }
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 17px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+.guest-hero-copy {
+  animation: fade-up 0.8s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+

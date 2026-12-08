@@ -1,15 +1,21 @@
-import { Link, Outlet, useLocation, useNavigate } from "react-router";
-import { useAuth } from "../AuthContext";
-import {useCart} from "../CartContext";
-import { useBackToTop } from "../hooks/apiHooks";
-import logo from "../assets/autokorjaamo_logo_header.webp";
-import cartIcon from "../assets/svg_icons/cart-large-minimalistic-svgrepo-com.svg";
-import userIcon from "../assets/svg_icons/user-svgrepo-com.svg";
-import arrowUpIcon from "../assets/svg_icons/arrow-up-square-svgrepo-com.svg";
-import linkedinIcon from "../assets/svg_icons/linkedin-svgrepo-com.svg";
-import instagramIcon from "../assets/svg_icons/instagram-svgrepo-com.svg";
-import MenuDrawer from "./MenuDrawer/MenuDrawer";
-import "./Layout.css";
+import {Link, Outlet, useLocation, useNavigate} from 'react-router';
+import {useAuth} from '../AuthContext';
+import {useCart} from '../CartContext';
+import {useBackToTop} from '../hooks/apiHooks';
+import logo from '../assets/autokorjaamo_logo_header.webp';
+import cartIcon from '../assets/svg_icons/cart-large-minimalistic-svgrepo-com.svg';
+import userIcon from '../assets/svg_icons/user-svgrepo-com.svg';
+import arrowUpIcon from '../assets/svg_icons/arrow-up-square-svgrepo-com.svg';
+import linkedinIcon from '../assets/svg_icons/linkedin-svgrepo-com.svg';
+import instagramIcon from '../assets/svg_icons/instagram-svgrepo-com.svg';
+import homeIcon from '../assets/svg_icons/home-icon.svg';
+import wrenchIcon from '../assets/svg_icons/wrench-icon.svg';
+import faqIcon from '../assets/svg_icons/faq-icon.svg';
+import contactIcon from '../assets/svg_icons/phone-icon.svg';
+import employeeIcon from '../assets/svg_icons/employee-icon.svg';
+import adminIcon from '../assets/svg_icons/admin-icon.svg';
+import MenuDrawer from './MenuDrawer/MenuDrawer';
+import './Layout.css';
 
 export default function Layout() {
   const {pathname} = useLocation();
@@ -29,26 +35,41 @@ export default function Layout() {
 
   return (
     <div className={`site-layout${isEmployeePage ? ' employee-layout' : ''}`}>
+      <div className="scroll-progress" aria-hidden="true" />
       <header className="site-nav">
         <Link className="site-brand" to="/" aria-label="Autokorjaamo home">
-          <img src={logo}
-               alt="Autokorjaamo" />
+          <img src={logo} alt="Autokorjaamo" />
         </Link>
         <nav className="site-page-nav" aria-label="Main navigation">
-          <Link to="/">Home</Link>
-          <Link to="/services">Services</Link>
-          <Link to="/faq">FAQ</Link>
-          <Link to="/contact">Contact</Link>
+          <Link to="/">
+            <img src={homeIcon} alt="" />
+            Home
+          </Link>
+          <Link to="/services">
+            <img src={wrenchIcon} alt="" />
+            Services
+          </Link>
+          <Link to="/faq">
+            <img src={faqIcon} alt="" />
+            FAQ
+          </Link>
+          <Link to="/contact">
+            <img src={contactIcon} alt="" />
+            Contact
+          </Link>
           {isAuthenticated && ['employee', 'admin'].includes(userRole) && (
-            <Link to="/employee">Employee page</Link>
+            <Link to="/employee"><img src={employeeIcon} alt="" />Employee page</Link>
           )}
           {isAuthenticated && userRole === 'admin' && (
-            <Link to="/admin">Admin</Link>
+            <Link to="/admin"><img src={adminIcon} alt="" />Admin</Link>
           )}
         </nav>
         <div className="site-right-nav">
           <Link
-            className="site-cart-link"
+            className={
+              items.length > 0 ? 'site-cart-link has-items' : 'site-cart-link'
+            }
+            key={items.length}
             to="/cart"
             aria-label={`Cart (${items.length})`}
           >
@@ -103,8 +124,12 @@ export default function Layout() {
           <div className="footer-social">
             <h2>Follow us</h2>
             <div>
-              <span><img src={linkedinIcon} alt="LinkedIn" /></span>
-              <span><img src={instagramIcon} alt="Instagram" /></span>
+              <span>
+                <img src={linkedinIcon} alt="LinkedIn" />
+              </span>
+              <span>
+                <img src={instagramIcon} alt="Instagram" />
+              </span>
             </div>
           </div>
           <div className="footer-terms">

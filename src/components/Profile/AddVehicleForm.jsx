@@ -19,7 +19,8 @@ const AddVehicleForm = ({ onAdd, onCancel }) => {
 
     function handleChange(event) {
         const { name, value } = event.target;
-        setDraft((current) => ({ ...current, [name]: value }));
+        const cleanedValue = name === 'plate' ? value.toUpperCase() : value;
+        setDraft((current) => ({ ...current, [name]: cleanedValue }));
         setError('');
     }
 

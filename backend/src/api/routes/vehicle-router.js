@@ -43,12 +43,7 @@ const vehicleRouter = express.Router();
  *
  * @apiUse UnauthorizedError
  */
-vehicleRouter
-  .route('/')
-  .get(
-    authenticateToken,
-    getMyVehicles
-  );
+vehicleRouter.route('/').get(authenticateToken, getMyVehicles);
 
 /**
  * @api {post} /users/me/vehicles Add a vehicle
@@ -86,25 +81,36 @@ vehicleRouter
  * @apiUse UnauthorizedError
  * @apiError (409 Conflict) VehicleExists A vehicle with this plate or VIN already exists.
  */
-vehicleRouter
-  .route('/')
-  .post(
-    authenticateToken,
-    body('make').trim().isLength({min: 1, max: 60})
-      .withMessage('required, max 60 characters'),
-    body('model').trim().isLength({min: 1, max: 60})
-      .withMessage('required, max 60 characters'),
-    body('plate').trim().isLength({min: 1, max: 20})
-      .withMessage('required, max 20 characters'),
-    body('year').optional({values: 'null'})
-      .isInt({min: 1900, max: new Date().getFullYear() + 1})
-      .withMessage('must be a valid year'),
-    body('vin').optional({values: 'falsy'}).trim()
-      .isLength({min: 11, max: 17})
-      .withMessage('must be 11-17 characters'),
-    validationErrors,
-    postVehicle
-  );
+vehicleRouter.route('/').post(
+  authenticateToken,
+  body('make')
+    .trim()
+    .isLength({min: 1, max: 60})
+    .withMessage('required, max 60 characters'),
+  body('model')
+    .trim()
+    .isLength({min: 1, max: 60})
+    .withMessage('required, max 60 characters'),
+  body('plate')
+    .trim()
+    .toUpperCase()
+    .isLength({min: 1, max: 10})
+    .matches(/^(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]+((-| )[A-Z0-9]+)?$/)
+    .withMessage(
+      'Plate must be a Finnish, Swedish or Estonian plate, e.g. ABC-123'
+    ),
+  body('year')
+    .optional({values: 'null'})
+    .isInt({min: 1900, max: new Date().getFullYear() + 1})
+    .withMessage('must be a valid year'),
+  body('vin')
+    .optional({values: 'falsy'})
+    .trim()
+    .isLength({min: 11, max: 17})
+    .withMessage('must be 11-17 characters'),
+  validationErrors,
+  postVehicle
+);
 
 /**
  * @api {patch} /users/me/vehicles/:id Update a vehicle
@@ -144,27 +150,37 @@ vehicleRouter
  * @apiError (404 Not Found) VehicleNotFound The vehicle was not found or belongs to another user.
  * @apiError (409 Conflict) VehicleExists A vehicle with this plate or VIN already exists.
  */
-vehicleRouter
-  .route('/:id')
-  .patch(
-    authenticateToken,
-    param('id').isInt({min: 1})
-      .withMessage('must be a positive integer'),
-    body('make').trim().isLength({min: 1, max: 60})
-      .withMessage('required, max 60 characters'),
-    body('model').trim().isLength({min: 1, max: 60})
-      .withMessage('required, max 60 characters'),
-    body('plate').trim().isLength({min: 1, max: 20})
-      .withMessage('required, max 20 characters'),
-    body('year').optional({values: 'null'})
-      .isInt({min: 1900, max: new Date().getFullYear() + 1})
-      .withMessage('must be a valid year'),
-    body('vin').optional({values: 'falsy'}).trim()
-      .isLength({min: 11, max: 17})
-      .withMessage('must be 11-17 characters'),
-    validationErrors,
-    patchVehicle
-  );
+vehicleRouter.route('/:id').patch(
+  authenticateToken,
+  param('id').isInt({min: 1}).withMessage('must be a positive integer'),
+  body('make')
+    .trim()
+    .isLength({min: 1, max: 60})
+    .withMessage('required, max 60 characters'),
+  body('model')
+    .trim()
+    .isLength({min: 1, max: 60})
+    .withMessage('required, max 60 characters'),
+  body('plate')
+    .trim()
+    .toUpperCase()
+    .isLength({min: 1, max: 10})
+    .matches(/^(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]+((-| )[A-Z0-9]+)?$/)
+    .withMessage(
+      'Plate must be a Finnish, Swedish or Estonian plate, e.g. ABC-123'
+    ),
+  body('year')
+    .optional({values: 'null'})
+    .isInt({min: 1900, max: new Date().getFullYear() + 1})
+    .withMessage('must be a valid year'),
+  body('vin')
+    .optional({values: 'falsy'})
+    .trim()
+    .isLength({min: 11, max: 17})
+    .withMessage('must be 11-17 characters'),
+  validationErrors,
+  patchVehicle
+);
 
 /**
  * @api {delete} /users/me/vehicles/:id Delete a vehicle
@@ -193,8 +209,7 @@ vehicleRouter
   .route('/:id')
   .delete(
     authenticateToken,
-    param('id').isInt({min: 1})
-      .withMessage('must be a positive integer'),
+    param('id').isInt({min: 1}).withMessage('must be a positive integer'),
     validationErrors,
     deleteVehicle
   );
