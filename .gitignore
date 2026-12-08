@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 .env
 carshop.session.sql
+
+uploads/*
+!uploads/.gitkeep
