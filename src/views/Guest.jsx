@@ -60,9 +60,10 @@ const Guest = () => {
             </button>
           )}
           <div className="repair-carousel-content">
-            <div className="repair-grid">
-              {visibleServices.map((service) => (
-                <article className="repair-card" key={service.id}>
+            <div className="repair-carousel-viewport">
+              <div className="repair-grid" style={{'--page': servicePage}}>
+                {featuredServices.map((service, index) => (
+                  <article className={Math.floor(index / 3) === servicePage ? 'repair-card' : 'repair-card is-offpage'} key={service.id}>
                   {service.image ? (
                     <img className="repair-card-image" src={`${UPLOADS_URL}/${service.image}`} alt={service.name} />
                   ) : (
@@ -76,6 +77,7 @@ const Guest = () => {
                   <Link className="repair-card-button" onClick={scrollToPageTop} to="/booking" state={{ service }}>Book now</Link>
                 </article>
               ))}
+              </div>
             </div>
             <Link className="button button-primary see-all-services" onClick={scrollToPageTop} to="/services">
               See all services <span aria-hidden="true">→</span>

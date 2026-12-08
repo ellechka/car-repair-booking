@@ -28,6 +28,7 @@ export default function Layout() {
 
   return (
     <div className={`site-layout${isEmployeePage ? ' employee-layout' : ''}`}>
+      <div className="scroll-progress" aria-hidden="true" />
       <header className="site-nav">
         <Link className="site-brand" to="/" aria-label="Autokorjaamo home">
           <img src={logo}
@@ -47,7 +48,8 @@ export default function Layout() {
         </nav>
         <div className="site-right-nav">
           <Link
-            className="site-cart-link"
+            className={items.length > 0 ? 'site-cart-link has-items' : 'site-cart-link'}
+            key={items.length}
             to="/cart"
             aria-label={`Cart (${items.length})`}
           >

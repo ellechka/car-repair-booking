@@ -98,7 +98,9 @@ a {
   margin: 0 0 16px;
 }
 
-.guest-hero p:not(.eyebrow), .guest-hero .eyebrow, .guest-hero .hero-note {
+.guest-hero p:not(.eyebrow),
+.guest-hero .eyebrow,
+.guest-hero .hero-note {
   color: #000;
 }
 
@@ -189,10 +191,20 @@ a {
   gap: 16px;
 }
 
+.repair-carousel-viewport {
+  overflow: hidden;
+  padding: 16px 12px;
+  margin: 24px 0;
+}
+
 .repair-grid {
-  gap: 32px;
-  flex: 1;
-  margin: 40px 0;
+  --gap: 32px;
+  gap: var(--gap);
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  transform: translateX(calc(var(--page, 0) * (-100% - var(--gap))));
+  transition: transform 0.6s ease-in-out;
 }
 
 .repair-carousel-content {
@@ -235,6 +247,9 @@ a {
   max-width: 300px;
   width: 100%;
   border-radius: 8px;
+  transition:
+    translate 0.2s ease,
+    box-shadow 0.2s ease, filter 0.2s ease, opacity 0.2s ease, visibility 0.6s;
 }
 
 .repair-card-image {
@@ -615,10 +630,28 @@ a {
     margin-top: 24px;
   }
 
-  .repair-grid,
   .steps-grid,
   .trust-grid {
     grid-template-columns: 1fr;
+  }
+
+  .repair-carousel-arrow {
+    display: none;
+  }
+
+  .repair-carousel-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .repair-grid {
+    --gap: 16px;
+    grid-auto-columns: 85%;
+    transform: none;
+  }
+
+  .repair-card {
+    scroll-snap-align: center;
   }
 
   .repair-carousel {
@@ -635,4 +668,29 @@ a {
     gap: 16px;
     grid-template-columns: 1fr;
   }
+}
+
+@media (hover: hover) {
+  .repair-card:hover,
+  .repair-card:focus-within {
+    translate: 0 -6px;
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.15);
+  }
+
+  .repair-grid:has(.repair-card:hover, .repair-card:focus-within)
+    .repair-card:not(:hover, :focus-within) {
+    filter: blur(2px);
+    opacity: 0.6;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .step {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% 60%;
+  }
+}
+@media (min-width: 651px) {
+  .repair-card.is-offpage { visibility: hidden; }
 }
