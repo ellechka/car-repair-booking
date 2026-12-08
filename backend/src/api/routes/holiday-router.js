@@ -2,6 +2,7 @@ import express from 'express';
 import {query} from 'express-validator';
 import {getHolidays} from '../controllers/holiday-controller.js';
 import {validationErrors} from '../../middlewares/error-handlers.js';
+import {getClosedDays} from '../controllers/closed-day-controller.js';
 
 const holidayRouter = express.Router();
 
@@ -46,6 +47,24 @@ holidayRouter.get(
   query('year').isInt({min: 2000, max: 2100}).toInt(),
   validationErrors,
   getHolidays
+);
+
+/**
+ * @api {get} /holidays/closed-days List days the admin has closed the shop
+ * @apiName GetClosedDays
+ * @apiGroup Holidays
+ * @apiVersion 1.0.0
+ * @apiDescription Days closed by the admin, on top of Sundays and public holidays.
+ *   Bookings for them are rejected. Public, no login needed.
+ *
+ * @apiSuccess {Object[]} closedDays List of closed days, ordered by date.
+ * @apiSuccess {String} closedDays.date Date as <code>YYYY-MM-DD</code>.
+ * @apiSuccess {String} closedDays.reason Reason shown to customers.
+ */
+
+holidayRouter.get(
+  '/closed-days',
+  getClosedDays
 );
 
 export default holidayRouter;

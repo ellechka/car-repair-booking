@@ -1,0 +1,60 @@
+/* Colours match the cards and buttons on Login/Contact */
+.faq-page {
+  margin: 0 auto;
+  max-width: 900px;
+  padding: 32px 40px 64px;
+  width: 100%;
+  color: #222;
+}
+
+.faq-page h1 {
+  margin: 0 0 4px;
+  font-weight: 500;
+}
+
+.faq-subtitle {
+  margin: 0 0 24px;
+  color: #777;
+}
+
+.faq-card {
+  margin-bottom: 24px;
+  padding: 28px;
+  border: 1px solid #e1e6ed;
+  border-radius: 8px;
+  background: #c9d9e4;
+}
+
+.faq-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.faq-item {
+  border-top: 1px solid #aebfcc;
+  padding: 12px 0;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.faq-item p {
+  margin: 8px 0 0;
+}
+
+.faq-contact-link {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 3px;
+  background: #356eb3;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.faq-contact-link:hover {
+  background: #28578f;
+}

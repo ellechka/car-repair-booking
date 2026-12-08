@@ -136,7 +136,12 @@ const useAdminBookings = () => {
     return fetchData(AUTH_API + '/admin/bookings/' + bookingId, fetchOptions);
   }, []);
 
-  return {getAllBookings, postBookingByAdmin, patchBookingByAdmin, deleteBookingByAdmin};
+  return {
+    getAllBookings,
+    postBookingByAdmin,
+    patchBookingByAdmin,
+    deleteBookingByAdmin,
+  };
 };
 
 // Hook for the admin page's contact messages
@@ -152,22 +157,28 @@ const useAdminMessages = () => {
     });
   }, []);
 
-  const patchContactMessageStatus = useCallback(async (messageId, status, token) => {
-    if (!token) {
-      throw new Error('You must be logged in as admin.');
-    }
+  const patchContactMessageStatus = useCallback(
+    async (messageId, status, token) => {
+      if (!token) {
+        throw new Error('You must be logged in as admin.');
+      }
 
-    const fetchOptions = {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + token,
-      },
-      body: JSON.stringify({status}),
-    };
+      const fetchOptions = {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + token,
+        },
+        body: JSON.stringify({status}),
+      };
 
-    return fetchData(AUTH_API + '/contact/' + messageId + '/status', fetchOptions);
-  }, []);
+      return fetchData(
+        AUTH_API + '/contact/' + messageId + '/status',
+        fetchOptions
+      );
+    },
+    []
+  );
 
   // Delete a contact message by its id
   const deleteContactMessage = useCallback(async (messageId, token) => {
@@ -188,4 +199,50 @@ const useAdminMessages = () => {
   return {getContactMessages, patchContactMessageStatus, deleteContactMessage};
 };
 
-export {useAdminUsers, useAdminBookings, useAdminMessages};
+const useAdminClosedDays = () => {
+  const getClosedDays = useCallback(async (token) => {
+    if (!token) {
+      throw new Error('You must be logged in as admin.');
+    }
+
+    return fetchData(AUTH_API + '/admin/closed-days', {
+      headers: {Authorization: 'Bearer ' + token},
+    });
+  }, []);
+
+  const postClosedDay = useCallback(async (inputs, token) => {
+    if (!token) {
+      throw new Error('You must be logged in as admin.');
+    }
+
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token,
+      },
+      body: JSON.stringify(inputs),
+    };
+    return fetchData(AUTH_API + '/admin/closed-days', fetchOptions);
+  }, []);
+
+  // Reopen a date
+  const deleteClosedDay = useCallback(async (date, token) => {
+    if (!token) {
+      throw new Error('You must be logged in as admin.');
+    }
+
+    const fetchOptions = {
+      method: 'DELETE',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+
+    return fetchData(AUTH_API + '/admin/closed-days/' + date, fetchOptions);
+  }, []);
+
+  return {getClosedDays, postClosedDay, deleteClosedDay};
+};
+
+export {useAdminUsers, useAdminBookings, useAdminMessages, useAdminClosedDays};
