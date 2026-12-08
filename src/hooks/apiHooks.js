@@ -282,4 +282,23 @@ const useBackToTop = (threshold = 300) => {
   return {isVisible, scrollToTop};
 };
 
-export {useAuthentication, useUser, useServices, useServiceAdmin, useBooking, useVehicles, useHolidays, useSlots, useBackToTop};
+const useClosedDays = () => {
+  const [closedDays, setClosedDays] = useState([]);
+
+  useEffect(() => {
+    const fetchClosedDays = async () => {
+      try {
+        setClosedDays(await fetchData(AUTH_API + '/holidays/closed-days'));
+      } catch (error) {
+        setClosedDays([]);
+        console.error('Error fetching closed days:', error);
+      }
+    };
+
+    fetchClosedDays();
+  }, []);
+
+  return closedDays;
+};
+
+export {useAuthentication, useUser, useServices, useServiceAdmin, useBooking, useVehicles, useHolidays, useSlots, useBackToTop, useClosedDays};
