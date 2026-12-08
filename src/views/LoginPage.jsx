@@ -132,7 +132,7 @@ const LoginPage = () => {
                 <div className="auth-panels">
                     <section className="auth-column" aria-labelledby="login-title">
                         <h1 id="login-title">Log in</h1>
-                        <h2>Customers and employees log in here.</h2>
+                        <h2>Already have an account? Log in here.</h2>
                         <div className="login-card">
                             <form onSubmit={handleLoginSubmit} noValidate>
                                 <div className="form-field">
@@ -179,7 +179,7 @@ const LoginPage = () => {
 
                     <section className="auth-column" aria-labelledby="register-title">
                         <h1 id="register-title">Create an account</h1>
-                        <h2>New customer? Register to book repairs and see your repair history.</h2>
+                        <h2>New customer? Register to save time and see your repair history.</h2>
 
                         <div className="login-card">
                           <form onSubmit={handleRegisterSubmit} noValidate>
