@@ -255,6 +255,9 @@ const Services = () => {
                                     <td>{service.duration_minutes} min</td>
                                     <td className="service-price">{formatPrice(service.price_cents)}</td>
                                     <td>
+                                        <button type="button" className="service-details-button">
+                                            See details
+                                        </button>
                                         {!isStaff ? (
                                             <Link className="service-book-button" to="/booking" state={{ service }}>
                                                 Book

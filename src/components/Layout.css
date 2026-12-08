@@ -285,6 +285,13 @@
 }
 
 @media (max-width: 650px) {
+  .site-content {
+    box-sizing: border-box;
+    min-width: 0;
+    overflow-x: clip;
+    width: 100%;
+  }
+
   .site-content > main:not([class]) {
     padding-inline: 16px;
   }
@@ -316,18 +323,19 @@
   .site-right-nav {
     grid-column: 2;
     grid-row: 1;
-    gap: 8px;
+    gap: 4px;
+    min-width: 0;
     justify-self: end;
   }
 
   .site-cart-link img {
-    height: 24px;
-    width: 24px;
+    height: 20px;
+    width: 20px;
   }
 
   .site-account-nav .site-login-link {
-    font-size: 0.75rem;
-    padding: 6px 8px;
+    font-size: 0.7rem;
+    padding: 5px 6px;
   }
 
   .site-nav .site-right-nav .site-mobile-menu {
@@ -335,14 +343,16 @@
   }
 
   .site-mobile-menu .menu-toggle {
+    box-sizing: border-box;
+    flex: 0 0 40px;
     position: relative;
     top: auto;
     left: auto;
     z-index: 60;
     background: #24558a;
-    padding: 0 12px;
-    width: 48px;
-    height: 48px;
+    padding: 0 8px;
+    width: 40px;
+    height: 44px;
   }
 
   .site-mobile-menu .menu-drawer,
@@ -414,7 +424,8 @@
   .site-right-nav {
     grid-column: 2;
     grid-row: 1;
-    gap: 12px;
+    gap: 8px;
+    min-width: 0;
     justify-self: end;
   }
 
@@ -423,13 +434,15 @@
   }
 
   .site-mobile-menu .menu-toggle {
+    box-sizing: border-box;
+    flex: 0 0 44px;
     position: relative;
     top: auto;
     left: auto;
     z-index: 60;
     background: #24558a;
-    padding: 0 12px;
-    width: 48px;
+    padding: 0 10px;
+    width: 44px;
     height: 48px;
   }
 
