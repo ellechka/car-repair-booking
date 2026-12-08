@@ -29,6 +29,11 @@ const Guest = () => {
   return (
   <div className="guest-page">
     <section className="guest-hero">
+        <img className="guest-hero__bg"
+             src="/src/assets/guest-hero-blue-sedan.webp"
+             alt=""
+             fetchPriority="high"
+             decoding="async"/>
         <div className="guest-hero-copy">
           <h1>Quality Car Service - Just a Click Away</h1>
           <p>Pick a repair, choose a time and bring your car in. Prices shown upfront.</p>
@@ -38,7 +43,7 @@ const Guest = () => {
     <main>
     <section className="repair-section" id="repairs" aria-labelledby="repairs-title">
         <div className="section-heading">
-          <p className="eyebrow">Our services</p>
+          <h2 className="eyebrow">Our services</h2>
           <p className="repair-section-subtitle">Explore our services and choose your one</p>
         </div>
         <div className="repair-carousel">

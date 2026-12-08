@@ -29,7 +29,8 @@ export default function Layout() {
     <div className={`site-layout${isEmployeePage ? ' employee-layout' : ''}`}>
       <header className="site-nav">
         <Link className="site-brand" to="/" aria-label="Autokorjaamo home">
-          <img src={logo} alt="Autokorjaamo" />
+          <img src={logo}
+               alt="Autokorjaamo" />
         </Link>
         <nav className="site-page-nav" aria-label="Main navigation">
           <Link to="/">Home</Link>
@@ -74,8 +75,8 @@ export default function Layout() {
           <div className="footer-social">
             <h2>Follow us</h2>
             <div>
-              <span aria-label="LinkedIn"><img src={linkedinIcon} alt="" /></span>
-              <span aria-label="Instagram"><img src={instagramIcon} alt="" /></span>
+              <span><img src={linkedinIcon} alt="LinkedIn" /></span>
+              <span><img src={instagramIcon} alt="Instagram" /></span>
             </div>
           </div>
           <div className="footer-terms">
@@ -91,10 +92,8 @@ export default function Layout() {
                 <Link to="/services">Services</Link>
                 <Link to="/faq">FAQ</Link>
                 <Link to="/contact">Contact us</Link>
+                <Link to="/cart">Cart</Link>
               </nav>
-              <Link to={isAuthenticated ? "/profile" : "/login"}>
-                {isAuthenticated ? "My account" : "Login/Create account"}
-              </Link>
             </div>
           </div>
         </footer>

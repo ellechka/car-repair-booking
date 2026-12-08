@@ -59,8 +59,10 @@
   gap: 12px;
 }
 
-.site-login-link {
-  background-color: #5E8CBD;
+.site-account-nav .site-login-link {
+  display: inline-block;
+  background-color: #b8d8f5;
+  color: #000000;
   border-radius: 8px;
   font-size: 0.9rem;
   padding: 10px 16px;
@@ -126,8 +128,8 @@
 
 .site-login-link:hover,
 .site-login-link:focus-visible {
-  background-color: #4a78a8;
-  color: #fff;
+  background-color: #d6e9fb;
+  color: #000;
 }
 
 .site-page-nav a:hover,
@@ -169,7 +171,8 @@
   display: grid;
   grid-template-columns: 1.15fr 1fr 1fr 1.2fr;
   align-items: start;
-  gap: 32px;
+  column-gap: 8px;
+  row-gap: 32px;
 }
 
 .back-to-top {
@@ -208,7 +211,12 @@
 }
 
 .site-footer a {
+  align-items: center;
+  box-sizing: border-box;
   color: inherit;
+  display: inline-flex;
+  min-height: 48px;
+  min-width: 48px;
   text-decoration: none;
 }
 
@@ -228,7 +236,7 @@
 .footer-brand img {
   display: block;
   height: auto;
-  width: 210px;
+  width: 160px;
 }
 
 .footer-brand span {
@@ -254,18 +262,26 @@
 
 .footer-terms span,
 .footer-links a {
-  font-size: 0.8rem;
-  line-height: 1.2;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.footer-terms span + span {
+  margin-top: 8px;
 }
 
 .footer-links > div {
+  align-items: center;
   display: flex;
+  flex-wrap: wrap;
   gap: 24px;
 }
 
 .footer-links nav {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 16px;
 }
 
 @media (max-width: 650px) {
@@ -331,7 +347,6 @@
   }
 
   .footer-links > div {
-    flex-direction: column;
-    gap: 8px;
+    gap: 0 8px;
   }
 }
