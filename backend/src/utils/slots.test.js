@@ -93,6 +93,16 @@ test('earliestStart: today 15:00 → 17', () => {
   const now = new Date('2026-12-14T15:00:00+02:00');
   assert.equal(earliestStart('2026-12-14', now), 17);
 });
+
+test('earliestStart: past date → 24', () => {
+  const now = new Date('2026-12-14T10:30:00+02:00');
+  assert.equal(earliestStart('2026-12-13', now), 24);
+});
+
+test('earliestStart: future date → 8', () => {
+  const now = new Date('2026-12-14T10:30:00+02:00');
+  assert.equal(earliestStart('2026-12-15', now), 8);
+});
 test('overlaps: back-to-back jobs do not clash', () => {
   assert.equal(overlaps(8, 2, 10, 1), false); // 8–10 then 10–11
 });
