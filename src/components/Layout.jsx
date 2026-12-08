@@ -12,6 +12,8 @@ import homeIcon from '../assets/svg_icons/home-icon.svg';
 import wrenchIcon from '../assets/svg_icons/wrench-icon.svg';
 import faqIcon from '../assets/svg_icons/faq-icon.svg';
 import contactIcon from '../assets/svg_icons/phone-icon.svg';
+import employeeIcon from '../assets/svg_icons/employee-icon.svg';
+import adminIcon from '../assets/svg_icons/admin-icon.svg';
 import './Layout.css';
 
 export default function Layout() {
@@ -55,10 +57,10 @@ export default function Layout() {
             Contact
           </Link>
           {isAuthenticated && ['employee', 'admin'].includes(userRole) && (
-            <Link to="/employee">Employee page</Link>
+            <Link to="/employee"><img src={employeeIcon} alt="" />Employee page</Link>
           )}
           {isAuthenticated && userRole === 'admin' && (
-            <Link to="/admin">Admin</Link>
+            <Link to="/admin"><img src={adminIcon} alt="" />Admin</Link>
           )}
         </nav>
         <div className="site-right-nav">
