@@ -334,6 +334,89 @@
   background: rgb(23 32 51 / 45%);
 }
 
+.service-edit-dialog {
+  background: #c9d9e4;
+  border: 0;
+  border-radius: 28px;
+  box-sizing: border-box;
+  color: #172033;
+  max-width: 532px;
+  padding: 48px 24px 28px;
+  position: relative;
+  width: calc(100% - 32px);
+}
+
+.service-edit-dialog::backdrop {
+  background: rgb(23 32 51 / 45%);
+}
+
+.service-edit-dialog h2 {
+  color: #000;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+.service-edit-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-edit-dialog-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+  gap: 6px;
+}
+
+.service-edit-dialog-form .service-input {
+  background: #fff;
+  font-size: 1rem;
+  padding: 12px 14px;
+}
+
+.service-edit-dialog-form button {
+  box-sizing: border-box;
+  font-size: 1.125rem;
+  margin: 0;
+  min-height: 44px;
+  width: 100%;
+}
+
+.service-edit-dialog-form .service-edit-dialog-cancel {
+  background: #666b70;
+  border: 1px solid #666b70;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.service-edit-dialog-form .service-edit-dialog-cancel:hover:not(:disabled) {
+  background: #50555a;
+}
+
+.service-edit-dialog-close {
+  background: transparent;
+  border: 0;
+  color: #000;
+  cursor: pointer;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0;
+  position: absolute;
+  right: 20px;
+  top: 14px;
+}
+
+.service-edit-dialog-close:focus-visible {
+  outline: 3px solid #356eb3;
+  outline-offset: 3px;
+}
+
 .services-table tbody tr.is-editing,
 .services-table tbody tr.is-editing:hover {
   background: #fffbe6;
@@ -496,7 +579,7 @@
   }
 }
 
-@media (min-width: 651px) and (max-width: 1000px) {
+@media (min-width: 651px) and (max-width: 1376px) {
   .services-page {
     box-sizing: border-box;
     max-width: 100vw;
@@ -536,7 +619,7 @@
     border: 1px solid #c9d9e4;
     border-radius: 8px;
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
     margin-bottom: 12px;
     overflow: hidden;
     width: 100%;
@@ -610,7 +693,7 @@
   .services-table tbody tr:not(.is-editing) .service-actions {
     align-items: stretch;
     flex-direction: column;
-    gap: 10px;
+    gap: 16px;
   }
 
   .services-table tbody tr.is-editing {

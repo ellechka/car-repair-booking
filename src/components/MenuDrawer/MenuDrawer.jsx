@@ -61,13 +61,14 @@ const MenuDrawer = ({ isAuthenticated, userRole, onLogout }) => {
           ×
         </button>
         <ul>
-          {[...ITEMS,
-            ...(isAuthenticated && ["employee", "admin"].includes(userRole)
+          {[
+            ...(isAuthenticated && ['employee', 'admin'].includes(userRole)
               ? [{ label: 'Employee page', icon: carIcon, to: '/employee' }]
               : []),
             ...(isAuthenticated && userRole === 'admin'
-              ? [{ label: 'Admin', icon: userIcon, to: '/admin' }]
+              ? [{ label: 'Admin page', icon: userIcon, to: '/admin' }]
               : []),
+            ...ITEMS,
           ].map(({ label, icon, to }) => (
             <li key={label}>
               <button
