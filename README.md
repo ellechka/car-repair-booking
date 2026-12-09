@@ -49,6 +49,7 @@ Frontend is using React and backend via Express.js. MariaDB is used as a SQL dat
 3. Make sure that the backend is running
 4. Start the React frontend via `npm run dev` command
 5. Download the font of website `npm i @fontsource/jost`
+6. Download the language support library `npm install i18next react-i18next`
 
 ### Production
 
