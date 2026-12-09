@@ -9,31 +9,32 @@ import GarageMap from '../components/GarageMap';
 import {useServices} from '../hooks/apiHooks';
 import formatPrice from '../utils/formatPrice';
 import './Guest.css';
+import { useTranslation } from 'react-i18next';
 const UPLOADS_URL = import.meta.env.VITE_AUTH_API.replace('/v1', '/uploads');
 
 const address = 'Mannerheimintie 1, 00101 Helsinki, Finland';
 const scrollToPageTop = () => window.scrollTo(0, 0);
 
-const steps = [
-  [
-    '1',
-    'Choose a repair',
-    'Browse the repairs and services, then pick what your car needs.',
-  ],
-  [
-    '2',
-    'Pick a time',
-    'Choose a free slot that suits you and confirm the booking.',
-  ],
-  [
-    '3',
-    'Bring your car',
-    'Drop off your car. You can follow the repair status online.',
-  ],
-];
-
 const Guest = () => {
+  const {t} = useTranslation();
   const {services} = useServices();
+  const steps = [
+    [
+      '1',
+      t('guest-page.how-section-step-1-title'),
+      t('guest-page.how-section-step-1-subtitle'),
+    ],
+    [
+      '2',
+      t('guest-page.how-section-step-2-title'),
+      t('guest-page.how-section-step-2-subtitle'),
+    ],
+    [
+      '3',
+      t('guest-page.how-section-step-3-title'),
+      t('guest-page.how-section-step-3-subtitle'),
+    ],
+  ];
   const [servicePage, setServicePage] = useState(0);
   const [isMobile, setIsMobile] = useState(
     () => window.matchMedia('(max-width: 650px)').matches
@@ -54,7 +55,7 @@ const Guest = () => {
   }, []);
 
   return (
-    <div className="guest-page">
+    <section className="guest-page">
       <section className="guest-hero">
         <img
           className="guest-hero__bg"
@@ -64,13 +65,12 @@ const Guest = () => {
           decoding="async"
         />
         <div className="guest-hero-copy">
-          <h1>Quality Car Service - Just a Click Away</h1>
+          <h1>{t('guest-page.hero-title')}</h1>
           <p>
-            Pick a repair, choose a time and bring your car in. Prices shown
-            upfront.
+            {t('guest-page.hero-subtitle')}
           </p>
           <Link className="button" onClick={scrollToPageTop} to="/services">
-            See all services
+            {t('guest-page.hero-button')}
           </Link>
         </div>
       </section>
@@ -81,9 +81,9 @@ const Guest = () => {
           aria-labelledby="repairs-title"
         >
           <div>
-            <h2 className="eyebrow">Our services</h2>
+            <h2 className="eyebrow">{t('guest-page.repair-section-title')}</h2>
             <p className="repair-section-subtitle">
-              Explore our services and choose your one
+              {t('guest-page.repair-section-subtitle')}
             </p>
           </div>
           <div className="repair-carousel">
@@ -130,7 +130,7 @@ const Guest = () => {
                         to="/booking"
                         state={{service}}
                       >
-                        Book now
+                        {t('guest-page.repair-section-book-btn')}
                       </Link>
                     </article>
                   ))}
@@ -141,7 +141,7 @@ const Guest = () => {
                 onClick={scrollToPageTop}
                 to="/services"
               >
-                See all services <span aria-hidden="true">→</span>
+                {t('guest-page.repair-section-services-btn')} <span aria-hidden="true">→</span>
               </Link>
             </div>
             {servicePageCount > 1 && (
@@ -158,121 +158,89 @@ const Guest = () => {
           </div>
         </section>
 
-        <section
-          className="how-section"
-          id="how-it-works"
-          aria-labelledby="how-title"
-        >
-          <h2 id="how-title">How it works</h2>
-          <p className="repair-section-subtitle reveal">Simple from start to finish</p>
-          <div className="steps-grid">
-            {steps.map(([number, title, copy]) => (
-              <article className="step reveal" key={number}>
-                <span className="step-number">{number}</span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </article>
-            ))}
+      <section className="how-section" id="how-it-works" aria-labelledby="how-title">
+        <h2 id="how-title">{t('guest-page.how-section-title')}</h2>
+        <p className="repair-section-subtitle reveal">{t('guest-page.how-section-subtitle')}</p>
+        <div className="steps-grid">
+          {steps.map(([number, title, copy]) => (
+            <article className="step reveal" key={number}>
+              <span className="step-number">{number}</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="account-callout" aria-labelledby="account-title">
+        <div className="account-callout-content reveal">
+          <div className="account-callout-label">
+            <img src={carIcon} alt="" />
+            <span>{t("guest-page.account-callout-section-label")}</span>
           </div>
+          <h2 id="account-title">{t("guest-page.account-callout-section-title")}</h2>
+          <p className="account-callout-subtitle">{t("guest-page.account-callout-section-subtitle")}</p>
+          <ul className="account-callout-benefits">
+            <li>{t("guest-page.account-callout-section-benefits-1")}</li>
+            <li>{t("guest-page.account-callout-section-benefits-2")}</li>
+            <li>{t("guest-page.account-callout-section-benefits-3")}</li>
+          </ul>
+          <Link className="button account-callout-button" onClick={scrollToPageTop} to="/login">{t("guest-page.account-callout-section-register-btn")}</Link>
+        </div>
+        <img
+          className="account-callout-image"
+          src={mechanicImage}
+          alt="Car mechanic working"
+        />
+      </section>
+
+      <section className="trust-section" aria-labelledby="trust-title">
+        <h2 className="reveal" id="trust-title">{t("guest-page.trust-section-title")}</h2>
+        <p className="trust-subtitle reveal">{t("guest-page.trust-section-subtitle")}</p>
+        <div className="trust-grid">
+          <div className="trust-item reveal">
+            <img src={guaranteeIcon} alt="" />
+            <strong>{t("guest-page.trust-section-item-1-title")}</strong>
+            <span>{t("guest-page.trust-section-item-1-subtitle")}</span>
+          </div>
+          <div className="trust-item reveal">
+            <img src={certificateIcon} alt="" />
+            <strong>{t("guest-page.trust-section-item-2-title")}</strong>
+            <span>{t("guest-page.trust-section-item-2-subtitle")}.</span>
+          </div>
+          <div className="trust-item reveal">
+            <img src={priceIcon} alt="" />
+            <strong>{t("guest-page.trust-section-item-3-title")}</strong>
+            <span>{t("guest-page.trust-section-item-3-subtitle")}</span>
+          </div>
+        </div>
         </section>
 
-        <section className="account-callout" aria-labelledby="account-title">
-          <div className="account-callout-content reveal" >
-            <div className="account-callout-label">
-              <img src={carIcon} alt="" />
-              <span>Free account</span>
-            </div>
-            <h2 id="account-title">Ready to make Car Care easier?</h2>
-            <p className="account-callout-subtitle">
-              A better way to care for your car
-            </p>
-            <ul className="account-callout-benefits">
-              <li>Save your vehicle profile</li>
-              <li>See your previous repairs</li>
-              <li>Book faster next time</li>
-            </ul>
-            <Link
-              className="button account-callout-button"
-              onClick={scrollToPageTop}
-              to="/login"
-            >
-              Create account
-            </Link>
-          </div>
-          <img
-            className="account-callout-image"
-            src={mechanicImage}
-            alt="Mechanic working on a car"
-          />
-        </section>
+      <section className="help-section" aria-labelledby="help-title">
+        <h2 id="help-title">{t("guest-page.help-section-part-1-title")}<span>{t("guest-page.help-section-part-2-title")}</span></h2>
+        <p>{t("guest-page.help-section-subtitle")}</p>
+        <div className="help-links">
+          <Link className="help-link-card" onClick={scrollToPageTop} to="/contact">
+            <strong>{t("guest-page.help-section-contact-link")}</strong>
+            <span>{t("guest-page.help-section-contact-paragraph")}</span>
+          </Link>
+          <Link className="help-link-card" onClick={scrollToPageTop} to="/faq">
+            <strong>{t("guest-page.help-section-faq-link")}</strong>
+            <span>{t("guest-page.help-section-faq-paragraph")}</span>
+          </Link>
+        </div>
+      </section>
 
-        <section className="trust-section" aria-labelledby="trust-title">
-          <h2 id="trust-title reveal" >Why choose us</h2>
-          <p className="trust-subtitle reveal">Peace of mind included</p>
-          <div className="trust-grid">
-            <div className="trust-item reveal">
-              <img src={guaranteeIcon} alt="" />
-              <strong>Warranty on all repairs</strong>
-              <span>12-month warranty on parts and work.</span>
-            </div>
-            <div className="trust-item reveal">
-              <img src={certificateIcon} alt="" />
-              <strong>Certified mechanics</strong>
-              <span>Experienced staff trained on all major brands.</span>
-            </div>
-            <div className="trust-item reveal">
-              <img src={priceIcon} alt="" />
-              <strong>Clear pricing</strong>
-              <span>You see the price before you book. No surprises.</span>
-            </div>
-          </div>
-        </section>
-
-        <section className="help-section" aria-labelledby="help-title">
-          <h2 id="help-title">
-            Have questions? <span>We’re here to help!</span>
-          </h2>
-          <p>Can't find what you're looking for? Get in touch with our team.</p>
-          <div className="help-links">
-            <Link
-              className="help-link-card"
-              onClick={scrollToPageTop}
-              to="/contact"
-            >
-              <strong>Contact us</strong>
-              <span>Send us your questions anytime.</span>
-            </Link>
-            <Link
-              className="help-link-card"
-              onClick={scrollToPageTop}
-              to="/faq"
-            >
-              <strong>FAQ</strong>
-              <span>Find answers to common questions.</span>
-            </Link>
-          </div>
-        </section>
-
-        <section
-          className="find-section"
-          id="find-us"
-          aria-labelledby="find-title"
-        >
-          <GarageMap address={address} />
-          <div className="find-details">
-            <h2 id="find-title">Find us</h2>
-            <p className="find-subtitle">Visit garage</p>
-            <p className="find-address">
-              Mannerheimintie 1,
-              <br />
-              00101,
-              <br />
-              Helsinki, Finland
-            </p>
-          </div>
-        </section>
-      </main>
-    </div>
+      <section className="find-section" id="find-us" aria-labelledby="find-title">
+        <GarageMap address={address} />
+        <div className="find-details">
+          <h2 id="find-title">{t("guest-page.find-section-title")}</h2>
+          <p className="find-subtitle">{t("guest-page.find-section-subtitle")}</p>
+          <p className="find-address">{t("guest-page.find-section-address")}<br />{t("guest-page.find-section-postcode")}<br />{t("guest-page.find-section-city-country")}</p>
+        </div>
+      </section>
+    </main>
+    </section>
   );
 };
 
