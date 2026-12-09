@@ -9,6 +9,7 @@ import arrowUpIcon from "../assets/svg_icons/arrow-up-square-svgrepo-com.svg";
 import linkedinIcon from "../assets/svg_icons/linkedin-svgrepo-com.svg";
 import instagramIcon from "../assets/svg_icons/instagram-svgrepo-com.svg";
 import MenuDrawer from "./MenuDrawer/MenuDrawer";
+import { useTranslation } from 'react-i18next';
 import "./Layout.css";
 
 export default function Layout() {
@@ -19,6 +20,8 @@ export default function Layout() {
   const {items} = useCart();
   const isEmployeePage = pathname === '/employee';
   const {isVisible: showBackToTop, scrollToTop} = useBackToTop();
+  const { t, i18n } = useTranslation();
+  const currentLanguage = i18n.resolvedLanguage;
 
   function handleLogout() {
     localStorage.removeItem('token');
@@ -35,15 +38,19 @@ export default function Layout() {
                alt="Autokorjaamo" />
         </Link>
         <nav className="site-page-nav" aria-label="Main navigation">
-          <Link to="/">Home</Link>
-          <Link to="/services">Services</Link>
-          <Link to="/faq">FAQ</Link>
-          <Link to="/contact">Contact</Link>
+          <Link to="/">{t('navigation.home')}</Link>
+          <Link to="/services">{t('navigation.services')}</Link>
+          <Link to="/faq">{t('navigation.faq')}</Link>
+          <Link to="/contact">{t('navigation.contact')}</Link>
+            <button type="button"
+                    onClick={() => i18n.changeLanguage(currentLanguage === 'en' ? 'fi' : "en")}
+                    aria-label={currentLanguage === 'en' ? 'Suomeksi' : 'In English'}
+            >{currentLanguage === 'en' ? 'FI' : 'EN'}</button>
           {isAuthenticated && ['employee', 'admin'].includes(userRole) && (
-            <Link to="/employee">Employee page</Link>
+            <Link to="/employee">{t('navigation.employee')}</Link>
           )}
           {isAuthenticated && userRole === 'admin' && (
-            <Link to="/admin">Admin</Link>
+            <Link to="/admin">{t('navigation.admin')}</Link>
           )}
         </nav>
         <div className="site-right-nav">
@@ -70,11 +77,11 @@ export default function Layout() {
           >
             {isAuthenticated ? (
               <button type="button" onClick={handleLogout}>
-                Log out
+                  {t('navigation.logout')}
               </button>
             ) : (
               <Link className="site-login-link" to="/login">
-                Log in/Register
+                  {t('navigation.login')}
               </Link>
             )}
           </nav>
@@ -101,29 +108,29 @@ export default function Layout() {
             <span>Autokorjaamo</span>
           </div>
           <div className="footer-social">
-            <h2>Follow us</h2>
+            <h2>{t('footer.follow')}</h2>
             <div>
               <span><img src={linkedinIcon} alt="LinkedIn" /></span>
               <span><img src={instagramIcon} alt="Instagram" /></span>
             </div>
           </div>
           <div className="footer-terms">
-            <h2>Terms</h2>
-            <span>Privacy Policy</span>
-            <span>Terms</span>
+            <h2>{t('footer.legal')}</h2>
+            <span>{t('footer.privacy-policy')}</span>
+            <span>{t('footer.terms')}</span>
           </div>
           <div className="footer-links">
             <h2>Links</h2>
             <div>
               <nav aria-label="Footer navigation">
-                <Link to="/">Home</Link>
-                <Link to="/services">Services</Link>
-                <Link to="/faq">FAQ</Link>
-                <Link to="/contact">Contact us</Link>
-                <Link to="/cart">Cart</Link>
+                <Link to="/">{t('navigation.home')}</Link>
+                <Link to="/services">{t('navigation.services')}</Link>
+                <Link to="/faq">{t('navigation.faq')}</Link>
+                <Link to="/contact">{t('navigation.contact')}</Link>
+                <Link to="/cart">{t('navigation.cart')}</Link>
               </nav>
               <Link to={isAuthenticated ? '/profile' : '/login'}>
-                {isAuthenticated ? 'My account' : 'Login/Create account'}
+                {isAuthenticated ? `${t('navigation.profile')}` : `${t('navigation.login')}`}
               </Link>
             </div>
           </div>
