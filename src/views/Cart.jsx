@@ -4,26 +4,33 @@ import {useCart} from '../CartContext';
 import {useAuth} from '../AuthContext';
 import {useBooking} from '../hooks/apiHooks';
 import formatPrice from '../utils/formatPrice';
+import {useTranslation} from 'react-i18next';
 import './Login.css';
 import './Cart.css';
 
 const regexEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
+const parseLocalDate = (date) => {
+  const [year, month, day] = date.split('-').map(Number);
+  return new Date(year, month - 1, day);
+};
+
 // same rules as the backend
-const validateGuest = (guest) => {
+const validateGuest = (guest, t) => {
   const errors = {};
-  if (!guest.name.trim()) errors.name = 'Please enter your name';
-  if (!guest.email.trim()) errors.email = 'Please enter your email';
+  if (!guest.name.trim()) errors.name = t('cart.validation-name');
+  if (!guest.email.trim()) errors.email = t('cart.validation-email');
   else if (!regexEmail.test(guest.email))
-    errors.email = 'Please enter a correct email';
+    errors.email = t('cart.validation-email-invalid');
   const phone = guest.phone.trim();
-  if (!phone) errors.phone = 'Please enter your phone';
+  if (!phone) errors.phone = t('cart.validation-phone');
   else if (phone.length < 7 || phone.length > 20)
-    errors.phone = 'Phone should contain 7-20 symbols';
+    errors.phone = t('cart.validation-phone-length');
   return errors;
 };
 
 const Cart = () => {
+  const {t, i18n} = useTranslation();
   const {items, removeItem, clearCart} = useCart();
   const {postBooking} = useBooking();
   const [guest, setGuest] = useState({name: '', email: '', phone: ''});
@@ -40,12 +47,12 @@ const Cart = () => {
     const {name, value} = e.target;
     const next = {...guest, [name]: value};
     setGuest(next);
-    setErrors((current) => ({...current, [name]: validateGuest(next)[name]}));
+    setErrors((current) => ({...current, [name]: validateGuest(next, t)[name]}));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const nextErrors = isAuthenticated ? {} : validateGuest(guest);
+    const nextErrors = isAuthenticated ? {} : validateGuest(guest, t);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
@@ -56,13 +63,16 @@ const Cart = () => {
         ...(!isAuthenticated && {guest}),
         items: items.map((item) => ({
           service_id: item.serviceId,
-          vehicle_description: `${item.carModel} (${item.carPlate})`,
+          // Send the saved ID or the existing free-text vehicle details.
+          ...(item.vehicleId
+            ? {vehicle_id: item.vehicleId}
+            : {vehicle_description: `${item.carModel} (${item.carPlate})`}),
           booking_time: `${item.date} ${item.time}:00`,
           customer_notes: item.notes,
         })),
       });
       clearCart();
-      setMessage(`Booking #${result.bookingId} confirmed!`);
+      setMessage(t('cart.booking-confirmed', {bookingId: result.bookingId}));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -75,8 +85,8 @@ const Cart = () => {
     return (
       <main className="cart-page">
         <header className="cart-intro">
-          <h1>Shopping cart</h1>
-          <p>Check your selected services before proceeding to checkout.</p>
+          <h1>{t('cart.title')}</h1>
+          <p>{t('cart.description')}</p>
         </header>
         <p className="booking-message">{message}</p>
       </main>
@@ -87,37 +97,37 @@ const Cart = () => {
     return (
       <main className="cart-page">
         <header className="cart-intro">
-          <h1>Shopping cart</h1>
-          <p>Check your selected services before proceeding to checkout.</p>
+          <h1>{t('cart.title')}</h1>
+          <p>{t('cart.description')}</p>
         </header>
-        <p>Your cart is empty.</p>
+        <p>{t('cart.empty')}</p>
       </main>
     );
   }
   return (
     <main className="cart-page">
       <header className="cart-intro">
-        <h1>Shopping cart</h1>
-        <p>Check your selected services before proceeding to checkout.</p>
+        <h1>{t('cart.title')}</h1>
+        <p>{t('cart.description')}</p>
       </header>
 
       <div className="cart-layout">
         <section className="cart-checkout" aria-labelledby="cart-checkout-title">
-          <h2 id="cart-checkout-title">Checkout</h2>
+          <h2 id="cart-checkout-title">{t('cart.checkout')}</h2>
           <ul className="cart-list">
             {items.map((item) => (
               <li key={item.id} className="cart-item">
                 <div className="cart-item-details">
                   <strong>{item.serviceName}</strong>
-                  <p>Vehicle: {item.carModel} {item.carPlate}</p>
-                  <p>Date: {item.date}</p>
-                    <p>Time: {item.time}</p>
-                  {item.notes && <p>Additional information: {item.notes}</p>}
+                  <p>{t('cart.vehicle')}: {item.carModel} {item.carPlate}</p>
+                  <p>{t('cart.date')}: {new Intl.DateTimeFormat(i18n.language).format(parseLocalDate(item.date))}</p>
+                  <p>{t('cart.time')}: {item.time}</p>
+                  {item.notes && <p>{t('cart.additional-information')}: {item.notes}</p>}
                 </div>
                 <div className="cart-item-price">
                   <span>{formatPrice(item.priceCents)}</span>
                   <button type="button" onClick={() => removeItem(item.id)}>
-                    Remove
+                    {t('cart.remove')}
                   </button>
                 </div>
               </li>
@@ -125,17 +135,17 @@ const Cart = () => {
           </ul>
         </section>
 
-        <aside className="cart-sidebar" aria-label="Order summary and checkout">
-          <section className="cart-summary" aria-label="Order summary">
-            <h2>Services: {items.length}</h2>
-            <p>Sum: {formatPrice(total)}</p>
+        <aside className="cart-sidebar" aria-label={t('cart.summary-and-checkout')}>
+          <section className="cart-summary" aria-label={t('cart.summary')}>
+            <h2>{t('cart.services-count', {count: items.length})}</h2>
+            <p>{t('cart.total')}: {formatPrice(total)}</p>
           </section>
 
           {!isAuthenticated && (
             <section className="cart-account-promo">
-              <h2>Don’t have an account yet? It’s a great time to create one!</h2>
-              <Link to="/login">Create account</Link>
-              <p>You can also book services without registration.</p>
+              <h2>{t('cart.account-promo-title')}</h2>
+              <Link to="/login">{t('guest-page.account-callout-section-register-btn')}</Link>
+              <p>{t('cart.account-promo-description')}</p>
             </section>
           )}
 
@@ -145,7 +155,7 @@ const Cart = () => {
             {!isAuthenticated && (
               <>
                 <div className="form-field">
-                  <label htmlFor="name">Name</label>
+                  <label htmlFor="name">{t('cart.name')}</label>
                   <input
                     type="text"
                     id="name"
@@ -157,7 +167,7 @@ const Cart = () => {
                   {errors.name && <span className="field-error">{errors.name}</span>}
                 </div>
                 <div className="form-field">
-                  <label htmlFor="email">Email</label>
+                  <label htmlFor="email">{t('cart.email')}</label>
                   <input
                     type="email"
                     id="email"
@@ -169,7 +179,7 @@ const Cart = () => {
                   {errors.email && <span className="field-error">{errors.email}</span>}
                 </div>
                 <div className="form-field">
-                  <label htmlFor="phone">Phone</label>
+                  <label htmlFor="phone">{t('cart.phone')}</label>
                   <input
                     type="tel"
                     id="phone"
@@ -183,7 +193,7 @@ const Cart = () => {
               </>
             )}
             <button type="submit" disabled={submitting}>
-              {submitting ? 'Submitting...' : 'Confirm booking'}
+              {submitting ? t('cart.submitting') : t('cart.confirm-booking')}
             </button>
           </form>
         </aside>

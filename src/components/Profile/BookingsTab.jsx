@@ -1,23 +1,25 @@
 import {useEffect, useState} from 'react';
 import {Link} from 'react-router';
 import {useBookings} from '../../hooks/bookingHooks';
+import {useTranslation} from 'react-i18next';
 
 const BookingItem = ({item}) => {
+  const {t, i18n} = useTranslation();
   const [showVehicle, setShowVehicle] = useState(false);
   const bookingDate = new Date(item.booking_time);
 
   return (
     <article className="profile-booking-card">
       <div className="profile-booking-column profile-booking-service">
-        <h3>Service</h3>
+        <h3>{t('profile.bookings.service')}</h3>
         <p>{item.service_name}</p>
       </div>
       <div className="profile-booking-column">
-        <h3>Date</h3>
-        <p>{bookingDate.toLocaleDateString('en-GB')}</p>
+        <h3>{t('profile.bookings.date')}</h3>
+        <p>{new Intl.DateTimeFormat(i18n.language).format(bookingDate)}</p>
       </div>
       <div className="profile-booking-column">
-        <h3>Time</h3>
+        <h3>{t('profile.bookings.time')}</h3>
         <p>
           {bookingDate.toLocaleTimeString('en-GB', {
             hour: '2-digit',
@@ -27,7 +29,7 @@ const BookingItem = ({item}) => {
       </div>
       <div className="profile-booking-vehicle">
         <button type="button" onClick={() => setShowVehicle((show) => !show)}>
-          {showVehicle ? 'Hide vehicle details' : 'See vehicle’s details'}
+          {showVehicle ? t('profile.bookings.hide-vehicle') : t('profile.bookings.show-vehicle')}
         </button>
         {showVehicle && <p>{item.vehicle_description}</p>}
       </div>
@@ -36,6 +38,7 @@ const BookingItem = ({item}) => {
 };
 
 const BookingsTab = () => {
+  const {t} = useTranslation();
   const {getMyBookings} = useBookings();
   const [bookings, setBookings] = useState(null);
   const [error, setError] = useState('');
@@ -43,7 +46,7 @@ const BookingsTab = () => {
   useEffect(() => {
     getMyBookings()
       .then(setBookings)
-      .catch((e) => setError(e.message || 'Failed to load bookings'));
+      .catch((e) => setError(e.message || t('profile.bookings.load-error')));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -56,16 +59,16 @@ const BookingsTab = () => {
     >
       <div className="profile-bookings-heading">
         <div>
-          <h2>My bookings</h2>
+          <h2>{t('profile.tabs.bookings')}</h2>
           <p className="profile-tab-description">
-            Keep track of your service appointments in one place.
+          {t('profile.bookings.description')}
           </p>
         </div>
-        <Link to="/services">Go to services →</Link>
+        <Link to="/services">{t('profile.bookings.go-to-services')} →</Link>
       </div>
       {error && <p role="alert">{error}</p>}
-      {!error && bookings === null && <p>Loading…</p>}
-      {bookings?.length === 0 && <p>No bookings yet.</p>}
+      {!error && bookings === null && <p>{t('profile.loading')}</p>}
+      {bookings?.length === 0 && <p>{t('profile.bookings.empty')}</p>}
 
       {bookings?.map((booking) =>
         booking.items.map((item) => <BookingItem key={item.id} item={item} />)

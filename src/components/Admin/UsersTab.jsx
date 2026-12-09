@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { useAdminUsers } from '../../hooks/adminHooks.js';
 import UserCard from './UserCard.jsx';
 import AddUserForm from './AddUserForm.jsx';
+import {useTranslation} from 'react-i18next';
 
 // The UsersTab component renders the users management tab in the admin interface, allowing admins to view, add, edit, and delete users of a specific role (customer, employee, or admin).
 const UsersTab = ({ role, title }) => {
+    const {t} = useTranslation();
     const { getUsers, postUser, patchUser, deleteUser } = useAdminUsers();
 
     const [users, setUsers] = useState(null);
@@ -18,10 +20,10 @@ const UsersTab = ({ role, title }) => {
 
         getUsers(role, token)
             .then((data) => { if (!cancelled) setUsers(data); })
-            .catch((e) => { if (!cancelled) setError(e.message || 'Failed to load users'); });
+            .catch((e) => { if (!cancelled) setError(e.message || t('admin.users.load-error')); });
 
         return () => { cancelled = true; };
-    }, [getUsers, role]);
+    }, [getUsers, role, t]);
 
     // Add a new user with the specified inputs, and update the users list if the new user's role matches the current tab's role
     async function handleAdd(inputs) {
@@ -33,7 +35,7 @@ const UsersTab = ({ role, title }) => {
         }
         setAdding(false);
         setError('');
-        setMessage('User added.');
+        setMessage(t('admin.users.added'));
     }
 
 
@@ -47,7 +49,7 @@ const UsersTab = ({ role, title }) => {
             setUsers((prev) => prev.filter((u) => u.id !== id));
         }
         setError('');
-        setMessage('User updated. A changed role takes effect when the user logs in again.');
+        setMessage(t('admin.users.updated'));
     }
 
     async function handleDelete(id) {
@@ -56,10 +58,10 @@ const UsersTab = ({ role, title }) => {
             await deleteUser(id, token);
             setUsers((prev) => prev.filter((u) => u.id !== id));
             setError('');
-            setMessage('User deleted.');
+            setMessage(t('admin.users.deleted'));
         } catch (e) {
             setMessage('');
-            setError(e.message || 'Failed to delete user');
+            setError(e.message || t('admin.users.delete-error'));
         }
     }
 
@@ -74,12 +76,12 @@ const UsersTab = ({ role, title }) => {
                 <AddUserForm role={role} onAdd={handleAdd} onCancel={() => setAdding(false)} />
             ) : (
                 <button type="button" onClick={() => { setMessage(''); setAdding(true); }}>
-                    Add new {role}
+                    {t('admin.users.add-button', {role: t(`admin.roles.${role}`)})}
                 </button>
             )}
 
-            {users === null && !error && <p>Loading...</p>}
-            {users?.length === 0 && <p>No {role}s yet.</p>}
+            {users === null && !error && <p>{t('admin.loading')}</p>}
+            {users?.length === 0 && <p>{t(`admin.users.empty-${role}`)}</p>}
 
             <ul className="admin-list">
                 {users?.map((u) => (

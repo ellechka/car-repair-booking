@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { trimFields } from '../../utils/formHelpers.js';
+import {useTranslation} from 'react-i18next';
 
 const EMPTY_USER = { name: '', email: '', phone: '', password: '' };
 const USER_FIELDS = ['name', 'email', 'phone', 'password'];
-const FIELD_LABELS = { name: 'Name', email: 'Email', phone: 'Phone (optional)', password: 'Password' };
 const ROLES = ['customer', 'employee', 'admin'];
 
 // The AddUserForm component renders a form for adding a new user with a specific role (customer, employee, or admin).
 
 const AddUserForm = ({ role, onAdd, onCancel }) => {
+    const {t} = useTranslation();
     const [draft, setDraft] = useState(EMPTY_USER);
     const [newRole, setNewRole] = useState(role);
     const [saving, setSaving] = useState(false);
@@ -27,12 +28,12 @@ const AddUserForm = ({ role, onAdd, onCancel }) => {
 
         // Validate required fields
         if (!newUser.name || !newUser.email || !newUser.password) {
-            setError('Name, email and password cannot be empty.');
+            setError(t('admin.users.required-fields-with-password'));
             return;
         }
 
         if (newUser.password.length < 8) {
-            setError('The password should contain min. 8 symbols.');
+            setError(t('admin.users.password-length'));
             return;
         }
 
@@ -40,18 +41,18 @@ const AddUserForm = ({ role, onAdd, onCancel }) => {
         try {
             await onAdd({ ...newUser, role: newRole });
         } catch (requestError) {
-            setError(requestError.message || 'Failed to add user.');
+            setError(requestError.message || t('admin.users.add-error'));
             setSaving(false);
         }
     }
 
     return (
         <form onSubmit={handleSubmit} className="admin-card">
-            <h3>New user</h3>
+            <h3>{t('admin.users.new-title')}</h3>
 
             {USER_FIELDS.map((field) => (
                 <label key={field}>
-                    {FIELD_LABELS[field]}
+                    {t(`admin.users.fields.${field}`)}
                     <input
                         name={field}
                         type={field === 'password' ? 'password' : field === 'email' ? 'email' : 'text'}
@@ -63,15 +64,15 @@ const AddUserForm = ({ role, onAdd, onCancel }) => {
             ))}
 
             <label>
-                Role
+                {t('admin.users.role')}
                 <select value={newRole} onChange={(event) => setNewRole(event.target.value)}>
-                    {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
+                    {ROLES.map((r) => <option key={r} value={r}>{t(`admin.roles.${r}`)}</option>)}
                 </select>
             </label>
 
             {error && <p role="alert">{error}</p>}
-            <button type="submit" disabled={saving}>{saving ? 'Adding...' : 'Add user'}</button>
-            <button type="button" onClick={onCancel}>Cancel</button>
+            <button type="submit" disabled={saving}>{saving ? t('admin.users.adding') : t('admin.users.add-submit')}</button>
+            <button type="button" onClick={onCancel}>{t('editing-buttons.cancel')}</button>
         </form>
     );
 };

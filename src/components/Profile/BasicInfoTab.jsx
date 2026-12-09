@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useUser } from '../../hooks/apiHooks.js';
 import { trimFields, isUnchanged } from '../../utils/formHelpers.js';
+import {useTranslation} from 'react-i18next';
 
 const PROFILE_FIELDS = ['name', 'email', 'phone'];
 
 const BasicInfoTab = ({ profile, onProfileChange }) => {
+    const {t} = useTranslation();
     const { patchProfile } = useUser();
 
     const [draft, setDraft] = useState(trimFields(profile, PROFILE_FIELDS));
@@ -44,13 +46,13 @@ const BasicInfoTab = ({ profile, onProfileChange }) => {
         // Skip the API request if no profile fields have changed
         if (isUnchanged(updatedProfile, profile, PROFILE_FIELDS)) {
             setSaveError('');
-            setMessage('Already up to date. No changes were made.');
+            setMessage(t('profile.basic-info.unchanged'));
             return;
         }
 
         // Validate required fields before sending the request
         if (!updatedProfile.name || !updatedProfile.email) {
-            setSaveError('Name and email cannot be empty.');
+            setSaveError(t('profile.basic-info.required-fields'));
             setMessage('');
             return;
         }
@@ -66,9 +68,9 @@ const BasicInfoTab = ({ profile, onProfileChange }) => {
             onProfileChange(user);
             setDraft(trimFields(user, PROFILE_FIELDS));
             setEditing(false);
-            setMessage('Profile updated successfully.');
+            setMessage(t('profile.basic-info.updated'));
         } catch (requestError) {
-            setSaveError(requestError.message || 'Failed to save profile.');
+            setSaveError(requestError.message || t('profile.basic-info.save-error'));
         } finally {
             setSaving(false);
         }
@@ -76,35 +78,35 @@ const BasicInfoTab = ({ profile, onProfileChange }) => {
 
     return (
         <section className="profile-tab-panel" id="panel-basicInfo" role="tabpanel" aria-labelledby="tab-basicInfo">
-            <h2>Basic info</h2>
+            <h2>{t('profile.tabs.basic-info')}</h2>
             <p className="profile-tab-description">
-                In this section, you can update your personal information, including your name, email address and phone number.
+                {t('profile.basic-info.description')}
             </p>
 
             {message && <p role="status">{message}</p>}
 
             {editing ? (
                 <form className="profile-basic-form" onSubmit={handleSubmit}>
-                    <label htmlFor="profile-name">Name</label>
+                    <label htmlFor="profile-name">{t('profile.fields.name')}</label>
                     <input id="profile-name" name="name" value={draft.name} onChange={handleChange} required />
 
-                    <label htmlFor="profile-email">Email</label>
+                    <label htmlFor="profile-email">{t('profile.fields.email')}</label>
                     <input id="profile-email" name="email" type="email" value={draft.email} onChange={handleChange} required />
 
-                    <label htmlFor="profile-phone">Phone (optional)</label>
+                    <label htmlFor="profile-phone">{t('profile.fields.phone-optional')}</label>
                     <input id="profile-phone" name="phone" type="tel" value={draft.phone} onChange={handleChange} />
 
                     {saveError && <p role="alert">{saveError}</p>}
-                    <button className="profile-save-button" type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save changes'}</button>
-                    <button className="profile-cancel-button" type="button" onClick={cancelEditing}>Cancel</button>
+                    <button className="profile-save-button" type="submit" disabled={saving}>{saving ? t('profile.buttons.saving') : t('profile.buttons.save-changes')}</button>
+                    <button className="profile-cancel-button" type="button" onClick={cancelEditing}>{t('editing-buttons.cancel')}</button>
                 </form>
             ) : (
                 <>
-                    <p>Name: {profile.name}</p>
-                    <p>Email: {profile.email}</p>
-                    <p>Phone: {profile.phone || 'Not provided'}</p>
+                    <p>{t('profile.fields.name')}: {profile.name}</p>
+                    <p>{t('profile.fields.email')}: {profile.email}</p>
+                    <p>{t('profile.fields.phone')}: {profile.phone || t('profile.not-provided')}</p>
 
-                    <button type="button" onClick={startEditing}>Edit profile</button>
+                    <button type="button" onClick={startEditing}>{t('profile.basic-info.edit-profile')}</button>
                 </>
             )}
         </section>

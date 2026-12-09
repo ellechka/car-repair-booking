@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import formatPrice from '../../utils/formatPrice';
 import { BOOKING_STATUSES, toDbDateTime } from './AddBookingForm.jsx';
+import {useTranslation} from 'react-i18next';
 
 // Convert the booking items to a draft format for editing
 const toDraftItems = (items) => items.map((item) => ({
@@ -12,6 +13,7 @@ const toDraftItems = (items) => items.map((item) => ({
 }));
 
 const BookingCard = ({ booking, services, onSave, onDelete }) => {
+    const {t} = useTranslation();
     const isGuest = booking.user_id === null;
 
     const [editing, setEditing] = useState(false);
@@ -50,7 +52,10 @@ const BookingCard = ({ booking, services, onSave, onDelete }) => {
 
     // Ask before deleting the booking, and call the onDelete callback if confirmed
     function handleDelete() {
-        const confirmed = window.confirm(`Delete booking #${booking.id} of ${booking.customer.name}?`);
+        const confirmed = window.confirm(t('admin.bookings.delete-confirm', {
+            id: booking.id,
+            name: booking.customer.name,
+        }));
         if (confirmed) {
             onDelete(booking.id);
         }
@@ -60,7 +65,7 @@ const BookingCard = ({ booking, services, onSave, onDelete }) => {
         event.preventDefault();
 
         if (items.some((item) => !item.booking_time || !item.vehicle_description.trim())) {
-            setError('Date and time and vehicle cannot be empty.');
+            setError(t('admin.bookings.required-fields'));
             return;
         }
 
@@ -83,7 +88,7 @@ const BookingCard = ({ booking, services, onSave, onDelete }) => {
             await onSave(booking.id, updated);
             setEditing(false);
         } catch (requestError) {
-            setError(requestError.message || 'Failed to save booking.');
+            setError(requestError.message || t('admin.bookings.save-error'));
         } finally {
             setSaving(false);
         }
@@ -94,8 +99,8 @@ const BookingCard = ({ booking, services, onSave, onDelete }) => {
             <li className="admin-card">
                 <h3>
                     #{booking.id} {booking.customer.name}
-                    {isGuest && <span className="admin-badge">guest</span>}
-                    <span className={`admin-badge status-${booking.status}`}>{booking.status}</span>
+                    {isGuest && <span className="admin-badge">{t('admin.bookings.guest')}</span>}
+                    <span className={`admin-badge status-${booking.status}`}>{t(`admin.booking-status.${booking.status}`)}</span>
                 </h3>
                 <p>{booking.customer.email} {booking.customer.phone}</p>
                 {booking.items.map((item) => (
@@ -105,8 +110,8 @@ const BookingCard = ({ booking, services, onSave, onDelete }) => {
                         {item.customer_notes && <em> “{item.customer_notes}”</em>}
                     </p>
                 ))}
-                <button type="button" onClick={startEditing}>Edit</button>
-                <button type="button" className="admin-delete" onClick={handleDelete}>Delete</button>
+                <button type="button" onClick={startEditing}>{t('editing-buttons.edit')}</button>
+                <button type="button" className="admin-delete" onClick={handleDelete}>{t('editing-buttons.delete')}</button>
             </li>
         );
     }
@@ -114,27 +119,27 @@ const BookingCard = ({ booking, services, onSave, onDelete }) => {
     return (
         <li className="admin-card">
             <form onSubmit={handleSubmit}>
-                <h3>Booking #{booking.id}</h3>
+                <h3>{t('admin.bookings.booking-number', {id: booking.id})}</h3>
 
                 <label>
-                    Status
+                    {t('admin.bookings.status')}
                     <select value={status} onChange={(event) => setStatus(event.target.value)}>
-                        {BOOKING_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                        {BOOKING_STATUSES.map((s) => <option key={s} value={s}>{t(`admin.booking-status.${s}`)}</option>)}
                     </select>
                 </label>
 
                 {isGuest && (
                     <>
                         <label>
-                            Guest name
+                            {t('admin.bookings.guest-name')}
                             <input name="name" value={guest.name ?? ''} onChange={handleGuestChange} />
                         </label>
                         <label>
-                            Guest email
+                            {t('admin.bookings.guest-email')}
                             <input name="email" type="email" value={guest.email ?? ''} onChange={handleGuestChange} />
                         </label>
                         <label>
-                            Guest phone
+                            {t('admin.bookings.guest-phone')}
                             <input name="phone" type="tel" value={guest.phone ?? ''} onChange={handleGuestChange} />
                         </label>
                     </>
@@ -142,9 +147,9 @@ const BookingCard = ({ booking, services, onSave, onDelete }) => {
 
                 {items.map((item, index) => (
                     <fieldset key={item.id}>
-                        <legend>Service {index + 1}</legend>
+                        <legend>{t('admin.bookings.service-number', {number: index + 1})}</legend>
                         <label>
-                            Service
+                            {t('admin.bookings.service')}
                             <select name="service_id" value={item.service_id}
                                     onChange={(event) => handleItemChange(index, event)}>
                                 {/* A service that is no longer offered is not in the list, keep the booked one */}
@@ -155,17 +160,17 @@ const BookingCard = ({ booking, services, onSave, onDelete }) => {
                             </select>
                         </label>
                         <label>
-                            Date and time
+                            {t('admin.bookings.date-time')}
                             <input name="booking_time" type="datetime-local" step={3600}
                                    value={item.booking_time} onChange={(event) => handleItemChange(index, event)} />
                         </label>
                         <label>
-                            Vehicle
+                            {t('admin.bookings.vehicle')}
                             <input name="vehicle_description" maxLength={200}
                                    value={item.vehicle_description} onChange={(event) => handleItemChange(index, event)} />
                         </label>
                         <label>
-                            Notes
+                            {t('admin.bookings.notes')}
                             <textarea name="customer_notes" rows={2} maxLength={500}
                                       value={item.customer_notes} onChange={(event) => handleItemChange(index, event)} />
                         </label>
@@ -173,8 +178,8 @@ const BookingCard = ({ booking, services, onSave, onDelete }) => {
                 ))}
 
                 {error && <p role="alert">{error}</p>}
-                <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save'}</button>
-                <button type="button" onClick={cancelEditing}>Cancel</button>
+                <button type="submit" disabled={saving}>{saving ? t('admin.saving') : t('editing-buttons.save')}</button>
+                <button type="button" onClick={cancelEditing}>{t('editing-buttons.cancel')}</button>
             </form>
         </li>
     );

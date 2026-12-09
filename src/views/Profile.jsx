@@ -6,13 +6,14 @@ import BasicInfoTab from "../components/Profile/BasicInfoTab.jsx";
 import ChangePasswordTab from "../components/Profile/ChangePasswordTab.jsx";
 import VehiclesTab from "../components/Profile/VehiclesTab.jsx";
 import BookingsTab from "../components/Profile/BookingsTab.jsx";
+import {useTranslation} from "react-i18next";
 
 // All profile TABS and their labels
 const TABS = [
-    { id: 'basicInfo', label: 'Basic info' },
-    { id: 'changePassword', label: 'Change password' },
-    { id: 'vehicles', label: 'My vehicles' },
-    { id: 'bookings', label: 'My bookings' },
+    { id: 'basicInfo', label: 'basic-info' },
+    { id: 'changePassword', label: 'change-password' },
+    { id: 'vehicles', label: 'vehicles' },
+    { id: 'bookings', label: 'bookings' },
 ];
 
 /* The profile page allows the user to change their personal data and vehicle data,
@@ -20,6 +21,7 @@ and view their bookings.
 The page has tabs Basic info, Change password, Vehicles and Bookings.
 */
 const Profile = () => {
+    const {t} = useTranslation();
     const { getUserByToken } = useUser();
     const navigate = useNavigate();
 
@@ -50,7 +52,7 @@ const Profile = () => {
             } catch (requestError) {
                 // Show the error only if the component is still mounted (not cancelled)
                 if (!cancelled) {
-                    setError(requestError.message || 'Failed to load profile');
+                    setError(requestError.message || t('profile.load-error'));
                 }
             }
         }
@@ -60,10 +62,10 @@ const Profile = () => {
         return () => {
             cancelled = true;
         };
-    }, [getUserByToken, navigate]);
+    }, [getUserByToken, navigate, t]);
 
     if (error) {
-        return <p role="alert">Failed to load the profile: {error}</p>
+        return <p role="alert">{t('profile.load-error-prefix')} {error}</p>
     }
 
     if (!profile) {
@@ -72,11 +74,11 @@ const Profile = () => {
 
     return (
         <main className="profile profile-page">
-            <Link className="profile-back-link" to="/">← Back to home</Link>
-            <h1>Profile</h1>
+            <Link className="profile-back-link" to="/">← {t('profile.back-home')}</Link>
+            <h1>{t('profile.title')}</h1>
 
             <div className="profile-surface">
-                <div role="tablist" aria-label="Profile sections">
+                <div role="tablist" aria-label={t('profile.sections')}>
                     {TABS.map((tab) => (
                         <button key={tab.id}
                                 id={`tab-${tab.id}`}
@@ -86,7 +88,7 @@ const Profile = () => {
                                 aria-controls={`panel-${tab.id}`}
                                 onClick={() => setActiveTab(tab.id)}
                         >
-                            {tab.label}
+                            {t(`profile.tabs.${tab.label}`)}
                         </button>
                     ))}
                 </div>

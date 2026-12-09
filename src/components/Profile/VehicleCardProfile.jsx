@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { trimFields, isUnchanged } from '../../utils/formHelpers.js';
 import carIcon from '../../assets/svg_icons/car-svgrepo-com.svg';
+import {useTranslation} from 'react-i18next';
 
 const VEHICLE_FIELDS = ['make', 'model', 'year', 'plate', 'vin'];
-const FIELD_LABELS = { make: 'Make', model: 'Model', year: 'Year', plate: 'Plate', vin: 'VIN' };
-
 const VehicleCardProfile = ({ vehicle, onSave, onDelete }) => {
+    const {t} = useTranslation();
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState(trimFields(vehicle, VEHICLE_FIELDS));
     const [saving, setSaving] = useState(false);
@@ -42,7 +42,7 @@ const VehicleCardProfile = ({ vehicle, onSave, onDelete }) => {
         }
 
         if (!updated.make || !updated.model || !updated.plate) {
-            setError('Make, model and plate cannot be empty.');
+            setError(t('profile.vehicles.required-fields'));
             return;
         }
 
@@ -52,7 +52,7 @@ const VehicleCardProfile = ({ vehicle, onSave, onDelete }) => {
             await onSave(vehicle.id, { ...updated, year: Number(updated.year) || null });
             setEditing(false);
         } catch (requestError) {
-            setError(requestError.message || 'Failed to save vehicle.');
+            setError(requestError.message || t('profile.vehicles.save-error'));
         } finally {
             setSaving(false);
         }
@@ -66,12 +66,12 @@ const VehicleCardProfile = ({ vehicle, onSave, onDelete }) => {
                     <h3>{vehicle.make} {vehicle.model} {vehicle.year}</h3>
                 </div>
                 <div className="vehicle-card-details">
-                    <p>Plate: {vehicle.plate}</p>
-                    <p>VIN-number: {vehicle.vin || 'Not provided'}</p>
+                    <p>{t('profile.vehicle-fields.plate')}: {vehicle.plate}</p>
+                    <p>{t('profile.vehicle-fields.vin')}: {vehicle.vin || t('profile.not-provided')}</p>
                 </div>
                 <div className="vehicle-card-actions">
-                    <button type="button" onClick={startEditing}>Edit</button>
-                    <button type="button" onClick={() => onDelete(vehicle.id)}>Delete</button>
+                    <button type="button" onClick={startEditing}>{t('editing-buttons.edit')}</button>
+                    <button type="button" onClick={() => onDelete(vehicle.id)}>{t('editing-buttons.delete')}</button>
                 </div>
             </li>
         );
@@ -82,7 +82,7 @@ const VehicleCardProfile = ({ vehicle, onSave, onDelete }) => {
             <form onSubmit={handleSubmit}>
                 {VEHICLE_FIELDS.map((field) => (
                     <label key={field}>
-                        {FIELD_LABELS[field]}
+                        {t(`profile.vehicle-fields.${field}`)}
                         <input
                             name={field}
                             type={field === 'year' ? 'number' : 'text'}
@@ -93,8 +93,8 @@ const VehicleCardProfile = ({ vehicle, onSave, onDelete }) => {
                 ))}
 
                 {error && <p role="alert">{error}</p>}
-                <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save'}</button>
-                <button type="button" onClick={cancelEditing}>Cancel</button>
+                <button type="submit" disabled={saving}>{saving ? t('profile.buttons.saving') : t('editing-buttons.save')}</button>
+                <button type="button" onClick={cancelEditing}>{t('editing-buttons.cancel')}</button>
             </form>
         </li>
     );

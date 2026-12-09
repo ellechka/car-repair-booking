@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { trimFields, isUnchanged } from '../../utils/formHelpers.js';
+import {useTranslation} from 'react-i18next';
 
 const USER_FIELDS = ['name', 'email', 'phone'];
-const FIELD_LABELS = { name: 'Name', email: 'Email', phone: 'Phone (optional)' };
 const ROLES = ['customer', 'employee', 'admin'];
 
 // The UserCard component renders a card for a user in the admin interface, allowing admins to view, edit, and delete users.
 const UserCard = ({ user, onSave, onDelete }) => {
+    const {t} = useTranslation();
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState(trimFields(user, USER_FIELDS));
     const [role, setRole] = useState(user.role);
@@ -39,7 +40,7 @@ const UserCard = ({ user, onSave, onDelete }) => {
 
     function handleDelete() {
         const confirmed = window.confirm(
-            `Delete ${user.name}? Their vehicles, bookings and messages are deleted too.`
+            t('admin.users.delete-confirm', {name: user.name})
         );
         if (confirmed) {
             onDelete(user.id);
@@ -58,12 +59,12 @@ const UserCard = ({ user, onSave, onDelete }) => {
         }
 
         if (!updated.name || !updated.email) {
-            setError('Name and email cannot be empty.');
+            setError(t('admin.users.required-fields'));
             return;
         }
 
         if (password && password.length < 8) {
-            setError('The new password should contain min. 8 symbols.');
+            setError(t('admin.users.password-length'));
             return;
         }
 
@@ -72,7 +73,7 @@ const UserCard = ({ user, onSave, onDelete }) => {
             await onSave(user.id, { ...updated, role, is_active: isActive, password });
             setEditing(false);
         } catch (requestError) {
-            setError(requestError.message || 'Failed to save user.');
+            setError(requestError.message || t('admin.users.save-error'));
         } finally {
             setSaving(false);
         }
@@ -81,12 +82,12 @@ const UserCard = ({ user, onSave, onDelete }) => {
     if (!editing) {
         return (
             <li className="admin-card">
-                <h3>{user.name} {!user.is_active && <span className="admin-badge">inactive</span>}</h3>
-                <p>Email: {user.email}</p>
-                <p>Phone: {user.phone || 'Not provided'}</p>
-                <p>Role: {user.role}</p>
-                <button type="button" onClick={startEditing}>Edit</button>
-                <button type="button" className="admin-delete" onClick={handleDelete}>Delete</button>
+                <h3>{user.name} {!user.is_active && <span className="admin-badge">{t('admin.users.inactive')}</span>}</h3>
+                <p>{t('admin.users.email')}: {user.email}</p>
+                <p>{t('admin.users.phone')}: {user.phone || t('admin.not-provided')}</p>
+                <p>{t('admin.users.role')}: {t(`admin.roles.${user.role}`)}</p>
+                <button type="button" onClick={startEditing}>{t('editing-buttons.edit')}</button>
+                <button type="button" className="admin-delete" onClick={handleDelete}>{t('editing-buttons.delete')}</button>
             </li>
         );
     }
@@ -96,7 +97,7 @@ const UserCard = ({ user, onSave, onDelete }) => {
             <form onSubmit={handleSubmit}>
                 {USER_FIELDS.map((field) => (
                     <label key={field}>
-                        {FIELD_LABELS[field]}
+                        {t(`admin.users.fields.${field}`)}
                         <input
                             name={field}
                             type={field === 'email' ? 'email' : 'text'}
@@ -107,19 +108,19 @@ const UserCard = ({ user, onSave, onDelete }) => {
                 ))}
 
                 <label>
-                    Role
+                    {t('admin.users.role')}
                     <select value={role} onChange={(event) => setRole(event.target.value)}>
-                        {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
+                        {ROLES.map((r) => <option key={r} value={r}>{t(`admin.roles.${r}`)}</option>)}
                     </select>
                 </label>
 
                 <label className="admin-checkbox">
                     <input type="checkbox" checked={isActive} onChange={(event) => setIsActive(event.target.checked)} />
-                    Active (can log in)
+                    {t('admin.users.active')}
                 </label>
 
                 <label>
-                    New password (leave empty to keep the old one)
+                    {t('admin.users.new-password')}
                     <input
                         type="password"
                         autoComplete="new-password"
@@ -129,8 +130,8 @@ const UserCard = ({ user, onSave, onDelete }) => {
                 </label>
 
                 {error && <p role="alert">{error}</p>}
-                <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save'}</button>
-                <button type="button" onClick={cancelEditing}>Cancel</button>
+                <button type="submit" disabled={saving}>{saving ? t('admin.saving') : t('editing-buttons.save')}</button>
+                <button type="button" onClick={cancelEditing}>{t('editing-buttons.cancel')}</button>
             </form>
         </li>
     );

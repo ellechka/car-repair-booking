@@ -109,5 +109,415 @@
     "no-search-results": "No services match your search.",
     "empty": "No services are available right now.",
     "duration-note": "The listed duration is an estimate. Contact us if you have questions."
+  },
+
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Quick answers about booking, opening hours and repairs.",
+    "card-title": "Still have questions?",
+    "card-subtitle": "Send us a message and we will get back to you as soon as possible.",
+    "sections": {
+      "booking": {
+        "title": "Booking",
+        "questions": {
+          "how-do-i-book": {
+            "q": "How do I book a service?",
+            "a": "Choose a service on the Services page, add it to your cart and pick a free time slot. You get a confirmation after booking."
+          },
+          "how-soon-can-i-book": {
+            "q": "How soon can I book?",
+            "a": "Same-day bookings need at least 2 hours notice. For example, at 10:00 the earliest slot you can book today is 12:00."
+          },
+          "account-required": {
+            "q": "Do I need an account to book?",
+            "a": "No, you can book as a guest. With an account you can see your bookings and saved vehicles on your profile page."
+          },
+          "change-or-cancel-booking": {
+            "q": "Can I change or cancel my booking?",
+            "a": "Yes. Send us a message through the contact page or call us, and we will change or cancel it for you."
+          }
+        }
+      },
+      "opening-hours": {
+        "title": "Opening hours and visits",
+        "questions": {
+          "when-are-you-open": {
+            "q": "When are you open?",
+            "a": "Monday to Saturday 8:00–20:00. We are closed on Sundays, public holidays and possibly within our discretion, check the contact page for any special closures."
+          },
+          "unavailable-time-slots": {
+            "q": "Why are some time slots not available?",
+            "a": "We have two repair bays, so at most two cars can be worked on at the same time. A slot disappears when both bays are booked."
+          }
+        }
+      },
+      "repairs": {
+        "title": "Repairs",
+        "questions": {
+          "long-service-late-in-day": {
+            "q": "Why can I not book a long service late in the day?",
+            "a": "Every job must be finished the same day by 20:00. A 3-hour service can therefore start at 17:00 at the latest."
+          },
+          "where-to-see-prices": {
+            "q": "Where can I see prices?",
+            "a": "Each service on the Services page shows its price and how long it takes. Link to it here https://autokorjaamo.example.com/services"
+          }
+        }
+      }
+    }
+  },
+
+  "contact": {
+    "title": "Contact us",
+    "intro": "Questions about a repair, a price or a booking? We are happy to help.",
+    "business-name": "Autokorjaamo",
+    "address": "Address: Mannerheimintie 1, 00101, Helsinki, Finland",
+    "phone": "Phone: +358 12 345 6789",
+    "email": "Email: email@example.com",
+    "opening-hours": "Opening hours: Mon–Sat 8–20",
+    "closed-hours": "Closed on holidays and Sundays",
+    "form-title": "Send a message",
+    "response-time": "We usually answer within one working day.",
+    "name": "Name",
+    "name-placeholder": "Your first and last names",
+    "email-label": "Email",
+    "email-placeholder": "example@email.com",
+    "phone-label": "Phone (optional)",
+    "phone-placeholder": "+358123456789",
+    "subject-label": "Subject (optional)",
+    "subject-placeholder": "Please write your subject",
+    "message-label": "Message",
+    "message-placeholder": "Please write your message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "success": "Your message has been sent.",
+    "send-error": "Could not send your message: {{error}}",
+    "validation-name": "Please enter your name",
+    "validation-email": "Please enter your email",
+    "validation-email-invalid": "Please enter a correct email",
+    "validation-message": "Please write a message"
+  },
+
+  "booking": {
+    "title": "Booking",
+    "description": "Choose the service your car needs, enter your vehicle details, and select an available date and time for your appointment.",
+    "back-to-services": "Back to services",
+    "selected-service": "Selected service: {{service}}",
+    "duration": "Duration: {{duration}} min",
+    "price": "Price: {{price}}",
+    "car-model": "Car model",
+    "car-model-placeholder": "e.g. Toyota Corolla",
+    "plate-number": "Plate number",
+    "plate-number-title": "Letters and numbers, e.g. ABC-123 or ABC 123",
+    "date": "Date",
+    "current-month": "Current month",
+    "time": "Time",
+    "closed-on": "We are closed on {{reason}}",
+    "load-times-error": "Could not load free times, please try again",
+    "no-free-times": "No free times on this day",
+    "additional-information": "Additional information",
+    "additional-information-placeholder": "Anything we should know?",
+    "vehicle-choice": "Vehicle details",
+    "vehicle-enter-manually": "Enter vehicle details manually",
+    "vehicle-from-profile": "Choose a vehicle from my profile",
+    "loading-vehicles": "Loading your vehicles...",
+    "no-saved-vehicles": "No saved vehicles yet.",
+    "add-vehicle-to-profile": "Add a vehicle to your profile",
+    "select-saved-vehicle": "Select your vehicle",
+    "choose-vehicle": "Choose a vehicle...",
+    "add-to-cart-button": "Add to cart",
+    "added-to-cart_one": "{{service}} added to cart ({{count}} item in cart)",
+    "added-to-cart_other": "{{service}} added to cart ({{count}} items in cart)",
+    "go-to-cart": "Go to cart"
+  },
+
+  "cart": {
+    "title": "Shopping cart",
+    "description": "Check your selected services before proceeding to checkout.",
+    "empty": "Your cart is empty.",
+    "checkout": "Checkout",
+    "vehicle": "Vehicle",
+    "date": "Date",
+    "time": "Time",
+    "additional-information": "Additional information",
+    "remove": "Remove",
+    "summary-and-checkout": "Order summary and checkout",
+    "summary": "Order summary",
+    "services-count_one": "{{count}} service",
+    "services-count_other": "{{count}} services",
+    "total": "Total",
+    "account-promo-title": "Don’t have an account yet? It’s a great time to create one!",
+    "account-promo-description": "You can also book services without registration.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "submitting": "Submitting...",
+    "confirm-booking": "Confirm booking",
+    "booking-confirmed": "Booking #{{bookingId}} confirmed!",
+    "validation-name": "Please enter your name",
+    "validation-email": "Please enter your email",
+    "validation-email-invalid": "Please enter a correct email",
+    "validation-phone": "Please enter your phone",
+    "validation-phone-length": "Phone should contain 7-20 symbols"
+  },
+
+  "login-page": {
+    "title": "Log in",
+    "subtitle": "Already have an account? Log in here.",
+    "email": "Email",
+    "email-placeholder": "name@example.com",
+    "password": "Password",
+    "password-placeholder": "example-password",
+    "submit": "Login",
+    "register-title": "Create an account",
+    "register-subtitle": "New customer? Register to save time and see your repair history.",
+    "full-name": "Full name",
+    "name-placeholder": "Your first and last names",
+    "phone-optional": "Phone (optional)",
+    "phone-placeholder": "+358123456789",
+    "confirm-password": "Confirm password",
+    "register-submit": "Register",
+    "validation-name": "Please enter your name",
+    "validation-email": "Please enter an email",
+    "validation-email-invalid": "Please enter a correct email",
+    "validation-password": "Please enter a password",
+    "validation-password-length": "Your password should contain min. 8 symbols",
+    "validation-confirm-password": "Please enter a password again",
+    "validation-password-mismatch": "Passwords don't match each other"
+  },
+
+  "profile": {
+    "title": "Profile",
+    "back-home": "Back to home",
+    "sections": "Profile sections",
+    "loading": "Loading...",
+    "load-error": "Failed to load profile",
+    "load-error-prefix": "Failed to load the profile:",
+    "not-provided": "Not provided",
+    "optional": "optional",
+    "tabs": {
+      "basic-info": "Basic info",
+      "change-password": "Change password",
+      "vehicles": "My vehicles",
+      "bookings": "My bookings"
+    },
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "phone-optional": "Phone (optional)"
+    },
+    "buttons": {
+      "saving": "Saving...",
+      "save-changes": "Save changes"
+    },
+    "basic-info": {
+      "description": "In this section, you can update your personal information, including your name, email address and phone number.",
+      "unchanged": "Already up to date. No changes were made.",
+      "required-fields": "Name and email cannot be empty.",
+      "updated": "Profile updated successfully.",
+      "save-error": "Failed to save profile.",
+      "edit-profile": "Edit profile"
+    },
+    "change-password": {
+      "title": "Change your password",
+      "description": "Update your password to keep your account secure and protect your personal information.",
+      "current-password": "Current password",
+      "new-password": "New password",
+      "confirm-password": "Confirm new password",
+      "minimum-length": "Password must be at least 8 characters long.",
+      "mismatch": "New password and confirmation do not match.",
+      "updated": "Password updated successfully.",
+      "update-error": "Failed to update password."
+    },
+    "vehicles": {
+      "description": "Add new vehicles, update their details or remove vehicles from your account whenever you need.",
+      "load-error": "Failed to load vehicles",
+      "added": "Vehicle added.",
+      "updated": "Vehicle updated successfully.",
+      "deleted": "Vehicle deleted.",
+      "delete-error": "Failed to delete vehicle",
+      "save-error": "Failed to save vehicle.",
+      "add-error": "Failed to add vehicle.",
+      "required-fields": "Make, model and plate cannot be empty.",
+      "add-button": "Add new vehicle",
+      "adding": "Adding...",
+      "new-title": "New vehicle",
+      "empty": "No vehicles yet."
+    },
+    "vehicle-fields": {
+      "make": "Make",
+      "model": "Model",
+      "year": "Year",
+      "plate": "Plate",
+      "vin": "VIN",
+      "value-placeholder": "Value"
+    },
+    "bookings": {
+      "description": "Keep track of your service appointments in one place.",
+      "go-to-services": "Go to services",
+      "load-error": "Failed to load bookings",
+      "empty": "No bookings yet.",
+      "service": "Service",
+      "date": "Date",
+      "time": "Time",
+      "show-vehicle": "See vehicle’s details",
+      "hide-vehicle": "Hide vehicle details"
+    }
+  },
+
+  "employee": {
+    "title": "Employee Dashboard",
+    "welcome": "Welcome, {{name}}",
+    "previous": "Previous",
+    "next": "Next",
+    "previous-day": "Previous day",
+    "next-day": "Next day",
+    "today": "Today",
+    "bay": "Bay",
+    "unassigned": "Unassigned",
+    "no-unassigned": "No more jobs to assign.",
+    "start": "Start",
+    "back": "Back",
+    "complete": "Complete",
+    "undo": "Undo",
+    "status": {
+      "in-progress": "ONGOING",
+      "completed": "COMPLETED"
+    }
+  },
+
+  "admin": {
+    "title": "Admin",
+    "sections": "Admin sections",
+    "loading": "Loading...",
+    "saving": "Saving...",
+    "not-provided": "Not provided",
+    "tabs": {
+      "employees": "Employees",
+      "customers": "Customers",
+      "bookings": "Bookings",
+      "messages": "Messages",
+      "closed-days": "Closed days"
+    },
+    "roles": {
+      "employee": "Employee",
+      "employee-plural": "employees",
+      "customer": "Customer",
+      "customer-plural": "customers",
+      "admin": "Admin"
+    },
+    "users": {
+      "load-error": "Failed to load users",
+      "added": "User added.",
+      "updated": "User updated. A changed role takes effect when the user logs in again.",
+      "deleted": "User deleted.",
+      "delete-error": "Failed to delete user",
+      "save-error": "Failed to save user.",
+      "add-error": "Failed to add user.",
+      "required-fields": "Name and email cannot be empty.",
+      "required-fields-with-password": "Name, email and password cannot be empty.",
+      "password-length": "The password should contain at least 8 characters.",
+      "delete-confirm": "Delete {{name}}? Their vehicles, bookings and messages will also be deleted.",
+      "new-title": "New user",
+      "add-button": "Add new {{role}}",
+      "add-submit": "Add user",
+      "adding": "Adding...",
+      "empty-employee": "No employees yet.",
+      "empty-customer": "No customers yet.",
+      "inactive": "inactive",
+      "email": "Email",
+      "phone": "Phone",
+      "role": "Role",
+      "active": "Active (can log in)",
+      "new-password": "New password (leave empty to keep the old one)",
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone (optional)",
+        "password": "Password"
+      }
+    },
+    "booking-status": {
+      "scheduled": "Scheduled",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "bookings": {
+      "load-error": "Failed to load bookings",
+      "added": "Booking added.",
+      "updated": "Booking updated successfully.",
+      "deleted": "Booking deleted.",
+      "delete-error": "Failed to delete booking",
+      "save-error": "Failed to save booking.",
+      "add-error": "Failed to add booking.",
+      "load-customers-error": "Failed to load customers",
+      "required-fields": "Date and time and vehicle cannot be empty.",
+      "choose-customer": "Choose a customer.",
+      "guest-required": "Guest name, email and phone cannot be empty.",
+      "service-required": "Service, date and time, and vehicle cannot be empty.",
+      "delete-confirm": "Delete booking #{{id}} of {{name}}?",
+      "booking-number": "Booking #{{id}}",
+      "service-number": "Service {{number}}",
+      "new-title": "New booking",
+      "add-button": "Add new booking",
+      "add-submit": "Add booking",
+      "adding": "Adding...",
+      "guest": "guest",
+      "guest-no-account": "Guest (no account)",
+      "guest-name": "Guest name",
+      "guest-email": "Guest email",
+      "guest-phone": "Guest phone",
+      "customer": "Customer",
+      "choose": "Choose...",
+      "service": "Service",
+      "date-time": "Date and time",
+      "date-time-hour": "Date and time (bookings start on the hour)",
+      "vehicle": "Vehicle",
+      "vehicle-model-plate": "Vehicle (model and plate)",
+      "notes": "Notes",
+      "notes-optional": "Notes (optional)",
+      "status": "Status",
+      "empty": "No bookings yet."
+    },
+    "messages": {
+      "load-error": "Failed to load messages",
+      "status-updated": "Status updated.",
+      "status-error": "Failed to update status",
+      "deleted": "Message deleted.",
+      "delete-error": "Failed to delete message",
+      "delete-confirm": "Delete the message from {{name}}?",
+      "empty": "No messages yet.",
+      "no-subject": "(no subject)",
+      "from": "From",
+      "sent": "Sent",
+      "status": "Status",
+      "statuses": {
+        "new": "New",
+        "in_review": "In review",
+        "quoted": "Quoted",
+        "accepted": "Accepted",
+        "declined": "Declined",
+        "closed": "Closed"
+      }
+    },
+    "closed-days": {
+      "load-error": "Failed to load closed days",
+      "required-fields": "Pick a date and write a reason.",
+      "added": "Closed day added.",
+      "added-with-bookings": "Closed day added. There are {{count}} existing booking(s); contact those customers and cancel or move their bookings in the Bookings tab.",
+      "add-error": "Failed to add closed day",
+      "open-confirm": "Open the shop again on {{date}}?",
+      "opened": "{{date}} is open again.",
+      "remove-error": "Failed to remove closed day",
+      "description": "Sundays and public holidays are closed automatically. Add other days here.",
+      "close-title": "Close the shop",
+      "date": "Date",
+      "reason": "Reason",
+      "close-button": "Close this day",
+      "empty": "No closed days.",
+      "open-again": "Open again"
+    }
   }
 }

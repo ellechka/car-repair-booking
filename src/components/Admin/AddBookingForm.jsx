@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAdminUsers } from '../../hooks/adminHooks.js';
+import {useTranslation} from 'react-i18next';
 
 export const BOOKING_STATUSES = ['scheduled', 'in_progress', 'completed', 'cancelled'];
 
@@ -19,6 +20,7 @@ const EMPTY_BOOKING = {
 };
 
 const AddBookingForm = ({ services, onAdd, onCancel }) => {
+    const {t} = useTranslation();
     const { getUsers } = useAdminUsers();
 
     const [customers, setCustomers] = useState([]);
@@ -32,8 +34,8 @@ const AddBookingForm = ({ services, onAdd, onCancel }) => {
         const token = localStorage.getItem('token');
         getUsers('customer', token)
             .then(setCustomers)
-            .catch((e) => setError(e.message || 'Failed to load customers'));
-    }, [getUsers]);
+            .catch((e) => setError(e.message || t('admin.bookings.load-customers-error')));
+    }, [getUsers, t]);
 
     function handleChange(event) {
         const { name, value } = event.target;
@@ -46,15 +48,15 @@ const AddBookingForm = ({ services, onAdd, onCancel }) => {
 
         // Validate the form fields
         if (!isGuest && !draft.user_id) {
-            setError('Choose a customer.');
+            setError(t('admin.bookings.choose-customer'));
             return;
         }
         if (isGuest && (!draft.guest_name.trim() || !draft.guest_email.trim() || !draft.guest_phone.trim())) {
-            setError('Guest name, email and phone cannot be empty.');
+            setError(t('admin.bookings.guest-required'));
             return;
         }
         if (!draft.service_id || !draft.booking_time || !draft.vehicle_description.trim()) {
-            setError('Service, date and time, and vehicle cannot be empty.');
+            setError(t('admin.bookings.service-required'));
             return;
         }
 
@@ -82,40 +84,40 @@ const AddBookingForm = ({ services, onAdd, onCancel }) => {
             // The parent handles the API request and closes the form on success
             await onAdd(newBooking);
         } catch (requestError) {
-            setError(requestError.message || 'Failed to add booking.');
+            setError(requestError.message || t('admin.bookings.add-error'));
             setSaving(false);
         }
     }
 
     return (
         <form onSubmit={handleSubmit} className="admin-card">
-            <h3>New booking</h3>
+            <h3>{t('admin.bookings.new-title')}</h3>
 
             <label className="admin-checkbox">
                 <input type="checkbox" checked={isGuest} onChange={(event) => setIsGuest(event.target.checked)} />
-                Guest (no account)
+                {t('admin.bookings.guest-no-account')}
             </label>
 
             {isGuest ? (
                 <>
                     <label>
-                        Guest name
+                        {t('admin.bookings.guest-name')}
                         <input name="guest_name" value={draft.guest_name} onChange={handleChange} />
                     </label>
                     <label>
-                        Guest email
+                        {t('admin.bookings.guest-email')}
                         <input name="guest_email" type="email" value={draft.guest_email} onChange={handleChange} />
                     </label>
                     <label>
-                        Guest phone
+                        {t('admin.bookings.guest-phone')}
                         <input name="guest_phone" type="tel" value={draft.guest_phone} onChange={handleChange} />
                     </label>
                 </>
             ) : (
                 <label>
-                    Customer
+                    {t('admin.bookings.customer')}
                     <select name="user_id" value={draft.user_id} onChange={handleChange}>
-                        <option value="">Choose...</option>
+                        <option value="">{t('admin.bookings.choose')}</option>
                         {customers.map((c) => (
                             <option key={c.id} value={c.id}>{c.name} ({c.email})</option>
                         ))}
@@ -124,41 +126,41 @@ const AddBookingForm = ({ services, onAdd, onCancel }) => {
             )}
 
             <label>
-                Service
+                {t('admin.bookings.service')}
                 <select name="service_id" value={draft.service_id} onChange={handleChange}>
-                    <option value="">Choose...</option>
+                    <option value="">{t('admin.bookings.choose')}</option>
                     {services.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                 </select>
             </label>
 
             <label>
-                Date and time (bookings start on the hour)
+                {t('admin.bookings.date-time-hour')}
                 <input name="booking_time" type="datetime-local" step={3600}
                        value={draft.booking_time} onChange={handleChange} />
             </label>
 
             <label>
-                Vehicle (model and plate)
+                {t('admin.bookings.vehicle-model-plate')}
                 <input name="vehicle_description" maxLength={200}
                        value={draft.vehicle_description} onChange={handleChange} />
             </label>
 
             <label>
-                Notes (optional)
+                {t('admin.bookings.notes-optional')}
                 <textarea name="customer_notes" rows={3} maxLength={500}
                           value={draft.customer_notes} onChange={handleChange} />
             </label>
 
             <label>
-                Status
+                {t('admin.bookings.status')}
                 <select name="status" value={draft.status} onChange={handleChange}>
-                    {BOOKING_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                    {BOOKING_STATUSES.map((s) => <option key={s} value={s}>{t(`admin.booking-status.${s}`)}</option>)}
                 </select>
             </label>
 
             {error && <p role="alert">{error}</p>}
-            <button type="submit" disabled={saving}>{saving ? 'Adding...' : 'Add booking'}</button>
-            <button type="button" onClick={onCancel}>Cancel</button>
+            <button type="submit" disabled={saving}>{saving ? t('admin.bookings.adding') : t('admin.bookings.add-submit')}</button>
+            <button type="button" onClick={onCancel}>{t('editing-buttons.cancel')}</button>
         </form>
     );
 };
