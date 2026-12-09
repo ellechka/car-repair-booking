@@ -82,6 +82,18 @@ a {
   object-position: center;
   z-index: -1;
 }
+@keyframes hero-parallax {
+  to {
+    translate: 0 -20%;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .guest-hero__bg {
+    animation: hero-parallax linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 572px;
+  }
+}
 
 .guest-hero-copy {
   margin-left: auto;
@@ -242,7 +254,10 @@ a {
   border-radius: 8px;
   transition:
     translate 0.2s ease,
-    box-shadow 0.2s ease, filter 0.2s ease, opacity 0.2s ease, visibility 0.6s;
+    box-shadow 0.2s ease,
+    filter 0.2s ease,
+    opacity 0.2s ease,
+    visibility 0.6s;
 }
 
 .repair-card-image {
@@ -279,12 +294,40 @@ a {
   text-align: center;
   text-decoration: none;
   width: 100%;
+  position: relative;
+  overflow: clip;
 }
 
 .repair-card-button:hover,
 .repair-card-button:focus-visible {
   background: #d6e9fb;
   color: #000;
+}
+
+/* Light stripe that sweeps across once on hover */
+.repair-card-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.7) 50%,
+    transparent 70%
+  );
+  translate: -100% 0;
+  pointer-events: none;
+}
+
+.repair-card-button:hover::after,
+.repair-card-button:focus-visible::after {
+  animation: shine 1.1s ease-out;
+}
+
+@keyframes shine {
+  to {
+    translate: 100% 0;
+  }
 }
 
 .repair-card p,
@@ -395,6 +438,10 @@ a {
   padding: 24px;
   text-align: center;
   text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    translate 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .help-link-card strong {
@@ -412,6 +459,13 @@ a {
 .help-link-card:hover,
 .help-link-card:focus-visible {
   background: #285580;
+  box-shadow: 0 10px 24px rgb(40 85 128 / 0.3);
+  translate: 0 -4px;
+}
+
+.help-link-card:active {
+  box-shadow: 0 4px 10px rgb(40 85 128 / 0.25);
+  translate: 0 -1px;
 }
 
 .step-number {
@@ -486,6 +540,7 @@ a {
   position: relative;
   transform: translateX(-50%);
   width: min(100vw, 1728px);
+  overflow: clip;
 }
 
 .account-callout-content {
@@ -572,7 +627,6 @@ a {
     padding-inline: 16px;
   }
 
-
   .guest-hero {
     background-color: #4ab6e8;
     height: 440px;
@@ -595,20 +649,18 @@ a {
     width: min(90%, 650px);
   }
 
-.guest-hero-copy > p {
-  margin: 12px auto 0;
-  max-width: 300px;
-  text-align: center;
-}
+  .guest-hero-copy > p {
+    margin: 12px auto 0;
+    max-width: 300px;
+    text-align: center;
+  }
 
   .guest-hero .button {
     position: relative;
     top: 200px;
     width: 100%;
     top: calc(100% + 120px);
-
   }
-
 
   .guest-hero h1 {
     font-size: clamp(1.5rem, 6vw, 2.5rem);
@@ -754,7 +806,7 @@ a {
     border-radius: 50%;
   }
 
-  .account-callout-label img{
+  .account-callout-label img {
     width: 30px;
   }
 
@@ -797,7 +849,7 @@ a {
   }
 }
 
-@media (min-width: 651px) and (max-width: 1376px) {
+@media (min-width: 651px) and (max-width: 1032px) {
   .account-callout {
     height: 500px;
     padding-left: 10px;
@@ -863,13 +915,24 @@ a {
   }
 }
 
-@supports (animation-timeline: view()) {
-  .step {
-    animation: fade-up linear both;
-    animation-timeline: view();
-    animation-range: entry 0% 60%;
+@media (min-width: 651px) {
+  .repair-card.is-offpage {
+    visibility: hidden;
   }
 }
-@media (min-width: 651px) {
-  .repair-card.is-offpage { visibility: hidden; }
+
+@keyframes settle {
+  from {
+    scale: 1.14;
+  }
+  to {
+    scale: 1;
+  }
+}
+@supports (animation-timeline: view()) {
+  .account-callout-image {
+    animation: settle linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+  }
 }

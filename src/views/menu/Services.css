@@ -579,7 +579,7 @@
   }
 }
 
-@media (min-width: 651px) and (max-width: 1376px) {
+@media (min-width: 651px) and (max-width: 1032px) {
   .services-page {
     box-sizing: border-box;
     max-width: 100vw;

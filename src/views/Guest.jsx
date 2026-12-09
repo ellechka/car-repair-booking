@@ -161,10 +161,10 @@ const Guest = () => {
 
       <section className="how-section" id="how-it-works" aria-labelledby="how-title">
         <h2 id="how-title">{t('guest-page.how-section-title')}</h2>
-        <p className="repair-section-subtitle">{t('guest-page.how-section-subtitle')}</p>
+        <p className="repair-section-subtitle reveal">{t('guest-page.how-section-subtitle')}</p>
         <div className="steps-grid">
           {steps.map(([number, title, copy]) => (
-            <article className="step" key={number}>
+            <article className="step reveal" key={number}>
               <span className="step-number">{number}</span>
               <h3>{title}</h3>
               <p>{copy}</p>
@@ -174,7 +174,7 @@ const Guest = () => {
       </section>
 
       <section className="account-callout" aria-labelledby="account-title">
-        <div className="account-callout-content">
+        <div className="account-callout-content reveal">
           <div className="account-callout-label">
             <img src={carIcon} alt="" />
             <span>{t("guest-page.account-callout-section-label")}</span>
@@ -196,20 +196,20 @@ const Guest = () => {
       </section>
 
       <section className="trust-section" aria-labelledby="trust-title">
-        <h2 id="trust-title">{t("guest-page.trust-section-title")}</h2>
-        <p className="trust-subtitle">{t("guest-page.trust-section-subtitle")}</p>
+        <h2 className="reveal" id="trust-title">{t("guest-page.trust-section-title")}</h2>
+        <p className="trust-subtitle reveal">{t("guest-page.trust-section-subtitle")}</p>
         <div className="trust-grid">
-          <div className="trust-item">
+          <div className="trust-item reveal">
             <img src={guaranteeIcon} alt="" />
             <strong>{t("guest-page.trust-section-item-1-title")}</strong>
             <span>{t("guest-page.trust-section-item-1-subtitle")}</span>
           </div>
-          <div className="trust-item">
+          <div className="trust-item reveal">
             <img src={certificateIcon} alt="" />
             <strong>{t("guest-page.trust-section-item-2-title")}</strong>
             <span>{t("guest-page.trust-section-item-2-subtitle")}.</span>
           </div>
-          <div className="trust-item">
+          <div className="trust-item reveal">
             <img src={priceIcon} alt="" />
             <strong>{t("guest-page.trust-section-item-3-title")}</strong>
             <span>{t("guest-page.trust-section-item-3-subtitle")}</span>
