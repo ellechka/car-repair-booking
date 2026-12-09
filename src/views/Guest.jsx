@@ -15,27 +15,26 @@ const UPLOADS_URL = import.meta.env.VITE_AUTH_API.replace('/v1', '/uploads');
 const address = 'Mannerheimintie 1, 00101 Helsinki, Finland';
 const scrollToPageTop = () => window.scrollTo(0, 0);
 
-const steps = [
-  [
-    '1',
-    `${t("guest-page.how-section-step-1-title")}`,
-    `${t("guest-page.how-section-step-1-subtitle")}`,
-  ],
-  [
-    '2',
-    `${t("guest-page.how-section-step-2-title")}`,
-    `${t("guest-page.how-section-step-2-subtitle")}`,
-  ],
-  [
-    '3',
-    `${t("guest-page.how-section-step-3-title")}`,
-    `${t("guest-page.how-section-step-3-subtitle")}`,
-  ],
-];
-
 const Guest = () => {
-  const { t} = useTranslation();
+  const {t} = useTranslation();
   const {services} = useServices();
+  const steps = [
+    [
+      '1',
+      t('guest-page.how-section-step-1-title'),
+      t('guest-page.how-section-step-1-subtitle'),
+    ],
+    [
+      '2',
+      t('guest-page.how-section-step-2-title'),
+      t('guest-page.how-section-step-2-subtitle'),
+    ],
+    [
+      '3',
+      t('guest-page.how-section-step-3-title'),
+      t('guest-page.how-section-step-3-subtitle'),
+    ],
+  ];
   const [servicePage, setServicePage] = useState(0);
   const [isMobile, setIsMobile] = useState(
     () => window.matchMedia('(max-width: 650px)').matches
@@ -56,7 +55,7 @@ const Guest = () => {
   }, []);
 
   return (
-    <div className="guest-page">
+    <section className="guest-page">
       <section className="guest-hero">
         <img
           className="guest-hero__bg"
@@ -188,7 +187,11 @@ const Guest = () => {
           </ul>
           <Link className="button account-callout-button" onClick={scrollToPageTop} to="/login">{t("guest-page.account-callout-section-register-btn")}</Link>
         </div>
-        <img className="account-callout-image" src={mechanicImage} alt="Mechanic working on a car" />
+        <img
+          className="account-callout-image"
+          src={mechanicImage}
+          alt="Car mechanic working"
+        />
       </section>
 
       <section className="trust-section" aria-labelledby="trust-title">
@@ -210,11 +213,7 @@ const Guest = () => {
             <strong>{t("guest-page.trust-section-item-3-title")}</strong>
             <span>{t("guest-page.trust-section-item-3-subtitle")}</span>
           </div>
-          <img
-            className="account-callout-image"
-            src={mechanicImage}
-            alt="Mechanic working on a car"
-          />
+        </div>
         </section>
 
       <section className="help-section" aria-labelledby="help-title">
@@ -241,7 +240,7 @@ const Guest = () => {
         </div>
       </section>
     </main>
-    </div>
+    </section>
   );
 };
 
