@@ -91,7 +91,7 @@ a {
   .guest-hero__bg {
     animation: hero-parallax linear both;
     animation-timeline: scroll(root);
-    animation-range: entry 0% 572px;
+    animation-range: 0 572px;
   }
 }
 
