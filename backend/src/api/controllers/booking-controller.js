@@ -5,6 +5,7 @@ import {
   fetchDailyBookings,
 } from '../models/booking-model.js';
 import {listServices, findServiceById} from '../models/service-model.js';
+import {findVehicleById} from '../models/vehicle-model.js';
 import {getClosedReason} from '../models/holiday-model.js';
 import {freeStarts, earliestStart} from '../../utils/slots.js';
 
@@ -20,12 +21,22 @@ const postBooking = async (req, res, next) => {
       return next(error);
     }
 
-    // Add the item to the booking items array with the correct price from the database
+    let vehicle;
+    try {
+      vehicle = await resolveBookingVehicle(
+        item,
+        res.locals.user?.id,
+        findVehicleById
+      );
+    } catch (error) {
+      return next(error);
+    }
+
+    // Prices and saved vehicle details are resolved on the server.
     items.push({
       service_id: service.id,
       price_cents: service.price_cents,
-      //vehicle_id: item.vehicle_id, "disabled" because we don't have a vehicle_id check for logged in users yet.
-      vehicle_description: item.vehicle_description,
+      ...vehicle,
       booking_time: item.booking_time,
       customer_notes: item.customer_notes,
       hours: Math.ceil(service.duration_minutes / 60), // Calculate the duration in hours based on the service's duration in minutes
@@ -43,6 +54,39 @@ const postBooking = async (req, res, next) => {
   res
     .status(201)
     .json({message: 'Booking created successfully', bookingId: booking_id});
+};
+
+// Resolve profile vehicles server-side and keep manual vehicle details unchanged.
+const resolveBookingVehicle = async (item, userId, lookupVehicle) => {
+  if (!item.vehicle_id) {
+    return {
+      vehicle_id: null,
+      vehicle_description: item.vehicle_description,
+    };
+  }
+
+  if (!userId) {
+    const error = new Error('You must be logged in to use a saved vehicle');
+    error.status = 401;
+    throw error;
+  }
+
+  const vehicle = await lookupVehicle(item.vehicle_id, userId);
+  if (!vehicle) {
+    const error = new Error('Saved vehicle not found');
+    error.status = 404;
+    throw error;
+  }
+
+  const vehicleName = [vehicle.make, vehicle.model, vehicle.year]
+    .filter(Boolean)
+    .join(' ');
+  const plate = vehicle.plate ? ` (${vehicle.plate})` : '';
+
+  return {
+    vehicle_id: vehicle.id,
+    vehicle_description: `${vehicleName}${plate}`,
+  };
 };
 
 // List the logged-in user's own bookings (profile view)
@@ -89,6 +133,7 @@ const patchBookingItem = async (req, res, next) => {
 
 export {
   postBooking,
+  resolveBookingVehicle,
   getBookings,
   getMyBookings,
   getSlots,
