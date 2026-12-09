@@ -63,5 +63,51 @@
     "find-section-address": "Mannerheimintie 1,",
     "find-section-postcode": "00101,",
     "find-section-city-country": "Helsinki, Finland"
+  },
+
+  "editing-mode-services": {
+    "placeholder-name": "Name",
+    "name": "Name",
+    "placeholder-description": "Description (optional)",
+    "description": "Description",
+    "placeholder-duration": "min",
+    "duration": "Duration in min",
+    "placeholder-price": "€",
+    "price": "Price in euros",
+    "title": "Edit service",
+    "delete-title": "Delete service?",
+    "delete-subtitle": " will be permanently deleted. This can't be undone."
+  },
+
+  "editing-buttons": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "saving": "Save...",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+
+  "services": {
+    "title": "Services",
+    "description": "Choose the service your car needs. See the price and estimated duration below.",
+    "available": "Available services",
+    "service": "service",
+    "services": "services",
+    "search-placeholder": "Search by name or description",
+    "add": "Add service",
+    "column-service": "Service",
+    "column-description": "Description",
+    "column-duration": "Duration",
+    "column-price": "Price",
+    "column-actions": "Actions",
+    "book-accessible": "Book",
+    "details-on-request": "Details available on request",
+    "see-details": "See details",
+    "book": "Book",
+    "change-image": "Change image",
+    "no-search-results": "No services match your search.",
+    "empty": "No services are available right now.",
+    "duration-note": "The listed duration is an estimate. Contact us if you have questions."
   }
 }

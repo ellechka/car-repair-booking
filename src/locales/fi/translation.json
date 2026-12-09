@@ -63,5 +63,51 @@
     "find-section-address": "Mannerheimintie 1,",
     "find-section-postcode": "00101,",
     "find-section-city-country": "Helsinki, Suomi"
+  },
+
+  "editing-mode-services": {
+    "placeholder-name": "Nimi",
+    "name": "Nimi",
+    "placeholder-description": "Kuvaus (valinnainen)",
+    "description": "Kuvaus",
+    "placeholder-duration": "min",
+    "duration": "Kesto minuutteina",
+    "placeholder-price": "€",
+    "price": "Hinta euroina",
+    "title": "Muokkaa palvelua",
+    "delete-title": "Poistetaanko palvelu?",
+    "delete-subtitle": " poistetaan pysyvästi. Tätä toimintoa ei voi kumota."
+  },
+
+  "editing-buttons": {
+    "save": "Tallenna",
+    "cancel": "Peruuta",
+    "close": "Sulje",
+    "saving": "Tallennetaan...",
+    "edit": "Muokkaa",
+    "delete": "Poista"
+  },
+
+  "services": {
+    "title": "Palvelut",
+    "description": "Valitse autosi tarvitsema palvelu. Alla näet hinnan ja arvioidun keston.",
+    "available": "Saatavilla olevat palvelut",
+    "service": "palvelu",
+    "services": "palvelua",
+    "search-placeholder": "Hae nimellä tai kuvauksella",
+    "add": "Lisää palvelu",
+    "column-service": "Palvelu",
+    "column-description": "Kuvaus",
+    "column-duration": "Kesto",
+    "column-price": "Hinta",
+    "column-actions": "Toiminnot",
+    "book-accessible": "Varaa",
+    "details-on-request": "Lisätietoja saatavilla pyynnöstä",
+    "see-details": "Näytä tiedot",
+    "book": "Varaa",
+    "change-image": "Vaihda kuva",
+    "no-search-results": "Hakuehtoja vastaavia palveluja ei löytynyt.",
+    "empty": "Palveluja ei ole tällä hetkellä saatavilla.",
+    "duration-note": "Ilmoitettu kesto on arvio. Ota yhteyttä, jos sinulla on kysyttävää."
   }
 }
