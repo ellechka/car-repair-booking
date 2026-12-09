@@ -134,6 +134,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  animation: fade-up 0.3s ease-out both;
+  animation-delay: calc(var(--i) * 40ms);
 }
 
 .slot-button {
@@ -144,6 +146,8 @@
   cursor: pointer;
   font: inherit;
   padding: 6px 16px;
+  animation: fade-up 0.3s ease-out both;
+  animation-delay: calc(var(--i) * 40ms);
 }
 
 .slot-button[aria-pressed='true'] {

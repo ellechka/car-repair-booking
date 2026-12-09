@@ -120,8 +120,11 @@ const Booking = () => {
           <input
             type="text"
             value={carPlate}
-            onChange={(e) => setCarPlate(e.target.value)}
+            onChange={(e) => setCarPlate(e.target.value.toUpperCase())}
             placeholder="e.g. ABC-123"
+            pattern="(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]+((-| )[A-Z0-9]+)?"
+            maxLength={10}
+            title="Letters and numbers, e.g. ABC-123 or ABC 123"
             required
           />
         </label>
@@ -129,6 +132,7 @@ const Booking = () => {
         <div className="booking-field">
           Date
           <DayPicker
+            animate
             mode="single"
             selected={date ? toDate(date) : undefined}
             onSelect={(d) => {
@@ -152,20 +156,21 @@ const Booking = () => {
         </div>
 
         {date && (
-          <div className="booking-field">
+          <div className="booking-field" key={date}>
             Time
             {closedReason && <p className="booking-error">{closedReason}</p>}
             {!closedReason && slots.length === 0 && (
               <p className="booking-error">No free times on this day</p>
             )}
             <div className="slot-buttons">
-              {slots.map((h) => {
+              {slots.map((h,i) => {
                 const label = formatHour(h);
                 return (
                   <button
                     key={h}
                     type="button"
                     className="slot-button"
+                    style={{'--i': i }}
                     aria-pressed={time === label}
                     onClick={() => setTime(label)}
                   >

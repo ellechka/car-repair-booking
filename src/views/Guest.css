@@ -98,7 +98,9 @@ a {
   margin: 0 0 16px;
 }
 
-.guest-hero p:not(.eyebrow), .guest-hero .eyebrow, .guest-hero .hero-note {
+.guest-hero p:not(.eyebrow),
+.guest-hero .eyebrow,
+.guest-hero .hero-note {
   color: #000;
 }
 
@@ -182,10 +184,20 @@ a {
   gap: 16px;
 }
 
+.repair-carousel-viewport {
+  overflow: hidden;
+  padding: 16px 12px;
+  margin: 24px 0;
+}
+
 .repair-grid {
-  gap: 32px;
-  flex: 1;
-  margin: 40px 0;
+  --gap: 32px;
+  gap: var(--gap);
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  transform: translateX(calc(var(--page, 0) * (-100% - var(--gap))));
+  transition: transform 0.6s ease-in-out;
 }
 
 .repair-carousel-content {
@@ -228,6 +240,9 @@ a {
   max-width: 300px;
   width: 100%;
   border-radius: 8px;
+  transition:
+    translate 0.2s ease,
+    box-shadow 0.2s ease, filter 0.2s ease, opacity 0.2s ease, visibility 0.6s;
 }
 
 .repair-card-image {
@@ -573,30 +588,37 @@ a {
     margin: 0;
     max-width: 650px;
     position: absolute;
-    top: 90px;
+    top: 30px;
     transform: translateX(-50%);
     z-index: 1;
     text-align: center;
     width: min(90%, 650px);
   }
 
-  .guest-hero-copy > p {
-    position: relative;
-    width: 101px;
-    top: 40px;
-    left: 63%;
-    text-align: justify;
-  }
+.guest-hero-copy > p {
+  margin: 12px auto 0;
+  max-width: 300px;
+  text-align: center;
+}
 
   .guest-hero .button {
     position: relative;
-    top: 60px;
+    top: 200px;
     width: 100%;
+    top: calc(100% + 120px);
+
   }
 
 
   .guest-hero h1 {
     font-size: clamp(1.5rem, 6vw, 2.5rem);
+  }
+
+  .guest-hero-copy {
+    background: rgb(255 255 255 / 0.35);
+    backdrop-filter: blur(6px);
+    border-radius: 12px;
+    padding: 16px;
   }
 
   .steps-grid {
@@ -736,12 +758,27 @@ a {
     width: 30px;
   }
 
-  .repair-carousel {
-    gap: 1px;
+  .repair-carousel-arrow {
+    display: none;
+  }
+
+  .repair-carousel-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
   }
 
   .repair-grid {
-    grid-template-columns: minmax(0, 1fr);
+    --gap: 16px;
+    grid-auto-columns: 85%;
+    transform: none;
+  }
+
+  .repair-card {
+    scroll-snap-align: center;
+  }
+
+  .repair-carousel {
+    gap: 1px;
   }
 
   .repair-carousel-arrow {
@@ -810,4 +847,29 @@ a {
     left: 20%;
     text-align: justify;
   }
+}
+
+@media (hover: hover) {
+  .repair-card:hover,
+  .repair-card:focus-within {
+    translate: 0 -6px;
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.15);
+  }
+
+  .repair-grid:has(.repair-card:hover, .repair-card:focus-within)
+    .repair-card:not(:hover, :focus-within) {
+    filter: blur(2px);
+    opacity: 0.6;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .step {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% 60%;
+  }
+}
+@media (min-width: 651px) {
+  .repair-card.is-offpage { visibility: hidden; }
 }
