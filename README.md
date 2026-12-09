@@ -64,12 +64,16 @@ The `compose.yml` contains all the necessary Docker Compose configuration to run
 1. Copy `.env.example` to `.env` and update variables if necessary
 2. Run `docker compose up --build --detach` to start the project in the background
 3. Run the initialization SQL scripts (can be found in the `./backend/database` directory) inside the `mariadb` container, e.g.
+   ```bash
    `docker compose exec -T mariadb mariadb -u root -p<DB_ROOT_PASSWORD> <DB_NAME> < backend/database/<script>.sql`
+   ```
 
 #### Creating the first admin
 1. Register a normal account on the website, then change its role in the database:
+      ```bash
       `docker compose exec mariadb mariadb -u root -p<DB_ROOT_PASSWORD> <DB_NAME> -e "UPDATE users SET role = 'admin' WHERE email = 'your@email.com';"`
-2. Log out and log in again so the new role is in the token.
+      ```
+3. Log out and log in again so the new role is in the token.
 
 ## Links
 - [Livesite](https://carrepairshop.swedencentral.cloudapp.azure.com/)
