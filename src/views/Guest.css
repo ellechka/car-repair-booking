@@ -486,6 +486,8 @@ a {
   position: relative;
   transform: translateX(-50%);
   width: min(100vw, 1728px);
+  overflow: clip;
+
 }
 
 .account-callout-content {
@@ -797,7 +799,7 @@ a {
   }
 }
 
-@media (min-width: 651px) and (max-width: 1376px) {
+@media (min-width: 651px) and (max-width: 1032px) {
   .account-callout {
     height: 500px;
     padding-left: 10px;
@@ -863,13 +865,18 @@ a {
   }
 }
 
-@supports (animation-timeline: view()) {
-  .step {
-    animation: fade-up linear both;
-    animation-timeline: view();
-    animation-range: entry 0% 60%;
-  }
-}
 @media (min-width: 651px) {
   .repair-card.is-offpage { visibility: hidden; }
+}
+
+@keyframes settle {
+  from { scale: 1.14; }
+  to { scale: 1; }
+}
+@supports (animation-timeline:view()) {
+  .account-callout-image {
+    animation: settle linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+  }
 }

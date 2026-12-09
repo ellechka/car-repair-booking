@@ -457,7 +457,7 @@
 .has-items {
   animation: has-items 0.5s ease-out;
 }
-@media (min-width: 651px) and (max-width: 1376px) {
+@media (min-width: 651px) and (max-width: 1032px) {
   .site-nav {
     box-sizing: border-box;
     grid-template-columns: minmax(0, 1fr) auto;

@@ -164,10 +164,10 @@ const Guest = () => {
           aria-labelledby="how-title"
         >
           <h2 id="how-title">How it works</h2>
-          <p className="repair-section-subtitle">Simple from start to finish</p>
+          <p className="repair-section-subtitle reveal">Simple from start to finish</p>
           <div className="steps-grid">
             {steps.map(([number, title, copy]) => (
-              <article className="step" key={number}>
+              <article className="step reveal" key={number}>
                 <span className="step-number">{number}</span>
                 <h3>{title}</h3>
                 <p>{copy}</p>
@@ -177,7 +177,7 @@ const Guest = () => {
         </section>
 
         <section className="account-callout" aria-labelledby="account-title">
-          <div className="account-callout-content">
+          <div className="account-callout-content reveal" >
             <div className="account-callout-label">
               <img src={carIcon} alt="" />
               <span>Free account</span>
@@ -207,20 +207,20 @@ const Guest = () => {
         </section>
 
         <section className="trust-section" aria-labelledby="trust-title">
-          <h2 id="trust-title">Why choose us</h2>
-          <p className="trust-subtitle">Peace of mind included</p>
+          <h2 id="trust-title reveal" >Why choose us</h2>
+          <p className="trust-subtitle reveal">Peace of mind included</p>
           <div className="trust-grid">
-            <div className="trust-item">
+            <div className="trust-item reveal">
               <img src={guaranteeIcon} alt="" />
               <strong>Warranty on all repairs</strong>
               <span>12-month warranty on parts and work.</span>
             </div>
-            <div className="trust-item">
+            <div className="trust-item reveal">
               <img src={certificateIcon} alt="" />
               <strong>Certified mechanics</strong>
               <span>Experienced staff trained on all major brands.</span>
             </div>
-            <div className="trust-item">
+            <div className="trust-item reveal">
               <img src={priceIcon} alt="" />
               <strong>Clear pricing</strong>
               <span>You see the price before you book. No surprises.</span>
@@ -235,7 +235,7 @@ const Guest = () => {
           <p>Can't find what you're looking for? Get in touch with our team.</p>
           <div className="help-links">
             <Link
-              className="help-link-card"
+              className="help-link-card reveal"
               onClick={scrollToPageTop}
               to="/contact"
             >
@@ -243,7 +243,7 @@ const Guest = () => {
               <span>Send us your questions anytime.</span>
             </Link>
             <Link
-              className="help-link-card"
+              className="help-link-card reveal"
               onClick={scrollToPageTop}
               to="/faq"
             >
