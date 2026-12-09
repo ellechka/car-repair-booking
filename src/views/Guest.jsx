@@ -235,7 +235,7 @@ const Guest = () => {
           <p>Can't find what you're looking for? Get in touch with our team.</p>
           <div className="help-links">
             <Link
-              className="help-link-card reveal"
+              className="help-link-card"
               onClick={scrollToPageTop}
               to="/contact"
             >
@@ -243,7 +243,7 @@ const Guest = () => {
               <span>Send us your questions anytime.</span>
             </Link>
             <Link
-              className="help-link-card reveal"
+              className="help-link-card"
               onClick={scrollToPageTop}
               to="/faq"
             >
