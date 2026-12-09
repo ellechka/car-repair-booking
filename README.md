@@ -38,11 +38,11 @@ Frontend is using React and backend via Express.js. MariaDB is used as a SQL dat
 #### Backend
 1. Go to the `./backend` directory
 2. Start MariaDB instance and run the initialization SQL scripts found in the `./backend/database` directory in this order:
-      1- "create_database.sql"
-      2- "accounts.sql"
-      3- "services.sql"
-      4- "bookings.sql"
-      5- "closed_days.sql"
+      1. "create_database.sql"
+      2. "accounts.sql"
+      3. "services.sql"
+      4. "bookings.sql"
+      5. "closed_days.sql"
 4. Copy `.env.example` to `.env` and fill in the database credentials and `JWT_SECRET`
 5. Install the dependencies by running `npm install`
 6. Run the backend using the `npm run dev` command
