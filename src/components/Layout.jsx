@@ -40,9 +40,19 @@ export default function Layout() {
     <div className={`site-layout${isEmployeePage ? ' employee-layout' : ''}`}>
       <div className="scroll-progress" aria-hidden="true" />
       <header className="site-nav">
-        <Link className="site-brand" to="/" aria-label="Autokorjaamo home">
-          <img src={logo} alt="Autokorjaamo" />
-        </Link>
+        <div className="site-brand-group">
+          <Link className="site-brand" to="/" aria-label="Autokorjaamo home">
+            <img src={logo} alt="Autokorjaamo" />
+          </Link>
+          <button
+            className="site-language-link"
+            type="button"
+            onClick={() => i18n.changeLanguage(currentLanguage === 'en' ? 'fi' : 'en')}
+            aria-label={currentLanguage === 'en' ? 'Suomeksi' : 'In English'}
+          >
+            {currentLanguage === 'en' ? 'Suomeksi' : 'In English'}
+          </button>
+        </div>
         <nav className="site-page-nav" aria-label="Main navigation">
           <Link to="/">
             <img src={homeIcon} alt="" />
@@ -60,10 +70,6 @@ export default function Layout() {
             <img src={contactIcon} alt="" />
             {t('navigation.contact')}
           </Link>
-          <button type="button"
-                    onClick={() => i18n.changeLanguage(currentLanguage === 'en' ? 'fi' : "en")}
-                    aria-label={currentLanguage === 'en' ? 'Suomeksi' : 'In English'}
-            >{currentLanguage === 'en' ? 'FI' : 'EN'}</button>
           {isAuthenticated && ['employee', 'admin'].includes(userRole) && (
             <Link to="/employee"><img src={employeeIcon} alt="" />{t('navigation.employee')}</Link>
           )}

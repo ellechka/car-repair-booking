@@ -6,6 +6,12 @@
   display: flex;
 }
 
+.site-brand-group {
+  align-items: center;
+  display: flex;
+  gap: 20px;
+}
+
 .site-layout {
   display: flex;
   flex-direction: column;
@@ -138,6 +144,16 @@
   font-size: 1.2rem;
 }
 
+.site-language-link {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.2rem;
+  padding: 0;
+}
+
 .site-login-link:hover,
 .site-login-link:focus-visible {
   background-color: #d6e9fb;
@@ -146,6 +162,8 @@
 
 .site-page-nav a:hover,
 .site-page-nav a:focus-visible,
+.site-language-link:hover,
+.site-language-link:focus-visible,
 .site-account-nav a:not(.site-login-link):hover,
 .site-account-nav a:not(.site-login-link):focus-visible,
 .site-account-nav button:hover,
@@ -319,14 +337,23 @@
   }
 
   .site-brand {
+    margin: 0;
+  }
+
+  .site-brand-group {
+    gap: 8px;
     grid-column: 1;
     grid-row: 1;
-    justify-self: start;
-    margin: 0;
+    min-width: 0;
   }
 
   .site-brand img {
     width: 82px;
+  }
+
+  .site-language-link {
+    font-size: 0.8rem;
+    white-space: nowrap;
   }
 
   .site-page-nav {
@@ -468,13 +495,23 @@
   }
 
   .site-brand {
+    margin: 0;
+  }
+
+  .site-brand-group {
+    gap: 12px;
     grid-column: 1;
     grid-row: 1;
-    justify-self: start;
+    min-width: 0;
   }
 
   .site-brand img {
     width: 130px;
+  }
+
+  .site-language-link {
+    font-size: 1rem;
+    white-space: nowrap;
   }
 
   .site-page-nav {
