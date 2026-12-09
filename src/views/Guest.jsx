@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {Link} from 'react-router';
 import mechanicImage from '../assets/autokorjaamo-car-mechanic-employee.webp';
+import heroImage from '../assets/guest-hero-blue-sedan.webp';
 import carIcon from '../assets/svg_icons/car-svgrepo-com.svg';
 import guaranteeIcon from '../assets/svg_icons/guarantee-svgrepo-com.svg';
 import certificateIcon from '../assets/svg_icons/certificate-svgrepo-com(1).svg';
@@ -59,7 +60,7 @@ const Guest = () => {
       <section className="guest-hero">
         <img
           className="guest-hero__bg"
-          src="/src/assets/guest-hero-blue-sedan.webp"
+          src={heroImage}
           alt=""
           fetchPriority="high"
           decoding="async"
