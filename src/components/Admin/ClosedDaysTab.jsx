@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useAdminClosedDays } from '../../hooks/adminHooks.js';
+import {useTranslation} from 'react-i18next';
 
 // The ClosedDaysTab component lets the admin close the shop on a date, see the closed dates and reopen them.
 const ClosedDaysTab = () => {
+    const {t} = useTranslation();
     const { getClosedDays, postClosedDay, deleteClosedDay } = useAdminClosedDays();
 
     const [closedDays, setClosedDays] = useState(null);
@@ -21,15 +23,15 @@ const ClosedDaysTab = () => {
 
         getClosedDays(token)
             .then((data) => { if (!cancelled) setClosedDays(data); })
-            .catch((e) => { if (!cancelled) setError(e.message || 'Failed to load closed days'); });
+            .catch((e) => { if (!cancelled) setError(e.message || t('admin.closed-days.load-error')); });
 
         return () => { cancelled = true; };
-    }, [getClosedDays]);
+    }, [getClosedDays, t]);
 
     async function handleAdd(event) {
         event.preventDefault();
         if (!date || !reason.trim()) {
-            setError('Pick a date and write a reason.');
+            setError(t('admin.closed-days.required-fields'));
             return;
         }
 
@@ -47,18 +49,18 @@ const ClosedDaysTab = () => {
             setError('');
             // Existing bookings are not cancelled automatically, so tell the admin what to do
             setMessage(result.existingBookings > 0
-                ? `${result.message} Contact those customers and cancel or move the bookings in the Bookings tab.`
-                : result.message);
+                ? t('admin.closed-days.added-with-bookings', {count: result.existingBookings})
+                : t('admin.closed-days.added'));
         } catch (e) {
             setMessage('');
-            setError(e.message || 'Failed to add closed day');
+            setError(e.message || t('admin.closed-days.add-error'));
         } finally {
             setSaving(false);
         }
     }
 
     async function handleDelete(closedDay) {
-        const confirmed = window.confirm(`Open the shop again on ${closedDay.date}?`);
+        const confirmed = window.confirm(t('admin.closed-days.open-confirm', {date: closedDay.date}));
         if (!confirmed) {
             return;
         }
@@ -68,43 +70,43 @@ const ClosedDaysTab = () => {
             await deleteClosedDay(closedDay.date, token);
             setClosedDays((prev) => prev.filter((d) => d.date !== closedDay.date));
             setError('');
-            setMessage(`${closedDay.date} is open again.`);
+            setMessage(t('admin.closed-days.opened', {date: closedDay.date}));
         } catch (e) {
             setMessage('');
-            setError(e.message || 'Failed to remove closed day');
+            setError(e.message || t('admin.closed-days.remove-error'));
         }
     }
 
     return (
         <section id="panel-closed-days" role="tabpanel" aria-labelledby="tab-closed-days">
-            <h2>Closed days</h2>
-            <p>Sundays and public holidays are closed automatically. Add other days here.</p>
+            <h2>{t('admin.tabs.closed-days')}</h2>
+            <p>{t('admin.closed-days.description')}</p>
 
             {error && <p role="alert">{error}</p>}
             {message && <p role="status">{message}</p>}
 
             <form onSubmit={handleAdd} className="admin-card">
-                <h3>Close the shop</h3>
+                <h3>{t('admin.closed-days.close-title')}</h3>
                 <label>
-                    Date
+                    {t('admin.closed-days.date')}
                     <input type="date" value={date} min={today} onChange={(e) => setDate(e.target.value)} required />
                 </label>
                 <label>
-                    Reason (shown to customers)
+                    {t('admin.closed-days.reason')}
                     <input type="text" value={reason} maxLength={255} onChange={(e) => setReason(e.target.value)} required />
                 </label>
-                <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Close this day'}</button>
+                <button type="submit" disabled={saving}>{saving ? t('admin.saving') : t('admin.closed-days.close-button')}</button>
             </form>
 
-            {closedDays === null && !error && <p>Loading...</p>}
-            {closedDays?.length === 0 && <p>No closed days.</p>}
+            {closedDays === null && !error && <p>{t('admin.loading')}</p>}
+            {closedDays?.length === 0 && <p>{t('admin.closed-days.empty')}</p>}
 
             <ul className="admin-list">
                 {closedDays?.map((d) => (
                     <li key={d.date} className="admin-card">
                         <h3>{d.date}</h3>
                         <p>{d.reason}</p>
-                        <button type="button" className="admin-delete" onClick={() => handleDelete(d)}>Open again</button>
+                        <button type="button" className="admin-delete" onClick={() => handleDelete(d)}>{t('admin.closed-days.open-again')}</button>
                     </li>
                 ))}
             </ul>

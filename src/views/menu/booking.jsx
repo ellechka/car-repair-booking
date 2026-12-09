@@ -1,9 +1,11 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Link, Navigate, useLocation} from 'react-router';
 import {useCart} from '../../CartContext';
-import {useHolidays, useSlots, useClosedDays} from '../../hooks/apiHooks';
+import {useHolidays, useSlots, useClosedDays, useVehicles} from '../../hooks/apiHooks';
 import {DayPicker} from 'react-day-picker';
 import formatPrice from '../../utils/formatPrice';
+import {useAuth} from '../../AuthContext';
+import { useTranslation } from "react-i18next";
 import 'react-day-picker/style.css';
 import './Booking.css';
 
@@ -23,12 +25,21 @@ const toDate = (s) => {
 };
 
 const Booking = () => {
+    const {t, i18n} = useTranslation();
+  const {isAuthenticated, userRole} = useAuth();
+  const {getVehiclesByUserToken} = useVehicles();
   const {items, addItems} = useCart();
+  const canUseSavedVehicles = isAuthenticated && userRole === 'customer';
   // The service chosen on the Services page (passed via router state)
   const service = useLocation().state?.service;
 
   const [carModel, setCarModel] = useState('');
   const [carPlate, setCarPlate] = useState('');
+  const [vehicleSource, setVehicleSource] = useState('manual');
+  const [vehicles, setVehicles] = useState([]);
+  const [vehiclesLoaded, setVehiclesLoaded] = useState(false);
+  const [vehiclesError, setVehiclesError] = useState('');
+  const [selectedVehicleId, setSelectedVehicleId] = useState('');
   const [date, setDate] = useState('');
   const [notes, setNotes] = useState('');
   const [message, setMessage] = useState('');
@@ -45,6 +56,28 @@ const Booking = () => {
   const holidays = useHolidays(month.getFullYear());
   const closedDays = useClosedDays();
   const {slots, closedReason} = useSlots(date, service?.id);
+  const vehiclesLoading = canUseSavedVehicles && !vehiclesLoaded;
+
+  // Load profile vehicles only for customers and ignore responses after unmount.
+  useEffect(() => {
+    if (!canUseSavedVehicles) return undefined;
+
+    let cancelled = false;
+    getVehiclesByUserToken(localStorage.getItem('token'))
+      .then((savedVehicles) => {
+        if (!cancelled) setVehicles(savedVehicles);
+      })
+      .catch((error) => {
+        if (!cancelled) setVehiclesError(error.message);
+      })
+      .finally(() => {
+        if (!cancelled) setVehiclesLoaded(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [canUseSavedVehicles, getVehiclesByUserToken]);
 
   // No service chosen (e.g. page refreshed or opened directly)
   if (!service) return <Navigate to="/services" replace />;
@@ -62,22 +95,33 @@ const Booking = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    // Keep the selected profile vehicle ID so the backend can verify ownership.
+    const savedVehicle = vehicleSource === 'saved'
+      ? vehicles.find((vehicle) => String(vehicle.id) === selectedVehicleId)
+      : null;
+
+    if (vehicleSource === 'saved' && !savedVehicle) return;
+
     addItems([
       {
         id: crypto.randomUUID(),
         serviceId: service.id,
         serviceName: service.name,
         priceCents: service.price_cents,
-        carModel: carModel.trim(),
-        carPlate: carPlate.trim().toUpperCase(),
+        vehicleId: savedVehicle?.id,
+        carModel: savedVehicle
+          ? [savedVehicle.make, savedVehicle.model, savedVehicle.year].filter(Boolean).join(' ')
+          : carModel.trim(),
+        carPlate: savedVehicle?.plate || carPlate.trim().toUpperCase(),
         date,
         time,
         notes: notes.trim(),
       },
     ]);
-    setMessage(
-      `${service.name} added to cart (${items.length + 1} items in cart)`
-    );
+    setMessage(t('booking.added-to-cart', {
+      service: service.name,
+      count: items.length + 1,
+    }));
 
     // Keep car and date so the user can quickly add more for the same car.
     setNotes('');
@@ -87,50 +131,103 @@ const Booking = () => {
   return (
     <main className="booking-page">
       <Link className="booking-back-link" to="/services">
-        <span aria-hidden="true">←</span> Back to services
+        <span aria-hidden="true">←</span> {t('booking.back-to-services')}
       </Link>
       <header className="booking-intro">
-        <h1>Booking</h1>
-        <p>
-          Choose the service your car needs, enter your vehicle details, and
-          select an available date and time for your appointment.
-        </p>
+        <h1>{t('booking.title')}</h1>
+        <p>{t('booking.description')}</p>
       </header>
 
       <form className="booking-form" onSubmit={handleSubmit}>
         <div className="booking-service-summary">
-          <h2>Selected service: {service.name}</h2>
-          <p>Duration: {service.duration_minutes} min</p>
-          <p>Price: {formatPrice(service.price_cents)}</p>
+          <h2>{t('booking.selected-service', {service: service.name})}</h2>
+          <p>{t('booking.duration', {duration: service.duration_minutes})}</p>
+          <p>{t('booking.price', {price: formatPrice(service.price_cents)})}</p>
         </div>
 
-        <label className="booking-field">
-          Car model
-          <input
-            type="text"
-            value={carModel}
-            onChange={(e) => setCarModel(e.target.value)}
-            placeholder="e.g. Toyota Corolla"
-            required
-          />
-        </label>
+        {canUseSavedVehicles && (
+          <fieldset className="booking-vehicle-choice">
+            <legend>{t('booking.vehicle-choice')}</legend>
+            <label>
+              <input
+                type="radio"
+                name="vehicle-source"
+                value="manual"
+                checked={vehicleSource === 'manual'}
+                onChange={() => setVehicleSource('manual')}
+              />
+              {t('booking.vehicle-enter-manually')}
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="vehicle-source"
+                value="saved"
+                checked={vehicleSource === 'saved'}
+                onChange={() => setVehicleSource('saved')}
+                disabled={vehiclesLoading || vehicles.length === 0}
+              />
+              {t('booking.vehicle-from-profile')}
+            </label>
+            {vehiclesLoading && <p>{t('booking.loading-vehicles')}</p>}
+            {vehiclesError && <p className="booking-error" role="alert">{vehiclesError}</p>}
+            {!vehiclesLoading && vehicles.length === 0 && !vehiclesError && (
+              <p>
+                {t('booking.no-saved-vehicles')}{' '}
+                <Link to="/profile">{t('booking.add-vehicle-to-profile')}</Link>
+              </p>
+            )}
+          </fieldset>
+        )}
 
-        <label className="booking-field">
-          Plate number
-          <input
-            type="text"
-            value={carPlate}
-            onChange={(e) => setCarPlate(e.target.value.toUpperCase())}
-            placeholder="e.g. ABC-123"
-            pattern="(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]+((-| )[A-Z0-9]+)?"
-            maxLength={10}
-            title="Letters and numbers, e.g. ABC-123 or ABC 123"
-            required
-          />
-        </label>
+        {vehicleSource === 'saved' && canUseSavedVehicles ? (
+          <label className="booking-field">
+            {t('booking.select-saved-vehicle')}
+            <select
+              value={selectedVehicleId}
+              onChange={(event) => setSelectedVehicleId(event.target.value)}
+              required
+            >
+              <option value="">{t('booking.choose-vehicle')}</option>
+              {vehicles.map((vehicle) => (
+                <option key={vehicle.id} value={vehicle.id}>
+                  {[vehicle.make, vehicle.model, vehicle.year].filter(Boolean).join(' ')}
+                  {vehicle.plate ? ` (${vehicle.plate})` : ''}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : (
+          <>
+            <label className="booking-field">
+              {t('booking.car-model')}
+              <input
+                type="text"
+                value={carModel}
+                onChange={(e) => setCarModel(e.target.value)}
+                placeholder={t('booking.car-model-placeholder')}
+                required
+              />
+            </label>
+
+            <label className="booking-field">
+              {t('booking.plate-number')}
+              <input
+                type="text"
+                value={carPlate}
+                onChange={(e) => setCarPlate(e.target.value.toUpperCase())}
+                placeholder="e.g. ABC-123"
+                pattern="(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]+((-| )[A-Z0-9]+)?"
+                maxLength={10}
+                title={t('booking.plate-number-title')}
+                required
+              />
+            </label>
+          </>
+        )}
 
         <div className="booking-field">
-          Date
+          {t('booking.date')}
           <DayPicker
             animate
             mode="single"
@@ -145,22 +242,43 @@ const Booking = () => {
             weekStartsOn={1}
             startMonth={firstBookableDay}
             endMonth={lastBookableDay}
+            formatters={{
+              formatCaption: (day) =>
+                new Intl.DateTimeFormat(i18n.language, {
+                  month: 'long',
+                  year: 'numeric',
+                }).format(day),
+              formatWeekdayName: (day) =>
+                new Intl.DateTimeFormat(i18n.language, {
+                  weekday: 'short',
+                }).format(day),
+            }}
           />
           <button
             type="button"
             className="today-button"
             onClick={() => setMonth(new Date())}
           >
-            Current month
+            {t('booking.current-month')}
           </button>
         </div>
 
         {date && (
           <div className="booking-field" key={date}>
-            Time
-            {closedReason && <p className="booking-error">{closedReason}</p>}
+            {t('booking.time')}
+            {closedReason && (
+              <p className="booking-error">
+                {closedReason.startsWith('We are closed on ')
+                  ? t('booking.closed-on', {
+                      reason: closedReason.slice('We are closed on '.length),
+                    })
+                  : closedReason === 'Could not load free times, please try again'
+                    ? t('booking.load-times-error')
+                    : closedReason}
+              </p>
+            )}
             {!closedReason && slots.length === 0 && (
-              <p className="booking-error">No free times on this day</p>
+              <p className="booking-error">{t('booking.no-free-times')}</p>
             )}
             <div className="slot-buttons">
               {slots.map((h,i) => {
@@ -183,21 +301,25 @@ const Booking = () => {
         )}
 
         <label className="booking-field">
-          Additional information
+          {t('booking.additional-information')}
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={6}
-            placeholder="Anything we should know?"
+            placeholder={t('booking.additional-information-placeholder')}
           />
         </label>
 
         <button
           className="booking-submit-button"
           type="submit"
-          disabled={date === '' || time === ''}
+          disabled={
+            date === '' ||
+            time === '' ||
+            (vehicleSource === 'saved' && !selectedVehicleId)
+          }
         >
-          Add to cart
+          {t('booking.add-to-cart-button')}
         </button>
 
         {message && (
@@ -205,10 +327,10 @@ const Booking = () => {
             <p className="booking-message">{message}</p>
             <div className="booking-added-links">
               <Link to="/services">
-                <span aria-hidden="true">←</span> Back to services
+                <span aria-hidden="true">←</span> {t('booking.back-to-services')}
               </Link>
               <Link to="/cart">
-                Go to cart <span aria-hidden="true">→</span>
+                {t('booking.go-to-cart')} <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>

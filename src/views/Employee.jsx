@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {useBookings} from '../hooks/bookingHooks';
 import {useUser} from '../hooks/apiHooks';
+import {useTranslation} from 'react-i18next';
 import './Employee.css';
 
 // 'YYYY-MM-DD' in the browser's local time (sv-SE formats dates that way)
@@ -12,6 +13,7 @@ const BAYS = [1, 2];
 
 // One job card, used both in the grid and in the unassigned list
 const JobCard = ({job, onUpdate, style}) => {
+  const {t} = useTranslation();
   const start = new Date(job.booking_time).getHours(); // local time, e.g. 10
 
   // The dropdown gives a string: "" means no bay, otherwise "1" or "2"
@@ -26,8 +28,8 @@ const JobCard = ({job, onUpdate, style}) => {
   return (
     <article className={'job job--' + job.status} style={style}>
       <strong>{job.service_name}</strong>
-      {job.status === 'in_progress' && <span> ONGOING</span>}
-      {job.status === 'completed' && <span> COMPLETED</span>}
+      {job.status === 'in_progress' && <span> {t('employee.status.in-progress')}</span>}
+      {job.status === 'completed' && <span> {t('employee.status.completed')}</span>}
       <div>
         {start}:00–{start + job.hours}:00, {job.vehicle_description}
       </div>
@@ -37,12 +39,12 @@ const JobCard = ({job, onUpdate, style}) => {
         {job.customer_notes && <p>"{job.customer_notes}"</p>}
       </details>
       <label>
-        Bay:
+        {t('employee.bay')}:
         <select value={job.bay ?? ''} onChange={changeBay}>
           <option value="">-</option>
           {BAYS.map((bay) => (
             <option key={bay} value={bay}>
-              Bay {bay}
+              {t('employee.bay')} {bay}
             </option>
           ))}
         </select>
@@ -54,22 +56,22 @@ const JobCard = ({job, onUpdate, style}) => {
           onClick={() => onUpdate(job.id, {status: 'in_progress'})}
           disabled={!job.bay}
         >
-          Start
+          {t('employee.start')}
         </button>
       )}
       {job.status === 'in_progress' && (
         <>
           <button onClick={() => onUpdate(job.id, {status: 'scheduled'})}>
-            Back
+            {t('employee.back')}
           </button>
           <button onClick={() => onUpdate(job.id, {status: 'completed'})}>
-            Complete
+            {t('employee.complete')}
           </button>
         </>
       )}
       {job.status === 'completed' && (
         <button onClick={() => onUpdate(job.id, {status: 'in_progress'})}>
-          Undo
+          {t('employee.undo')}
         </button>
       )}
     </article>
@@ -77,6 +79,7 @@ const JobCard = ({job, onUpdate, style}) => {
 };
 
 const Employee = () => {
+  const {t, i18n} = useTranslation();
   const {getBookings, updateItem} = useBookings();
   const [date, setDate] = useState(() => toDay(new Date()));
   const [jobs, setJobs] = useState([]);
@@ -138,21 +141,21 @@ const Employee = () => {
 
   return (
     <main className="employee-page">
-      <h1>Employee Dashboard</h1>
-      {userName && <h2 className="employee-welcome">Welcome, {userName}</h2>}
+      <h1>{t('employee.title')}</h1>
+      {userName && <h2 className="employee-welcome">{t('employee.welcome', {name: userName})}</h2>}
       <div className="employee-date-controls">
-        <button onClick={() => shiftDay(-1)} aria-label="Previous day">
-          Previous
+        <button onClick={() => shiftDay(-1)} aria-label={t('employee.previous-day')}>
+          {t('employee.previous')}
         </button>
         <input
           type="date"
           value={date}
           onChange={(e) => setDate(e.target.value)}
         />
-        <button onClick={() => shiftDay(1)} aria-label="Next day">
-          Next
+        <button onClick={() => shiftDay(1)} aria-label={t('employee.next-day')}>
+          {t('employee.next')}
         </button>
-        <button onClick={() => setDate(toDay(new Date()))}>Today</button>
+        <button onClick={() => setDate(toDay(new Date()))}>{t('employee.today')}</button>
       </div>
       {error && (
         <p role="alert" className="employee-error">
@@ -168,7 +171,7 @@ const Employee = () => {
           ))}
           {HOURS.map((hour) => (
             <span key={hour} style={{gridColumn: '1 / -1', gridRow: hour - 6}}>
-              {hour}:00
+              {new Intl.NumberFormat(i18n.language, {minimumIntegerDigits: 2}).format(hour)}:00
             </span>
           ))}
           {assigned.map((job) => (
@@ -182,8 +185,8 @@ const Employee = () => {
         </div>
 
         <aside className="day-unassigned">
-          <h2>Unassigned</h2>
-          {unassigned.length === 0 && <p>No more jobs to assign.</p>}
+          <h2>{t('employee.unassigned')}</h2>
+          {unassigned.length === 0 && <p>{t('employee.no-unassigned')}</p>}
           {unassigned.map((job) => (
             <JobCard key={job.id} job={job} onUpdate={update} />
           ))}

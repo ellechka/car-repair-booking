@@ -63,5 +63,461 @@
     "find-section-address": "Mannerheimintie 1,",
     "find-section-postcode": "00101,",
     "find-section-city-country": "Helsinki, Suomi"
+  },
+
+  "editing-mode-services": {
+    "placeholder-name": "Nimi",
+    "name": "Nimi",
+    "placeholder-description": "Kuvaus (valinnainen)",
+    "description": "Kuvaus",
+    "placeholder-duration": "min",
+    "duration": "Kesto minuutteina",
+    "placeholder-price": "€",
+    "price": "Hinta euroina",
+    "title": "Muokkaa palvelua",
+    "delete-title": "Poistetaanko palvelu?",
+    "delete-subtitle": " poistetaan pysyvästi. Tätä toimintoa ei voi kumota."
+  },
+
+  "editing-buttons": {
+    "save": "Tallenna",
+    "cancel": "Peruuta",
+    "close": "Sulje",
+    "saving": "Tallennetaan...",
+    "edit": "Muokkaa",
+    "delete": "Poista"
+  },
+
+  "services": {
+    "title": "Palvelut",
+    "description": "Valitse autosi tarvitsema palvelu. Alla näet hinnan ja arvioidun keston.",
+    "available": "Saatavilla olevat palvelut",
+    "service": "palvelu",
+    "services": "palvelua",
+    "search-placeholder": "Hae nimellä tai kuvauksella",
+    "add": "Lisää palvelu",
+    "column-service": "Palvelu",
+    "column-description": "Kuvaus",
+    "column-duration": "Kesto",
+    "column-price": "Hinta",
+    "column-actions": "Toiminnot",
+    "book-accessible": "Varaa",
+    "details-on-request": "Lisätietoja saatavilla pyynnöstä",
+    "see-details": "Näytä tiedot",
+    "book": "Varaa",
+    "change-image": "Vaihda kuva",
+    "no-search-results": "Hakuehtoja vastaavia palveluja ei löytynyt.",
+    "empty": "Palveluja ei ole tällä hetkellä saatavilla.",
+    "duration-note": "Ilmoitettu kesto on arvio. Ota yhteyttä, jos sinulla on kysyttävää."
+  },
+
+  "faq": {
+    "title": "Usein kysytyt kysymykset",
+    "subtitle": "Vastauksia ajanvaraukseen, aukioloaikoihin ja korjauksiin liittyviin kysymyksiin.",
+    "card-title": "Onko sinulla vielä kysyttävää?",
+    "card-subtitle": "Lähetä meille viesti, niin vastaamme sinulle mahdollisimman pian.",
+    "sections": {
+      "booking": {
+        "title": "Ajanvaraus",
+        "questions": {
+          "how-do-i-book": {
+            "q": "Miten varaan huoltopalvelun?",
+            "a": "Valitse palvelu Palvelut-sivulta, lisää se ostoskoriin ja valitse vapaa aika. Saat vahvistuksen varauksen jälkeen."
+          },
+          "how-soon-can-i-book": {
+            "q": "Kuinka pian voin varata ajan?",
+            "a": "Saman päivän varaus on tehtävä vähintään 2 tuntia etukäteen. Esimerkiksi klo 10.00 aikaisin mahdollinen vapaa aika samalle päivälle on klo 12.00."
+          },
+          "account-required": {
+            "q": "Tarvitsenko tilin varatakseni ajan?",
+            "a": "Et. Voit tehdä varauksen vieraana. Tilin avulla näet varauksesi ja tallennetut ajoneuvosi profiilisivullasi."
+          },
+          "change-or-cancel-booking": {
+            "q": "Voinko muuttaa tai peruuttaa varaukseni?",
+            "a": "Kyllä. Lähetä meille viesti yhteystietosivun kautta tai soita, niin muutamme tai peruutamme varauksesi puolestasi."
+          }
+        }
+      },
+      "opening-hours": {
+        "title": "Aukioloajat ja asiointi",
+        "questions": {
+          "when-are-you-open": {
+            "q": "Milloin olette avoinna?",
+            "a": "Maanantaista lauantaihin klo 8.00–20.00. Olemme suljettuina sunnuntaisin ja arkipyhinä. Voimme olla suljettuina myös harkintamme mukaan; tarkista mahdolliset poikkeukset yhteystietosivulta."
+          },
+          "unavailable-time-slots": {
+            "q": "Miksi jotkin ajat eivät ole varattavissa?",
+            "a": "Meillä on kaksi korjauspaikkaa, joten voimme huoltaa enintään kahta autoa samanaikaisesti. Aika poistuu varattavista, kun molemmat paikat on varattu."
+          }
+        }
+      },
+      "repairs": {
+        "title": "Korjaukset",
+        "questions": {
+          "long-service-late-in-day": {
+            "q": "Miksi pitkää huoltoa ei voi varata myöhäiseen aikaan?",
+            "a": "Kaikki työt on saatava valmiiksi samana päivänä klo 20.00 mennessä. Kolmen tunnin huolto voi siksi alkaa viimeistään klo 17.00."
+          },
+          "where-to-see-prices": {
+            "q": "Mistä näen hinnat?",
+            "a": "Palvelut-sivulla näet kunkin palvelun hinnan ja keston. Linkki sivulle: https://autokorjaamo.example.com/services"
+          }
+        }
+      }
+    }
+  },
+
+  "contact": {
+    "title": "Ota yhteyttä",
+    "intro": "Kysyttävää korjauksesta, hinnasta tai ajanvarauksesta? Autamme mielellämme.",
+    "business-name": "Autokorjaamo",
+    "address": "Osoite: Mannerheimintie 1, 00101 Helsinki, Suomi",
+    "phone": "Puhelin: +358 12 345 6789",
+    "email": "Sähköposti: email@example.com",
+    "opening-hours": "Aukioloajat: ma–la klo 8–20",
+    "closed-hours": "Suljettu sunnuntaisin ja arkipyhinä",
+    "form-title": "Lähetä viesti",
+    "response-time": "Vastaamme yleensä yhden arkipäivän kuluessa.",
+    "name": "Nimi",
+    "name-placeholder": "Etu- ja sukunimesi",
+    "email-label": "Sähköposti",
+    "email-placeholder": "esimerkki@sahkoposti.fi",
+    "phone-label": "Puhelin (valinnainen)",
+    "phone-placeholder": "+358123456789",
+    "subject-label": "Aihe (valinnainen)",
+    "subject-placeholder": "Kirjoita viestisi aihe",
+    "message-label": "Viesti",
+    "message-placeholder": "Kirjoita viestisi",
+    "send": "Lähetä viesti",
+    "sending": "Lähetetään…",
+    "success": "Viestisi on lähetetty.",
+    "send-error": "Viestin lähettäminen epäonnistui: {{error}}",
+    "validation-name": "Kirjoita nimesi",
+    "validation-email": "Kirjoita sähköpostiosoitteesi",
+    "validation-email-invalid": "Kirjoita kelvollinen sähköpostiosoite",
+    "validation-message": "Kirjoita viesti"
+  },
+
+  "booking": {
+    "title": "Ajanvaraus",
+    "description": "Valitse tarvitsemasi palvelu, anna ajoneuvosi tiedot ja valitse vapaa päivä ja aika.",
+    "back-to-services": "Takaisin palveluihin",
+    "selected-service": "Valittu palvelu: {{service}}",
+    "duration": "Kesto: {{duration}} min",
+    "price": "Hinta: {{price}}",
+    "car-model": "Auton malli",
+    "car-model-placeholder": "esim. Toyota Corolla",
+    "plate-number": "Rekisterinumero",
+    "plate-number-title": "Kirjaimia ja numeroita, esim. ABC-123 tai ABC 123",
+    "date": "Päivämäärä",
+    "current-month": "Kuluva kuukausi",
+    "time": "Aika",
+    "closed-on": "Olemme suljettuina: {{reason}}",
+    "load-times-error": "Vapaiden aikojen lataaminen epäonnistui. Yritä uudelleen.",
+    "no-free-times": "Tälle päivälle ei ole vapaita aikoja",
+    "additional-information": "Lisätiedot",
+    "additional-information-placeholder": "Onko jotain, mitä meidän tulisi tietää?",
+    "vehicle-choice": "Ajoneuvon tiedot",
+    "vehicle-enter-manually": "Kirjoita ajoneuvon tiedot itse",
+    "vehicle-from-profile": "Valitse ajoneuvo profiilistasi",
+    "loading-vehicles": "Ladataan ajoneuvojasi...",
+    "no-saved-vehicles": "Tallennettuja ajoneuvoja ei vielä ole.",
+    "add-vehicle-to-profile": "Lisää ajoneuvo profiiliisi",
+    "select-saved-vehicle": "Valitse ajoneuvosi",
+    "choose-vehicle": "Valitse ajoneuvo...",
+    "add-to-cart-button": "Lisää ostoskoriin",
+    "added-to-cart_one": "{{service}} lisättiin ostoskoriin ({{count}} tuote ostoskorissa)",
+    "added-to-cart_other": "{{service}} lisättiin ostoskoriin ({{count}} tuotetta ostoskorissa)",
+    "go-to-cart": "Siirry ostoskoriin"
+  },
+
+  "cart": {
+    "title": "Ostoskori",
+    "description": "Tarkista valitsemasi palvelut ennen siirtymistä kassalle.",
+    "empty": "Ostoskorisi on tyhjä.",
+    "checkout": "Varaus",
+    "vehicle": "Ajoneuvo",
+    "date": "Päivämäärä",
+    "time": "Aika",
+    "additional-information": "Lisätiedot",
+    "remove": "Poista",
+    "summary-and-checkout": "Tilauksen yhteenveto ja varaus",
+    "summary": "Tilauksen yhteenveto",
+    "services-count_one": "{{count}} palvelu",
+    "services-count_other": "{{count}} palvelua",
+    "total": "Yhteensä",
+    "account-promo-title": "Eikö sinulla ole vielä tiliä? Nyt on hyvä hetki luoda sellainen!",
+    "account-promo-description": "Voit varata palveluita myös ilman rekisteröitymistä.",
+    "name": "Nimi",
+    "email": "Sähköposti",
+    "phone": "Puhelin",
+    "submitting": "Lähetetään...",
+    "confirm-booking": "Vahvista varaus",
+    "booking-confirmed": "Varaus #{{bookingId}} vahvistettu!",
+    "validation-name": "Kirjoita nimesi",
+    "validation-email": "Kirjoita sähköpostiosoitteesi",
+    "validation-email-invalid": "Kirjoita kelvollinen sähköpostiosoite",
+    "validation-phone": "Kirjoita puhelinnumerosi",
+    "validation-phone-length": "Puhelinnumerossa tulee olla 7–20 merkkiä"
+  },
+
+  "login-page": {
+    "title": "Kirjaudu sisään",
+    "subtitle": "Onko sinulla jo tili? Kirjaudu sisään tästä.",
+    "email": "Sähköposti",
+    "email-placeholder": "nimi@esimerkki.fi",
+    "password": "Salasana",
+    "password-placeholder": "esimerkkisalasana",
+    "submit": "Kirjaudu sisään",
+    "register-title": "Luo tili",
+    "register-subtitle": "Uusi asiakas? Rekisteröidy säästääksesi aikaa ja nähdäksesi huoltohistoriasi.",
+    "full-name": "Koko nimi",
+    "name-placeholder": "Etu- ja sukunimesi",
+    "phone-optional": "Puhelin (valinnainen)",
+    "phone-placeholder": "+358123456789",
+    "confirm-password": "Vahvista salasana",
+    "register-submit": "Rekisteröidy",
+    "validation-name": "Kirjoita nimesi",
+    "validation-email": "Kirjoita sähköpostiosoitteesi",
+    "validation-email-invalid": "Kirjoita kelvollinen sähköpostiosoite",
+    "validation-password": "Kirjoita salasana",
+    "validation-password-length": "Salasanassa tulee olla vähintään 8 merkkiä",
+    "validation-confirm-password": "Kirjoita salasana uudelleen",
+    "validation-password-mismatch": "Salasanat eivät täsmää"
+  },
+
+  "profile": {
+    "title": "Profiili",
+    "back-home": "Takaisin etusivulle",
+    "sections": "Profiilin osiot",
+    "loading": "Ladataan...",
+    "load-error": "Profiilin lataaminen epäonnistui",
+    "load-error-prefix": "Profiilin lataaminen epäonnistui:",
+    "not-provided": "Ei ilmoitettu",
+    "optional": "valinnainen",
+    "tabs": {
+      "basic-info": "Perustiedot",
+      "change-password": "Vaihda salasana",
+      "vehicles": "Ajoneuvoni",
+      "bookings": "Varaukseni"
+    },
+    "fields": {
+      "name": "Nimi",
+      "email": "Sähköposti",
+      "phone": "Puhelin",
+      "phone-optional": "Puhelin (valinnainen)"
+    },
+    "buttons": {
+      "saving": "Tallennetaan...",
+      "save-changes": "Tallenna muutokset"
+    },
+    "basic-info": {
+      "description": "Täällä voit päivittää henkilötietojasi, kuten nimesi, sähköpostiosoitteesi ja puhelinnumerosi.",
+      "unchanged": "Tiedot ovat jo ajan tasalla. Muutoksia ei tehty.",
+      "required-fields": "Nimi ja sähköpostiosoite eivät voi olla tyhjiä.",
+      "updated": "Profiili päivitettiin onnistuneesti.",
+      "save-error": "Profiilin tallentaminen epäonnistui.",
+      "edit-profile": "Muokkaa profiilia"
+    },
+    "change-password": {
+      "title": "Vaihda salasanasi",
+      "description": "Päivitä salasanasi pitääksesi tilisi suojattuna ja henkilötietosi turvassa.",
+      "current-password": "Nykyinen salasana",
+      "new-password": "Uusi salasana",
+      "confirm-password": "Vahvista uusi salasana",
+      "minimum-length": "Salasanan tulee olla vähintään 8 merkkiä pitkä.",
+      "mismatch": "Uusi salasana ja vahvistus eivät täsmää.",
+      "updated": "Salasana päivitettiin onnistuneesti.",
+      "update-error": "Salasanan päivittäminen epäonnistui."
+    },
+    "vehicles": {
+      "description": "Lisää ajoneuvoja, päivitä niiden tietoja tai poista ajoneuvoja tililtäsi tarpeen mukaan.",
+      "load-error": "Ajoneuvojen lataaminen epäonnistui",
+      "added": "Ajoneuvo lisättiin.",
+      "updated": "Ajoneuvo päivitettiin onnistuneesti.",
+      "deleted": "Ajoneuvo poistettiin.",
+      "delete-error": "Ajoneuvon poistaminen epäonnistui",
+      "save-error": "Ajoneuvon tallentaminen epäonnistui.",
+      "add-error": "Ajoneuvon lisääminen epäonnistui.",
+      "required-fields": "Merkki, malli ja rekisterinumero eivät voi olla tyhjiä.",
+      "add-button": "Lisää ajoneuvo",
+      "adding": "Lisätään...",
+      "new-title": "Uusi ajoneuvo",
+      "empty": "Ajoneuvoja ei vielä ole."
+    },
+    "vehicle-fields": {
+      "make": "Merkki",
+      "model": "Malli",
+      "year": "Vuosimalli",
+      "plate": "Rekisterinumero",
+      "vin": "Valmistenumero (VIN)",
+      "value-placeholder": "Arvo"
+    },
+    "bookings": {
+      "description": "Seuraa huoltoaikojasi yhdessä paikassa.",
+      "go-to-services": "Siirry palveluihin",
+      "load-error": "Varausten lataaminen epäonnistui",
+      "empty": "Ei vielä varauksia.",
+      "service": "Palvelu",
+      "date": "Päivämäärä",
+      "time": "Aika",
+      "show-vehicle": "Näytä ajoneuvon tiedot",
+      "hide-vehicle": "Piilota ajoneuvon tiedot"
+    }
+  },
+
+  "employee": {
+    "title": "Työntekijän työpöytä",
+    "welcome": "Tervetuloa, {{name}}",
+    "previous": "Edellinen",
+    "next": "Seuraava",
+    "previous-day": "Edellinen päivä",
+    "next-day": "Seuraava päivä",
+    "today": "Tänään",
+    "bay": "Huoltopaikka",
+    "unassigned": "Määrittämättömät työt",
+    "no-unassigned": "Ei muita määrittämättömiä töitä.",
+    "start": "Aloita",
+    "back": "Takaisin",
+    "complete": "Valmis",
+    "undo": "Kumoa",
+    "status": {
+      "in-progress": "TYÖN ALLA",
+      "completed": "VALMIS"
+    }
+  },
+
+  "admin": {
+    "title": "Ylläpito",
+    "sections": "Ylläpidon osiot",
+    "loading": "Ladataan...",
+    "saving": "Tallennetaan...",
+    "not-provided": "Ei ilmoitettu",
+    "tabs": {
+      "employees": "Työntekijät",
+      "customers": "Asiakkaat",
+      "bookings": "Varaukset",
+      "messages": "Viestit",
+      "closed-days": "Suljetut päivät"
+    },
+    "roles": {
+      "employee": "Työntekijä",
+      "employee-plural": "työntekijää",
+      "customer": "Asiakas",
+      "customer-plural": "asiakasta",
+      "admin": "Ylläpitäjä"
+    },
+    "users": {
+      "load-error": "Käyttäjien lataaminen epäonnistui",
+      "added": "Käyttäjä lisättiin.",
+      "updated": "Käyttäjä päivitettiin. Muutettu rooli tulee voimaan, kun käyttäjä kirjautuu uudelleen.",
+      "deleted": "Käyttäjä poistettiin.",
+      "delete-error": "Käyttäjän poistaminen epäonnistui",
+      "save-error": "Käyttäjän tallentaminen epäonnistui.",
+      "add-error": "Käyttäjän lisääminen epäonnistui.",
+      "required-fields": "Nimi ja sähköpostiosoite eivät voi olla tyhjiä.",
+      "required-fields-with-password": "Nimi, sähköpostiosoite ja salasana eivät voi olla tyhjiä.",
+      "password-length": "Salasanassa tulee olla vähintään 8 merkkiä.",
+      "delete-confirm": "Poistetaanko käyttäjä {{name}}? Myös hänen ajoneuvonsa, varauksensa ja viestinsä poistetaan.",
+      "new-title": "Uusi käyttäjä",
+      "add-button": "Lisää uusi {{role}}",
+      "add-submit": "Lisää käyttäjä",
+      "adding": "Lisätään...",
+      "empty-employee": "Ei vielä työntekijöitä.",
+      "empty-customer": "Ei vielä asiakkaita.",
+      "inactive": "ei aktiivinen",
+      "email": "Sähköposti",
+      "phone": "Puhelin",
+      "role": "Rooli",
+      "active": "Aktiivinen (voi kirjautua sisään)",
+      "new-password": "Uusi salasana (jätä tyhjäksi, jos haluat säilyttää vanhan)",
+      "fields": {
+        "name": "Nimi",
+        "email": "Sähköposti",
+        "phone": "Puhelin (valinnainen)",
+        "password": "Salasana"
+      }
+    },
+    "booking-status": {
+      "scheduled": "Aikataulutettu",
+      "in_progress": "Työn alla",
+      "completed": "Valmis",
+      "cancelled": "Peruutettu"
+    },
+    "bookings": {
+      "load-error": "Varausten lataaminen epäonnistui",
+      "added": "Varaus lisättiin.",
+      "updated": "Varaus päivitettiin onnistuneesti.",
+      "deleted": "Varaus poistettiin.",
+      "delete-error": "Varauksen poistaminen epäonnistui",
+      "save-error": "Varauksen tallentaminen epäonnistui.",
+      "add-error": "Varauksen lisääminen epäonnistui.",
+      "load-customers-error": "Asiakkaiden lataaminen epäonnistui",
+      "required-fields": "Päivämäärä, aika ja ajoneuvo eivät voi olla tyhjiä.",
+      "choose-customer": "Valitse asiakas.",
+      "guest-required": "Vierasasiakkaan nimi, sähköpostiosoite ja puhelin eivät voi olla tyhjiä.",
+      "service-required": "Palvelu, päivämäärä, aika ja ajoneuvo eivät voi olla tyhjiä.",
+      "delete-confirm": "Poistetaanko asiakkaan {{name}} varaus #{{id}}?",
+      "booking-number": "Varaus #{{id}}",
+      "service-number": "Palvelu {{number}}",
+      "new-title": "Uusi varaus",
+      "add-button": "Lisää uusi varaus",
+      "add-submit": "Lisää varaus",
+      "adding": "Lisätään...",
+      "guest": "vieras",
+      "guest-no-account": "Vieras (ei käyttäjätiliä)",
+      "guest-name": "Vierasasiakkaan nimi",
+      "guest-email": "Vierasasiakkaan sähköposti",
+      "guest-phone": "Vierasasiakkaan puhelin",
+      "customer": "Asiakas",
+      "choose": "Valitse...",
+      "service": "Palvelu",
+      "date-time": "Päivämäärä ja aika",
+      "date-time-hour": "Päivämäärä ja aika (varaukset alkavat tasatunnein)",
+      "vehicle": "Ajoneuvo",
+      "vehicle-model-plate": "Ajoneuvo (malli ja rekisterinumero)",
+      "notes": "Lisätiedot",
+      "notes-optional": "Lisätiedot (valinnainen)",
+      "status": "Tila",
+      "empty": "Ei vielä varauksia."
+    },
+    "messages": {
+      "load-error": "Viestien lataaminen epäonnistui",
+      "status-updated": "Tila päivitettiin.",
+      "status-error": "Tilan päivittäminen epäonnistui",
+      "deleted": "Viesti poistettiin.",
+      "delete-error": "Viestin poistaminen epäonnistui",
+      "delete-confirm": "Poistetaanko käyttäjän {{name}} viesti?",
+      "empty": "Ei vielä viestejä.",
+      "no-subject": "(ei aihetta)",
+      "from": "Lähettäjä",
+      "sent": "Lähetetty",
+      "status": "Tila",
+      "statuses": {
+        "new": "Uusi",
+        "in_review": "Käsittelyssä",
+        "quoted": "Tarjous lähetetty",
+        "accepted": "Hyväksytty",
+        "declined": "Hylätty",
+        "closed": "Suljettu"
+      }
+    },
+    "closed-days": {
+      "load-error": "Suljettujen päivien lataaminen epäonnistui",
+      "required-fields": "Valitse päivämäärä ja kirjoita syy.",
+      "added": "Suljettu päivä lisättiin.",
+      "added-with-bookings": "Suljettu päivä lisättiin. Päivälle on {{count}} olemassa olevaa varausta; ota yhteyttä asiakkaisiin ja peruuta tai siirrä varaukset Varaus-välilehdellä.",
+      "add-error": "Suljetun päivän lisääminen epäonnistui",
+      "open-confirm": "Avataanko korjaamo uudelleen päivänä {{date}}?",
+      "opened": "Korjaamo on jälleen avoinna päivänä {{date}}.",
+      "remove-error": "Suljetun päivän poistaminen epäonnistui",
+      "description": "Sunnuntait ja arkipyhät ovat automaattisesti suljettuja. Lisää muut sulkupäivät täällä.",
+      "close-title": "Sulje korjaamo",
+      "date": "Päivämäärä",
+      "reason": "Syy",
+      "close-button": "Sulje tämä päivä",
+      "empty": "Ei suljettuja päiviä.",
+      "open-again": "Avaa uudelleen"
+    }
   }
 }

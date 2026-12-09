@@ -37,7 +37,8 @@ const bookingRouter = express.Router();
  * @apiBody {Object[]} items Cart items, at least one.
  * @apiBody {Number} items.service_id ID of an active service.
  * @apiBody {String} items.booking_time Date and time, ISO 8601, e.g. "2026-12-03 09:00:00".
- * @apiBody {String{1..200}} items.vehicle_description Free-text vehicle, e.g. "Toyota Corolla (ABC-123)". Required if no vehicle_id is given.
+ * @apiBody {Number} [items.vehicle_id] ID of a saved vehicle owned by the authenticated user. Required if no vehicle_description is given.
+ * @apiBody {String{1..200}} [items.vehicle_description] Free-text vehicle, e.g. "Toyota Corolla (ABC-123)". Required if no vehicle_id is given.
  * @apiBody {String{0..500}} [items.customer_notes] Optional customer notes.
  *
  * @apiParamExample {json} Request-Example:
@@ -227,7 +228,13 @@ bookingRouter
       .withMessage(
         'Booking time must be on the hour, e.g. 2026-12-28 13:00:00'
       ),
+    body('items.*.vehicle_id')
+      .optional()
+      .isInt({min: 1})
+      .withMessage('must be a positive vehicle ID')
+      .toInt(),
     body('items.*.vehicle_description')
+      .optional()
       .trim()
       .isString()
       .isLength({min: 1, max: 200}),
@@ -258,8 +265,13 @@ bookingRouter
       }
       return true;
     }),
+    // Every booking item must identify its vehicle through either supported path.
     body('items.*')
-      .custom((item) => item.vehicle_id || item.vehicle_description)
+      .custom((item) =>
+        item.vehicle_id ||
+        (typeof item.vehicle_description === 'string' &&
+          item.vehicle_description.trim().length > 0)
+      )
       .withMessage('vehicle_id or vehicle_description required'),
     validationErrors,
     postBooking

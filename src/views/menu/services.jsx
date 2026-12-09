@@ -5,6 +5,7 @@ import { useAuth } from '../../AuthContext';
 import { useServiceAdmin, useServices } from '../../hooks/apiHooks';
 import formatPrice from '../../utils/formatPrice';
 import searchIcon from '../../assets/svg_icons/search-svgrepo-com.svg';
+import { useTranslation } from 'react-i18next';
 
 /*
 This is a services page. The page shows all available services, which can be filttered by search.
@@ -41,6 +42,8 @@ const friendlyError = (message) =>
 
 // One table row with inputs, used both for adding and for editing a service
 const ServiceEditorRow = ({ draft, setDraft, onSave, onCancel, saving }) => {
+    const {t} = useTranslation();
+
     const change = (event) => {
         const { name, value } = event.target;
         setDraft((current) => ({ ...current, [name]: value }));
@@ -49,21 +52,21 @@ const ServiceEditorRow = ({ draft, setDraft, onSave, onCancel, saving }) => {
     return (
         <tr className="is-editing">
             <th scope="row">
-                <input className="service-input" name="name" value={draft.name} onChange={change} placeholder="Name" aria-label="Name" />
+                <input className="service-input" name="name" value={draft.name} onChange={change} placeholder={t("editing-mode-services.placeholder-name")} aria-label={t("editing-mode-services.name")} />
             </th>
             <td>
-                <textarea className="service-input" name="description" value={draft.description} onChange={change} placeholder="Description (optional)" aria-label="Description" rows="2" />
+                <textarea className="service-input" name="description" value={draft.description} onChange={change} placeholder={t("editing-mode-services.placeholder-description")} aria-label={t("editing-mode-services.description")} rows="2" />
             </td>
             <td>
-                <input className="service-input" name="duration" type="number" min="1" value={draft.duration} onChange={change} placeholder="min" aria-label="Duration in minutes" />
+                <input className="service-input" name="duration" type="number" min="1" value={draft.duration} onChange={change} placeholder={t("editing-mode-services.placeholder-duration")} aria-label={t("editing-mode-services.duration")} />
             </td>
             <td>
-                <input className="service-input" name="price" type="number" min="0" step="0.01" value={draft.price} onChange={change} placeholder="€" aria-label="Price in euros" />
+                <input className="service-input" name="price" type="number" min="0" step="0.01" value={draft.price} onChange={change} placeholder={t("editing-mode-services.placeholder-price")} aria-label={t("editing-mode-services.price")} />
             </td>
             <td>
                 <div className="service-actions">
-                    <button type="button" className="service-book-button" onClick={onSave} disabled={saving}>Save</button>
-                    <button type="button" className="service-secondary-button" onClick={onCancel} disabled={saving}>Cancel</button>
+                    <button type="button" className="service-book-button" onClick={onSave} disabled={saving}>{t("editing-buttons.save")}</button>
+                    <button type="button" className="service-secondary-button" onClick={onCancel} disabled={saving}>{t("editing-buttons.cancel")}</button>
                 </div>
             </td>
         </tr>
@@ -71,6 +74,7 @@ const ServiceEditorRow = ({ draft, setDraft, onSave, onCancel, saving }) => {
 };
 
 const ServiceEditDialog = ({ draft, setDraft, error, onSave, onCancel, saving }) => {
+    const {t} = useTranslation();
     const dialogRef = useRef(null);
 
     useEffect(() => {
@@ -98,33 +102,33 @@ const ServiceEditDialog = ({ draft, setDraft, error, onSave, onCancel, saving })
             aria-labelledby="edit-service-title"
             onCancel={onCancel}
         >
-            <button className="service-edit-dialog-close" type="button" onClick={onCancel} aria-label="Close">
+            <button className="service-edit-dialog-close" type="button" onClick={onCancel} aria-label={t("editing-buttons.close")}>
                 ×
             </button>
-            <h2 id="edit-service-title">Edit service</h2>
+            <h2 id="edit-service-title">{t("editing-mode-services.title")}</h2>
             <form onSubmit={submit} className="service-edit-dialog-form">
                 <label>
-                    Name
+                    {t("editing-mode-services.name")}
                     <input className="service-input" name="name" value={draft.name} onChange={change} required />
                 </label>
                 <label>
-                    Description (optional)
+                    {t("editing-mode-services.description")}
                     <textarea className="service-input" name="description" value={draft.description} onChange={change} rows="3" />
                 </label>
                 <label>
-                    Duration in minutes
+                    {t("editing-mode-services.duration")}
                     <input className="service-input" name="duration" type="number" min="1" value={draft.duration} onChange={change} required />
                 </label>
                 <label>
-                    Price in euros
+                    {t("editing-mode-services.price")}
                     <input className="service-input" name="price" type="number" min="0" step="0.01" value={draft.price} onChange={change} required />
                 </label>
                 {error && <p className="services-admin-error" role="alert">{error}</p>}
                 <button className="service-book-button" type="submit" disabled={saving}>
-                    {saving ? 'Saving...' : 'Save'}
+                    {saving ? t("editing-buttons.saving") : t("editing-buttons.save")}
                 </button>
                 <button className="service-edit-dialog-cancel" type="button" onClick={onCancel} disabled={saving}>
-                    Cancel
+                    {t("editing-buttons.cancel")}
                 </button>
             </form>
         </dialog>
@@ -133,6 +137,7 @@ const ServiceEditDialog = ({ draft, setDraft, error, onSave, onCancel, saving })
 
 // Modal that asks staff to confirm deleting a service, Escape closes it like Cancel
 const DeleteDialog = ({ service, error, onConfirm, onCancel }) => {
+    const {t} = useTranslation();
     const ref = useRef(null);
     useEffect(() => {
         if (!ref.current.open) ref.current.showModal();
@@ -140,18 +145,19 @@ const DeleteDialog = ({ service, error, onConfirm, onCancel }) => {
 
     return (
         <dialog ref={ref} className="delete-dialog" onClose={onCancel}>
-            <h2>Delete service?</h2>
-            <p>"{service.name}" will be permanently deleted. This can't be undone.</p>
+            <h2>{t("editing-mode-services.delete-title")}</h2>
+            <p>"{service.name}" {t("editing-mode-services.delete-subtitle")}</p>
             {error && <p className="services-admin-error">{error}</p>}
             <div className="service-actions">
-                <button type="button" className="service-secondary-button" onClick={onCancel} autoFocus>Cancel</button>
-                <button type="button" className="service-danger-button" onClick={onConfirm}>Delete</button>
+                <button type="button" className="service-secondary-button" onClick={onCancel} autoFocus>{t("editing-buttons.cancel")}</button>
+                <button type="button" className="service-danger-button" onClick={onConfirm}>{t("editing-buttons.delete")}</button>
             </div>
         </dialog>
     );
 };
 
 const Services = () => {
+    const {t} = useTranslation();
     const { isAuthenticated, userRole } = useAuth();
     const isStaff = isAuthenticated && ['employee', 'admin'].includes(userRole);
     const isAdmin = isAuthenticated && userRole === 'admin';
@@ -256,28 +262,28 @@ const Services = () => {
     return (
     <main className="services-page">
         <header className="services-intro">
-            <h1>Services</h1>
-            <p>Choose the service your car needs. See the price and estimated duration below.</p>
+            <h1>{t("services.title", "Services")}</h1>
+            <p>{t("services.description")}</p>
         </header>
 
         <section className="services-section" aria-labelledby="services-heading">
             <div className="services-section-heading">
                 <div className="services-section-title">
-                    <h2 id="services-heading">Available services</h2>
+                    <h2 id="services-heading">{t("services.available")}</h2>
                     <span className="services-count">
                         {filteredServices.length}{' '}
-                        {filteredServices.length === 1 ? 'service' : 'services'}
+                        {t(filteredServices.length === 1 ? "services.service" : "services.services")}
                     </span>
                 </div>
                 <div className="services-search-row">
                     <label className="services-search">
                         {/* Lets the user filter services by name or description */}
-                        <input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search by name or description" />
+                        <input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder={t("services.search-placeholder")} />
                         <img src={searchIcon} alt="" aria-hidden="true" />
                     </label>
                     {isStaff && (
                         <button type="button" className="service-book-button" onClick={startAdd} disabled={editingId !== null}>
-                            Add service
+                            {t("services.add")}
                         </button>
                     )}
                 </div>
@@ -290,12 +296,12 @@ const Services = () => {
                 <table className="services-table">
                     <thead>
                     <tr>
-                        <th scope="col">Service</th>
-                        <th scope="col">Description</th>
-                        <th scope="col">Duration</th>
-                        <th scope="col">Price</th>
+                        <th scope="col">{t("services.column-service")}</th>
+                        <th scope="col">{t("services.column-description")}</th>
+                        <th scope="col">{t("services.column-duration")}</th>
+                        <th scope="col">{t("services.column-price")}</th>
                         <th scope="col">
-                            {isStaff ? 'Actions' : <span className="visually-hidden">Book</span>}
+                            {isStaff ? t("services.column-actions") : <span className="visually-hidden">{t("services.book-accessible")}</span>}
                         </th>
                     </tr>
                     </thead>
@@ -316,24 +322,24 @@ const Services = () => {
                                         )}
                                         {service.name}
                                     </th>
-                                    <td className="service-description">{service.description || "Details available on request"}</td>
+                                    <td className="service-description">{service.description || t("services.details-on-request")}</td>
                                     <td>{service.duration_minutes} min</td>
                                     <td className="service-price">{formatPrice(service.price_cents)}</td>
                                     <td>
                                         <button type="button" className="service-details-button">
-                                            See details
+                                            {t("services.see-details")}
                                         </button>
                                         {!isStaff ? (
                                             <Link className="service-book-button" to="/booking" state={{ service }}>
-                                                Book
+                                                {t("services.book")}
                                             </Link>
                                         ) : (
                                             <div className="service-actions">
-                                                <button type="button" className="service-secondary-button" onClick={() => startEdit(service)} disabled={editingId !== null || saving}>Edit</button>
-                                                <button type="button" className="service-danger-button" onClick={() => { setDeleteTarget(service); setAdminError(''); }} disabled={editingId !== null || saving}>Delete</button>
+                                                <button type="button" className="service-secondary-button" onClick={() => startEdit(service)} disabled={editingId !== null || saving}>{t("editing-buttons.edit")}</button>
+                                                <button type="button" className="service-danger-button" onClick={() => { setDeleteTarget(service); setAdminError(''); }} disabled={editingId !== null || saving}>{t("editing-buttons.delete")}</button>
                                                  {isAdmin && (
                                                     <label className="service-secondary-button service-image-button">
-                                                        Change image
+                                                        {t("services.change-image")}
                                                         <input type="file" accept="image/*" onChange={(event) => changeImage(service, event)} />
                                                     </label>
                                                 )}
@@ -348,8 +354,8 @@ const Services = () => {
                             {/* Shows a message when no services are available on display */}
                             <td className="services-empty" colSpan="5">
                                 {searchQuery.trim()
-                                    ? 'No services match your search.'
-                                    : 'No services are available right now.'}
+                                    ? t("services.no-search-results")
+                                    : t("services.empty")}
                             </td>
                         </tr>
                     )}
@@ -358,9 +364,9 @@ const Services = () => {
             </div>
 
             <p className="services-note">
-                The listed duration is an estimate. Contact us if you have questions.
+                {t("services.duration-note")}
             </p>
-            <p><Link className="service-contact-button" to="/contact">Contact us</Link></p>
+            <p><Link className="service-contact-button" to="/contact">{t("guest-page.help-section-contact-link")}</Link></p>
         </section>
 
         {deleteTarget && (

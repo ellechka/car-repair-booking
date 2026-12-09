@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { CartContext } from "./CartContext";
 
-// Cart item shape:
-// { id, serviceId, serviceName, priceCents, carModel, carPlate, date, notes }
+// Cart item shape includes vehicleId for profile vehicles; manual details remain in carModel/carPlate.
 export default function CartProvider({ children }) {
   const [items, setItems] = useState([]);
 

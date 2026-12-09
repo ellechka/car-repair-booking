@@ -95,6 +95,31 @@
   resize: vertical;
 }
 
+.booking-vehicle-choice {
+  border: 1px solid rgb(53 110 179 / 35%);
+  border-radius: 6px;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+}
+
+.booking-vehicle-choice label {
+  align-items: center;
+  display: flex;
+  font-weight: 400;
+  gap: 8px;
+}
+
+.booking-vehicle-choice input {
+  margin: 0;
+  width: auto;
+}
+
+.booking-vehicle-choice p {
+  margin: 0;
+}
+
 .booking-page .rdp-root {
   --rdp-accent-color: #356eb3;
   --rdp-today-color: #356eb3;

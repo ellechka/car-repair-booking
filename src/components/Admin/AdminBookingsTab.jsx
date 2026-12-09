@@ -3,9 +3,11 @@ import { useAdminBookings } from '../../hooks/adminHooks.js';
 import { useServices } from '../../hooks/apiHooks.js';
 import BookingCard from './BookingCard.jsx';
 import AddBookingForm from './AddBookingForm.jsx';
+import {useTranslation} from 'react-i18next';
 
 // The AdminBookingsTab component renders the bookings management tab in the admin interface, allowing admins to view, add, edit, and delete bookings.
 const AdminBookingsTab = () => {
+    const {t} = useTranslation();
     const { getAllBookings, postBookingByAdmin, patchBookingByAdmin, deleteBookingByAdmin } = useAdminBookings();
     const { services } = useServices();
 
@@ -20,7 +22,7 @@ const AdminBookingsTab = () => {
         try {
             setBookings(await getAllBookings(token));
         } catch (e) {
-            setError(e.message || 'Failed to load bookings');
+            setError(e.message || t('admin.bookings.load-error'));
         }
     }
 
@@ -30,10 +32,10 @@ const AdminBookingsTab = () => {
 
         getAllBookings(token)
             .then((data) => { if (!cancelled) setBookings(data); })
-            .catch((e) => { if (!cancelled) setError(e.message || 'Failed to load bookings'); });
+            .catch((e) => { if (!cancelled) setError(e.message || t('admin.bookings.load-error')); });
 
         return () => { cancelled = true; };
-    }, [getAllBookings]);
+    }, [getAllBookings, t]);
 
 
     async function handleAdd(inputs) {
@@ -42,7 +44,7 @@ const AdminBookingsTab = () => {
 
         setAdding(false);
         setError('');
-        setMessage('Booking added.');
+        setMessage(t('admin.bookings.added'));
         await loadBookings();
     }
 
@@ -52,7 +54,7 @@ const AdminBookingsTab = () => {
         await patchBookingByAdmin(id, inputs, token);
 
         setError('');
-        setMessage('Booking updated successfully.');
+        setMessage(t('admin.bookings.updated'));
         await loadBookings();
     }
 
@@ -62,16 +64,16 @@ const AdminBookingsTab = () => {
             await deleteBookingByAdmin(id, token);
             setBookings((prev) => prev.filter((b) => b.id !== id));
             setError('');
-            setMessage('Booking deleted.');
+            setMessage(t('admin.bookings.deleted'));
         } catch (e) {
             setMessage('');
-            setError(e.message || 'Failed to delete booking');
+            setError(e.message || t('admin.bookings.delete-error'));
         }
     }
 
     return (
         <section id="panel-bookings" role="tabpanel" aria-labelledby="tab-bookings">
-            <h2>Bookings</h2>
+            <h2>{t('admin.tabs.bookings')}</h2>
 
             {error && <p role="alert">{error}</p>}
             {message && <p role="status">{message}</p>}
@@ -80,12 +82,12 @@ const AdminBookingsTab = () => {
                 <AddBookingForm services={services} onAdd={handleAdd} onCancel={() => setAdding(false)} />
             ) : (
                 <button type="button" onClick={() => { setMessage(''); setAdding(true); }}>
-                    Add new booking
+                    {t('admin.bookings.add-button')}
                 </button>
             )}
 
-            {bookings === null && !error && <p>Loading...</p>}
-            {bookings?.length === 0 && <p>No bookings yet.</p>}
+            {bookings === null && !error && <p>{t('admin.loading')}</p>}
+            {bookings?.length === 0 && <p>{t('admin.bookings.empty')}</p>}
 
             <ul className="admin-list">
                 {bookings?.map((b) => (

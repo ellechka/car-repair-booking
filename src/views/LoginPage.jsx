@@ -2,11 +2,13 @@ import {useState} from 'react';
 import {useNavigate} from 'react-router';
 import {useAuth} from '../AuthContext';
 import {useAuthentication, useUser} from '../hooks/apiHooks';
+import {useTranslation} from 'react-i18next';
 import './Login.css';
 
 const regexEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 const LoginPage = () => {
+  const {t} = useTranslation();
   const {setIsAuthenticated, setUserRole} = useAuth();
   const {postLogin} = useAuthentication();
   const {postUser} = useUser();
@@ -58,13 +60,13 @@ const LoginPage = () => {
     const nextErrors = {};
 
     if (!login.email.trim()) {
-      nextErrors.email = 'Please enter an email';
+      nextErrors.email = t('login-page.validation-email');
     } else if (!regexEmail.test(login.email)) {
-      nextErrors.email = 'Please enter a correct email';
+      nextErrors.email = t('login-page.validation-email-invalid');
     }
 
     if (!login.password) {
-      nextErrors.password = 'Enter a password';
+      nextErrors.password = t('login-page.validation-password');
     }
 
     setLoginErrors(nextErrors);
@@ -86,26 +88,26 @@ const LoginPage = () => {
     const nextErrors = {};
 
     if (!register.name.trim()) {
-      nextErrors.name = 'Please enter your name';
+      nextErrors.name = t('login-page.validation-name');
     }
 
     if (!register.email.trim()) {
-      nextErrors.email = 'Please enter your email';
+      nextErrors.email = t('login-page.validation-email');
     } else if (!regexEmail.test(register.email)) {
-      nextErrors.email = 'Please enter a correct email';
+      nextErrors.email = t('login-page.validation-email-invalid');
     }
 
     if (!register.password) {
-      nextErrors.password = 'Please enter a password';
+      nextErrors.password = t('login-page.validation-password');
     } else if (register.password.length < 8) {
-      nextErrors.password = 'Your password should contain min. 8 symbols';
+      nextErrors.password = t('login-page.validation-password-length');
       // TODO: add password's rules if needed, e.g. password should have symbools
     }
 
     if (!register.confirmPassword) {
-      nextErrors.confirmPassword = 'Please enter a password again';
+      nextErrors.confirmPassword = t('login-page.validation-confirm-password');
     } else if (register.password !== register.confirmPassword) {
-      nextErrors.confirmPassword = "Passwords don't match each other";
+      nextErrors.confirmPassword = t('login-page.validation-password-mismatch');
     }
 
     setRegisterErrors(nextErrors);
@@ -131,19 +133,19 @@ const LoginPage = () => {
       <main className="login-page">
         <div className="auth-panels">
           <section className="auth-column" aria-labelledby="login-title">
-            <h1 id="login-title">Log in</h1>
-            <h2>Already have an account? Log in here.</h2>
+            <h1 id="login-title">{t('login-page.title')}</h1>
+            <h2>{t('login-page.subtitle')}</h2>
             <div className="login-card">
               <form onSubmit={handleLoginSubmit} noValidate>
                 <div className="form-field">
-                  <label htmlFor="login-email">Email</label>
+                  <label htmlFor="login-email">{t('login-page.email')}</label>
                   <input
                     id="login-email"
                     name="email"
                     type="email"
                     autoComplete="email"
                     value={login.email}
-                    placeholder="name@example.com"
+                    placeholder={t('login-page.email-placeholder')}
                     onChange={handleLoginChange}
                     aria-invalid={Boolean(loginErrors.email)}
                   />
@@ -153,14 +155,14 @@ const LoginPage = () => {
                 </div>
 
                 <div className="form-field">
-                  <label htmlFor="login-password">Password</label>
+                  <label htmlFor="login-password">{t('login-page.password')}</label>
                   <input
                     id="login-password"
                     name="password"
                     type="password"
                     autoComplete="current-password"
                     value={login.password}
-                    placeholder="example-password"
+                    placeholder={t('login-page.password-placeholder')}
                     onChange={handleLoginChange}
                     aria-invalid={Boolean(loginErrors.password)}
                   />
@@ -170,7 +172,7 @@ const LoginPage = () => {
                 </div>
 
                 <button className="submit-button" type="submit">
-                  Login
+                  {t('login-page.submit')}
                 </button>
 
                 {loginMessage && (
@@ -188,22 +190,20 @@ const LoginPage = () => {
           </section>
 
           <section className="auth-column" aria-labelledby="register-title">
-            <h1 id="register-title">Create an account</h1>
-            <h2>
-              New customer? Register to save time and see your repair history.
-            </h2>
+            <h1 id="register-title">{t('login-page.register-title')}</h1>
+            <h2>{t('login-page.register-subtitle')}</h2>
 
             <div className="login-card">
               <form onSubmit={handleRegisterSubmit} noValidate>
                 <div className="form-field">
-                  <label htmlFor="register-name">Full name</label>
+                  <label htmlFor="register-name">{t('login-page.full-name')}</label>
                   <input
                     id="register-name"
                     name="name"
                     type="text"
                     autoComplete="name"
                     value={register.name}
-                    placeholder="Your first and last names"
+                    placeholder={t('login-page.name-placeholder')}
                     onChange={handleRegisterChange}
                     aria-invalid={Boolean(registerErrors.name)}
                   />
@@ -213,14 +213,14 @@ const LoginPage = () => {
                 </div>
 
                 <div className="form-field">
-                  <label htmlFor="register-email">Email</label>
+                  <label htmlFor="register-email">{t('login-page.email')}</label>
                   <input
                     id="register-email"
                     name="email"
                     type="email"
                     autoComplete="email"
                     value={register.email}
-                    placeholder="name@example.com"
+                    placeholder={t('login-page.email-placeholder')}
                     onChange={handleRegisterChange}
                     aria-invalid={Boolean(registerErrors.email)}
                   />
@@ -230,27 +230,27 @@ const LoginPage = () => {
                 </div>
 
                 <div className="form-field">
-                  <label htmlFor="register-phone">Phone (optional)</label>
+                  <label htmlFor="register-phone">{t('login-page.phone-optional')}</label>
                   <input
                     id="register-phone"
                     name="phone"
                     type="tel"
                     autoComplete="tel"
                     value={register.phone}
-                    placeholder="+358123456789"
+                    placeholder={t('login-page.phone-placeholder')}
                     onChange={handleRegisterChange}
                   />
                 </div>
 
                 <div className="form-field">
-                  <label htmlFor="register-password">Password</label>
+                  <label htmlFor="register-password">{t('login-page.password')}</label>
                   <input
                     id="register-password"
                     name="password"
                     type="password"
                     autoComplete="new-password"
                     value={register.password}
-                    placeholder="example-password"
+                    placeholder={t('login-page.password-placeholder')}
                     onChange={handleRegisterChange}
                     aria-invalid={Boolean(registerErrors.password)}
                   />
@@ -263,7 +263,7 @@ const LoginPage = () => {
 
                 <div className="form-field">
                   <label htmlFor="register-confirm-password">
-                    Confirm password
+                    {t('login-page.confirm-password')}
                   </label>
                   <input
                     id="register-confirm-password"
@@ -271,7 +271,7 @@ const LoginPage = () => {
                     type="password"
                     autoComplete="new-password"
                     value={register.confirmPassword}
-                    placeholder="example-password"
+                    placeholder={t('login-page.password-placeholder')}
                     onChange={handleRegisterChange}
                     aria-invalid={Boolean(registerErrors.confirmPassword)}
                   />
@@ -283,7 +283,7 @@ const LoginPage = () => {
                 </div>
 
                 <button className="submit-button" type="submit">
-                  Register
+                  {t('login-page.register-submit')}
                 </button>
 
                 {registerMessage && (
